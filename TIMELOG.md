@@ -17,3 +17,5 @@ Budget (owner, 20 Dec ~14:45): about 1h used; 4-6h left for the whole project. P
 
 
 **Clock (user-confirmed): work started 13:28 IST.** 18:12 = 4 h 44 min used. Live-work hard stop 19:00 IST. Final total is stated in the last commit message.
+
+**Final (user clock: started 13:28 IST).** Checks, docs and zip were done by about 19:15 IST, so total about 5 h 50 min. The Live hard stop of 19:00 was passed only for the clean-clone checks (2 sessions).

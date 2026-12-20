@@ -1,6 +1,6 @@
 # QUOTA ledger (free tier only, no billing)
 
-Updated 2026-12-20 18:04 local. Pacific day today: **2026-12-20** (daily limits reset at midnight Pacific = 13:30 IST).
+Updated 2026-12-20 19:06 local. Pacific day today: **2026-12-20** (daily limits reset at midnight Pacific = 13:30 IST).
 Cost numbers in results are list-price *equivalents* computed from raw usage; nothing is billed. One key, one project; no limit-dodging.
 
 ## Known limits
@@ -18,15 +18,15 @@ Cost numbers in results are list-price *equivalents* computed from raw usage; no
 |---|---|---|---|---|
 | gemini-3.5-flash-lite | judge | 1 | 0 | ledger |
 | gemini-3.6-flash | judge | 1 | 1 | ledger |
-| gemini-3.8-flash | judge | 13 | 34 | ledger |
+| gemini-3.8-flash | judge | 19 | 47 | ledger |
 | gemini-3.8-flash | optimizer | 2 | 5 | ledger |
 | gemini-3.8-flash | (before ledger) | ~14 | | judge calls in smoke runs + calibration (approx.) |
 | gemini-3.8-flash-tts | tts | 0 | 1 | ledger |
 | gemini-3.8-flash-tts | (before ledger) | ~22 | | caller audio, apology, voice-sample prep (approx.) |
 | gemini-3.8-live | agent | 1 | 3 | ledger |
-| gemini-3.8-live | sim_customer | 17 | 0 | ledger |
+| gemini-3.8-live | sim_customer | 22 | 0 | ledger |
 | gemini-3.8-live | (before ledger) | ~6 | | spike probes, smoke 01/02 simulated customers (approx.) |
-| gemini-4-live | agent | 51 | 4 | ledger |
+| gemini-4-live | agent | 68 | 4 | ledger |
 | gemini-4-live | (before ledger) | ~28 | | spikes, voice samples, conformance, smoke 01/02 agents (approx.) |
 | gemini-live-1 | (before ledger) | ~21 | | probes + limit test: 21 sessions, then the daily quota error (so the cap really is ~20/day) |
 
@@ -34,10 +34,10 @@ Cost numbers in results are list-price *equivalents* computed from raw usage; no
 
 - `gemini-3.5-flash-lite`: **1**
 - `gemini-3.6-flash`: **1**
-- `gemini-3.8-flash`: **29**
+- `gemini-3.8-flash`: **35**
 - `gemini-3.8-flash-tts`: **22**
-- `gemini-3.8-live`: **24**
-- `gemini-4-live`: **79**
+- `gemini-3.8-live`: **29**
+- `gemini-4-live`: **96**
 - `gemini-live-1`: **21**
 
 `gemini-live-1`: leave untouched until tomorrow's cost/caching test (needs ~8 sessions).
