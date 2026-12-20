@@ -1,28 +1,66 @@
-# Ria: speech-to-speech sales agent (work in progress)
+# Ria: Thomas Cook voice sales agent
 
-Status: Stage 1 (agent + baseline) done; Stage 2 (measurement) in progress. `final` is currently a **placeholder identical to baseline**;
-the improvement loop and cost work come later. See `PLAN.md`, `spikes/FINDINGS.md`, `TIMELOG.md`, `SPEND.md`.
+A speech-to-speech phone agent (Gemini Live) that calls a lead, sells a Europe package honestly, and can be improved by an automatic loop.
+**Only `GEMINI_API_KEY` is required.** Everything else is optional.
 
-## Run the agent
+## 0. Setup (once)
 ```bash
-GEMINI_API_KEY=... ./run_agent.sh --version final      # or --version baseline
+cp .env.example .env        # then put your key in .env:  GEMINI_API_KEY=...   (or just export it in the shell)
 ```
-Creates `.venv`, installs pinned dependencies, listens on `ws://localhost:8765/call` (INTERFACE.md). Open **http://localhost:8765/** to talk to
-Ria in your browser (headphones recommended). Needs Python >= 3.10 on macOS/Linux. Only `GEMINI_API_KEY` is required.
-Optional: `LIVE_MODEL_CHAIN=gemini-4-live,gemini-3.8-live` to skip `gemini-live-1` (e.g. while its free-tier daily quota is used up).
+Python 3.10+ is needed. `run_agent.sh` and `improve.sh` create `.venv` and install pinned dependencies on first run.
 
-## What is in a version
-`versions/<name>/config.json` + `prompt.md`. `baseline` = the starter prompt byte-for-byte + the lead + the raw `data/*.md` files appended + the four
-interface actions (plus `end_call`, needed to end a call). Model chain `gemini-live-1 > gemini-4-live > gemini-3.8-live`, API defaults otherwise.
-
-## Call logs
-`calls/<call_id>/audio.wav` (stereo 16 kHz, left caller, right Ria *as heard*: truncated when the caller interrupts) and `call.json`
-(transcript with `text_raw` = exactly what the API returned and `text` = local Roman Hinglish, events, raw `usage` reports as sent by the API
-(wire/camelCase names), `cost_usd` (unlabeled tokens at the audio rate) and `cost_usd_low` (at the text rate), `cost_detail`).
-
-## Tests
+## 1. Start the final agent
 ```bash
-for t in tests/test_*.py; do .venv/bin/python $t; done           # unit tests: numbers/translit, playout, GoAway + model fallback, pricing, prompt integrity
-.venv/bin/python tools/test_caller.py --wav tests/caller_hello.wav --call-id demo --tail 20   # live conformance call (needs the agent running)
-.venv/bin/python tools/validate_call.py calls/demo                                            # INTERFACE.md log checks
+GEMINI_API_KEY=... ./run_agent.sh --version final
 ```
+- Speaks the INTERFACE.md protocol on `ws://localhost:8765/call` (16 kHz mono PCM16 both ways).
+- Open **http://localhost:8765/** to talk to Ria from the browser (mic). Ria greets first, about a second after the call connects.
+- Every call writes `calls/<call_id>/audio.wav` (stereo: left = caller, right = Ria as heard) and `calls/<call_id>/call.json` (transcript, events, every raw usage report, `cost_usd`).
+- `final` is a pointer to the best accepted version in `versions/LEDGER.md`.
+
+## 2. Start the baseline (the starter prompt, unchanged)
+```bash
+GEMINI_API_KEY=... ./run_agent.sh --version baseline
+```
+Same server, same four action tools; the prompt is `starter_prompt.md` byte for byte, plus the lead and the raw `data/*.md` files.
+
+## 3. Run the improvement system from the starter prompt
+```bash
+GEMINI_API_KEY=... ./improve.sh --rounds 2                 # full: 6 dev + 4 held-out scenarios per candidate
+GEMINI_API_KEY=... ./improve.sh --rounds 2 --quick         # 3 dev + 2 held-out scenarios per candidate
+GEMINI_API_KEY=... ./improve.sh --rounds 3 --max-calls 30  # stop before exceeding 30 agent calls
+GEMINI_API_KEY=... ./improve.sh --rebaseline               # re-measure v0 on your key instead of reusing versions/v0/results_*.json
+```
+It prints its estimated Live-session / request use first, then each round: the proposed change, the dev score, the held-out score, ACCEPTED or REJECTED and why.
+Results land in `versions/vN/` (prompt, config, diff, rationale, author, scores, cost per minute, compressed recordings) and `versions/LEDGER.md`. At the end `versions/final` points at the best accepted version.
+
+The rules it follows are written at the top of `evals/improve.py`: two prompt sections per round at most; the proposer sees only failing dev calls; a candidate is accepted only if dev improves, no dev gate gets worse, and held-out does not drop.
+
+### What the free-tier quota means for you
+On a free key limits are per model and per day (they reset at midnight Pacific = 13:30 IST). What we measured on our key:
+
+| Model | Used for | Free limit |
+|---|---|---|
+| `gemini-4-live` | Ria | docs: 65k tokens/min, no request/day cap set; we hit no cap at ~60 sessions |
+| `gemini-3.8-live` | live simulated customers (3 of the 6 dev scenarios) | not published; no cap hit |
+| `gemini-3.8-flash` | judge + optimizer | **20 requests/day** (and 5/min). One round uses about 3 requests |
+| `gemini-3.8-flash-tts` | not needed (scripted-customer wavs are committed) | 10 requests/day |
+| `gemini-live-1` | cost experiments only | 20 sessions/day |
+
+So with a fresh free key you can run roughly 2 to 4 full rounds a day; `--quick` roughly halves the Live sessions. The loop stops at `--max-calls`, or cleanly at a daily-quota error, and never retries a daily-quota 429. Your own account may have different limits; the first lines printed are an estimate, check them against your quota page.
+
+## Optional keys (nothing breaks without them)
+| Variable | Purpose |
+|---|---|
+| `JUDGE_MODEL`, `OPTIMIZER_MODEL`, `SIM_CALLER_MODEL`, `LIVE_MODEL_CHAIN` | override models (see `.env.example`) |
+| `SARVAM_API_KEY` | only for regenerating the scripted customer wavs with Indian voices (`tools/record_scripts.py`); never used in a call and never needed to run anything |
+| `MAX_CONCURRENT_CALLS`, `MAX_CALL_SECONDS`, `MAX_CALL_COST_USD`, `EVAL_PARALLEL_CALLS` | safety and speed limits |
+
+## Tests (no API calls)
+```bash
+for t in tests/test_*.py; do .venv/bin/python $t; done
+```
+Covers transliteration, audio playout/barge-in truncation, GoAway reconnect, model fallback, pricing/prompt build and "connection killed mid-call still writes audio.wav and call.json".
+
+## Where to look next
+`ARCHITECTURE.md` (map of the code and how-to recipes), `NOTES.md` (design notes), `versions/LEDGER.md` (every version), `QUOTA.md` (free-tier usage), `experiments/LATENCY.md`.
