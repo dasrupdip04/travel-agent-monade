@@ -10,10 +10,11 @@ PRE = {"gemini-live-1": (21, "live_session", "probes + limit test: 21 sessions, 
        "gemini-3.8-flash": (14, "request", "judge calls in smoke runs + calibration (approx.)"),
        "gemini-3.8-flash-tts": (22, "request", "caller audio, apology, voice-sample prep (approx.)")}
 LIMITS = {"gemini-live-1": "Free: 5 RPM, 20 RPD, 5 concurrent (documented AND confirmed: quota error after ~21 sessions)",
-          "gemini-4-live": "Free: RPM/RPD 'Not set' in docs, TPM 65,000. No cap hit so far",
+          "gemini-4-live": "Free: RPM/RPD 'Not set' in docs, TPM 65,000. No cap hit so far (14 sessions + 4 sim sessions on 3.8-live fine)",
           "gemini-3.8-live": "Not published on the rate-limit page; no cap hit so far",
-          "gemini-3.8-flash": "Not published on the rate-limit page; no cap hit so far (503 'high demand' seen)",
-          "gemini-3.8-flash-tts": "Not published on the rate-limit page; no cap hit so far (503 'high demand' seen)"}
+          "gemini-3.8-flash": "**MEASURED from the 429: 20 generate_content requests/day on Free Tier (GenerateRequestsPerDayPerProjectPerModel-FreeTier). Exhausted on 20 Dec; resets ~13:30 IST 21 Dec**",
+          "gemini-3.8-flash-tts": "**MEASURED from the 429: 10 requests/day on Free Tier. Exhausted on 20 Dec; resets ~13:30 IST 21 Dec**",
+          "gemini-3.5-flash-lite": "Not measured; answered a test request after 3.8-flash was exhausted (separate quota)"}
 def main():
     ev = [json.loads(l) for l in open(os.path.join(ROOT, "quota_events.jsonl"))] if os.path.exists(os.path.join(ROOT, "quota_events.jsonl")) else []
     today = datetime.datetime.now(datetime.timezone.utc).astimezone(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")

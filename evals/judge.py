@@ -69,6 +69,7 @@ def judge_call(client, model, call, persona, rubric, metrics, seed=7):
                 config=types.GenerateContentConfig(temperature=0, seed=seed, response_mime_type="application/json", response_schema=Verdict, **({"thinking_config": types.ThinkingConfig(thinking_level=os.environ.get("JUDGE_THINKING", "low"))} if os.environ.get("JUDGE_THINKING", "low") else {}))); quota.log(model, "request", "judge", True); break
         except Exception as e:
             quota.log(model, "request", "judge", False, str(e))
+            if "PerDay" in str(e) or "requests per day" in str(e): raise      # daily free quota: retrying only wastes requests
             if "thinking" in str(e).lower() and "INVALID" in str(e).upper(): os.environ["JUDGE_THINKING"] = ""; continue
             if attempt == 5 or not any(k in str(e) for k in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "500")): raise
             time.sleep(3 * (attempt + 1))

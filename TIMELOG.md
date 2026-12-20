@@ -8,3 +8,4 @@
 | Stage 2 measurement layer | 14:35 - 15:01 | personas/rubric/sim caller/judge/runner/report; smoke runs 01 (found 3 bugs) and 02 |
 
 Budget (owner, 20 Dec ~14:45): about 1h used; 4-6h left for the whole project. Plan: Stage 3 improvement loop ~2h, Stage 4 cost ~1h, Stage 5 hardening + docs ~1.5h.
+| Stage 3a | 15:05–16:05 | Quota ledger, greet trigger, Sulafat, log-first finalize + kill test, scripted callers (8 scenarios, local-voice wavs), code-checked payment gate, short judge, latency experiment, v0 dev batch recorded (7 calls). **Blocked: judge model free quota = 20 requests/day, exhausted.** |

@@ -15,3 +15,9 @@ Gap = caller stops talking -> Ria starts talking (from the stereo recording). Sc
 The 6-7 s median seen in the first smoke runs was NOT the agent's configuration: those runs used a live simulated customer (a second Live model) and two calls in parallel on a busy API
 (503 "high demand" was frequent that day). The most likely cause is the simulated customer's own end-of-turn behaviour/bursty audio plus API load, not Ria. Not proven separately; the v0 batch reports
 the gap for scripted and live-customer calls side by side, which will confirm or refute it.
+
+## Addendum: same agent inside the v0 dev batch (2 calls in parallel, 7 calls, 3 of them scripted)
+Median gap per call: 1.5 / 1.9 / 2.4 / 2.6 / 2.9 / 3.0 / 4.1 s; p90 4.3-6.9 s. Scripted calls too (dnc_request 4.1 s median, 5 turns, one tool call), so the live simulated customer is **not** the main cause
+(this corrects the guess above). Alone, in a 3-turn probe, the same agent answers in ~1.3 s whatever the thinking/VAD/prompt settings. What differs in a batch: two calls at once, longer context (47k-token prompt re-read
+every turn plus growing audio), tool-call round trips, and API load at that moment. Not isolated further (each extra probe costs a free-tier session). Honest summary: config knobs do not help; the gap is variable
+server-side latency that gets worse with context length / load. Mitigation to try in the improvement loop: smaller prompt (raw data block is ~75% of the prompt tokens) rather than thinking/VAD knobs.
