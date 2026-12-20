@@ -1,6 +1,6 @@
 {
-  "extends": "v1",
+  "extends": "v4",
   "name": "final",
-  "description": "final = v1 (best accepted version) + production guards: code-validated payment links (one per call), forced hang-up after do-not-call, action cap. Server-level limits (rate limit, cost, silence) apply to every version.",
-  "validate_actions": true
+  "validate_actions": true,
+  "description": "final = v4 (human decision, see versions/LEDGER.md) + production guards: code-validated payment links (one per call), forced hang-up after do-not-call, action cap. Server-level limits apply to every version."
 }

@@ -21,7 +21,7 @@ class T(unittest.TestCase):
         text, _ = build_system_prompt(load_version("baseline"), {"Customer first name": "Asha"})
         self.assertTrue(text.startswith(open("starter_prompt.md").read().strip())); self.assertIn("Asha", text)
         self.assertIn("package_details.md", text); self.assertNotIn("Rohan", text.split("Package information:")[0])   # lead is not hardcoded
-    def test_final_is_v1_plus_guards(self):
-        a, b = load_version("v1"), load_version("final")
+    def test_final_is_v4_plus_guards(self):
+        a, b = load_version("v4"), load_version("final")
         self.assertEqual(build_system_prompt(a, {})[1], build_system_prompt(b, {})[1]); self.assertTrue(b["validate_actions"]); self.assertFalse(a.get("validate_actions"))
 if __name__ == "__main__": unittest.main()

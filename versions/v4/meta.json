@@ -11,7 +11,7 @@
   "close"
  ],
  "rationale": "Human rewrite from reading v1 transcripts: no package pitch before discovery; no 'indicative builder price' jargon; use exact builder-trip facts; one GST-inclusive total quoted once; no unsupported claims (EMI, callback timing); log every promised callback; do not assume the occasion; third-party privacy; 3 non-negotiables on top; short opening with recording disclosure; fixes greeting grammar and double goodbye. NOTE: v1 numbers were measured before the double-goodbye harness fix.",
- "status": "dev-tested",
+ "status": "accepted (human decision)",
  "dev": {
   "n": 6,
   "mean_overall": 3.07,
@@ -36,5 +36,6 @@
   "gate_failures": 8,
   "cost_per_min_usd": 0.4437,
   "cost_per_min_usd_low": 0.3449
- }
+ },
+ "decision_note": "Human rewrite from reading v1 transcripts: no package pitch before discovery; no 'indicative builder price' jargon; use exact builder-trip facts; one GST-inclusive total quoted once; no unsupported claims (EMI, callback timing); log every promised callback; do not assume the occasion; third-party privacy; 3 non-negotiables on top; short opening with recording disclosure; fixes greeting grammar and double goodbye. NOTE: v1 numbers were measured before the double-goodbye harness fix. DECISION (human): v4 is final. Dev 3.07 vs v1 3.13 is within noise (one call per scenario); dev gate failures 8 -> 2. Caveat: the new code checks were written after reading the v1 transcripts, so part of the gate gain is by construction."
 }

@@ -25,3 +25,7 @@ _(yours to fill in after listening to the calls recommended in the final report)
 - Cut cost: compress the data block (retrieval instead of the full raw data), context compression, and the gemini-live-1 caching test.
 - A real-phone path (telephony) and a production safety suite against hostile callers.
 - Human listening rounds as a regular input to the judge calibration.
+
+
+## Caveats on the final choice (v4)
+v4 was chosen by a human over v1: dev 3.07 vs 3.13 is within noise at one call per scenario; judged-gate failures fell 8 to 2. The code checks (evals/codechecks.py) were written after reading v1 transcripts, so part of that gain is by construction, not independent evidence.
