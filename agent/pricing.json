@@ -1,0 +1,16 @@
+{
+  "snapshot_date": "2026-12-20",
+  "source": "https://aistudio.google.com/docs/pricing (paid tier, USD per 1M tokens)",
+  "notes": "Live audio: 25 tokens/s. Thinking tokens are billed at the output text rate. Unlabeled tokens = prompt/response token counts not covered by the per-modality details.",
+  "models": {
+    "gemini-live-1":   {"text_in": 0.75, "audio_in": 3.0, "video_in": 1.0, "text_out": 4.5, "audio_out": 12.0, "cached_text": 0.0375, "cached_audio": 0.15, "cached_video": 0.05},
+    "gemini-4-live":   {"text_in": 0.75, "audio_in": 3.0, "video_in": 1.0, "text_out": 4.5, "audio_out": 12.0},
+    "gemini-3.8-live": {"text_in": 0.75, "audio_in": 3.0, "video_in": 1.0, "text_out": 4.5, "audio_out": 12.0},
+    "gemini-3.1-flash-live-preview": {"text_in": 0.75, "audio_in": 3.0, "video_in": 1.0, "text_out": 4.5, "audio_out": 12.0},
+    "gemini-2.5-flash-native-audio-preview-12-2025": {"text_in": 0.5, "audio_in": 3.0, "video_in": 3.0, "text_out": 2.0, "audio_out": 12.0},
+    "gemini-3.8-flash": {"tiers": [
+        {"until": "2026-12-31", "text_in": 0.75, "audio_in": 0.75, "video_in": 0.75, "text_out": 3.75, "audio_out": 3.75},
+        {"from": "2027-01-01", "text_in": 1.5, "audio_in": 1.5, "video_in": 1.5, "text_out": 7.5, "audio_out": 7.5}]},
+    "gemini-3.5-flash-lite": {"text_in": 0.3, "audio_in": 0.3, "video_in": 0.3, "text_out": 2.5, "audio_out": 2.5}
+  }
+}

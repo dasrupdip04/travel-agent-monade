@@ -1,0 +1,15 @@
+{
+  "name": "baseline",
+  "description": "The starter prompt, unchanged, plus the lead and the raw data/ files appended, plus the four action tools (and end_call). API defaults everywhere else.",
+  "prompt_file": "prompt.md",
+  "data_in_prompt": "raw",
+  "model_chain": ["gemini-live-1", "gemini-4-live", "gemini-3.8-live"],
+  "voice": "Kore",
+  "forward_silence": true,
+  "context_compression": false,
+  "thinking_level": null,
+  "transcription": true,
+  "greet_delay_s": 1.5,
+  "playout_lead_s": 0.25,
+  "max_call_seconds": 900
+}

@@ -1,0 +1,240 @@
+import asyncio, json, os, re, time, uuid, hashlib
+from google.genai import types
+from .audio import SR, Down24to16, EnergyVAD, CallerTrack, stereo_wav
+from .playout import Playout
+from .link import GeminiLink
+from .prompt import build_system_prompt
+from .translit import devanagari_to_roman
+from . import tools as tools_mod, pricing
+from .versions import ROOT
+
+KICK_TEXT = "[The customer has just picked up the phone.]"
+APOLOGY = os.path.join(ROOT, "assets", "apology_16k.pcm")
+
+def safe_call_id(cid):
+    return cid if isinstance(cid, str) and re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}", cid) else uuid.uuid4().hex[:12]
+
+class ATurn:
+    def __init__(self, tid): self.id, self.chunks, self.recv, self.closed, self.cut = tid, [], 0, False, False
+
+class Call:
+    def __init__(self, ws, start_msg, cfg, client, calls_dir):
+        self.ws, self.cfg, self.calls_dir = ws, cfg, calls_dir
+        self.call_id = safe_call_id(start_msg.get("call_id"))
+        self.lead = start_msg.get("lead") if isinstance(start_msg.get("lead"), dict) else {}
+        self.t0 = time.monotonic(); self.wall0 = time.time()
+        self.system_prompt, self.prompt_sha = build_system_prompt(cfg, self.lead)
+        self.link = GeminiLink(client, cfg, self.system_prompt, self._on_message, self._on_link_closed)
+        self.playout = Playout(cfg.get("playout_lead_s", 0.25)); self.down = Down24to16()
+        self.vad = EnergyVAD(); self.caller_track = CallerTrack()
+        self.events, self.usage, self.usage_index, self.tool_log = [], [], [], []
+        self.turns, self.caller_turns, self.open_turn, self._tid = [], [], None, 0
+        self.caller_pending = []           # [(text, t_ms)]
+        self.outcome = None; self.hung_up = False; self.ending = False; self.finalized = False
+        self.heard_speech = False; self.model_spoke = False; self.last_sent_ms = 0
+        self.log("caller->agent", start_msg)
+        self.tasks = []; self.done = asyncio.Event(); self.reconnect_fails = 0
+        self.ready = False; self.pre_buf = []
+
+    # ---- clock / logging
+    def now_s(self): return time.monotonic() - self.t0
+    def ms(self): return int(self.now_s() * 1000)
+    def log(self, direction, msg): self.events.append({"t_ms": self.ms(), "dir": direction, "msg": msg})
+    async def send_json(self, obj):
+        try: await self.ws.send(json.dumps(obj))
+        except Exception: return
+        self.log("agent->caller", obj)
+
+    # ---- main
+    async def run(self):
+        try:
+            self.tasks = [asyncio.create_task(self._pacer()), asyncio.create_task(self._connect()), asyncio.create_task(self._watchdog())]
+            async for msg in self.ws:
+                if isinstance(msg, (bytes, bytearray)): await self._on_caller_audio(bytes(msg))
+                else:
+                    try: d = json.loads(msg)
+                    except Exception: continue
+                    if isinstance(d, dict) and d.get("type") == "hangup":
+                        self.log("caller->agent", d); self.hung_up = True; break
+        except Exception as e:
+            self.tool_log.append({"t_ms": self.ms(), "error": f"run: {type(e).__name__}: {e}"})
+        finally:
+            await self.finalize()
+
+    async def _connect(self):
+        """Connect to Gemini while the caller line is already being read and recorded."""
+        if not await self.link.connect():
+            await self._fail("error_no_model_available"); return
+        self.ready = True
+        for f in self.pre_buf: await self.link.send_audio(f)       # what the caller said while we were connecting
+        self.pre_buf = []
+        await asyncio.sleep(max(0.0, self.cfg.get("greet_delay_s", 1.5) - self.now_s()))
+        if not self.heard_speech and not self.model_spoke: await self.link.send_text(KICK_TEXT)
+
+    async def _on_caller_audio(self, frame):
+        t = self.now_s()
+        self.caller_track.add(frame, t)
+        speaking = self.vad.update(frame, t * 1000)
+        if speaking: self.heard_speech = True
+        if self.cfg.get("forward_silence", True) or speaking or self.vad.in_hangover(t * 1000) or t * 1000 - self.last_sent_ms > 5000:
+            self.last_sent_ms = t * 1000
+            if self.ready: await self.link.send_audio(frame)
+            elif len(self.pre_buf) < 1000: self.pre_buf.append(frame)
+
+    async def _watchdog(self):
+        await asyncio.sleep(self.cfg.get("max_call_seconds", 900))
+        self.request_end("timeout")
+
+    async def _pacer(self):
+        try:
+            while True:
+                for f in self.playout.pump(self.now_s()):
+                    try: await self.ws.send(f)
+                    except Exception: return
+                await asyncio.sleep(0.01)
+        except asyncio.CancelledError: pass
+
+    # ---- Gemini messages
+    async def _on_message(self, m):
+        if m.usage_metadata:
+            raw = m.usage_metadata.model_dump(mode="json", by_alias=True, exclude_none=True)   # wire names, unchanged
+            self.usage.append(raw); self.usage_index.append({"i": len(self.usage) - 1, "t_ms": self.ms(), "model": self.link.model})
+        if m.session_resumption_update and m.session_resumption_update.resumable and m.session_resumption_update.new_handle:
+            self.link.handle = m.session_resumption_update.new_handle
+        if m.go_away:
+            self.log("gemini->agent", {"go_away": str(m.go_away.time_left)}); asyncio.create_task(self._reconnect("go_away"))
+        if m.tool_call: await self._on_tool_call(m.tool_call)
+        sc = m.server_content
+        if not sc: return
+        if sc.model_turn:
+            for p in sc.model_turn.parts or []:
+                if p.inline_data and p.inline_data.data: self._on_ria_audio(p.inline_data.data)
+        if sc.input_transcription and sc.input_transcription.text:
+            self.caller_pending.append((sc.input_transcription.text, self.ms()))
+        if sc.output_transcription and sc.output_transcription.text:
+            self._ensure_turn().chunks.append((sc.output_transcription.text, self.open_turn.recv))
+        if sc.interrupted: await self._on_interrupted()
+        if sc.generation_complete or sc.turn_complete: self._close_turn()
+
+    def _ensure_turn(self):
+        if self.open_turn is None:
+            self._flush_caller()
+            self._tid += 1; self.open_turn = ATurn(self._tid); self.turns.append(self.open_turn)
+        return self.open_turn
+
+    def _on_ria_audio(self, pcm24):
+        self.model_spoke = True
+        t = self._ensure_turn(); pcm = self.down.push(pcm24)
+        t.recv += len(pcm) // 2; self.playout.push(t.id, pcm)
+
+    def _close_turn(self):
+        if self.open_turn is not None and not self.open_turn.closed:
+            self.open_turn.closed = True; self.playout.close_turn(self.open_turn.id)
+        self.open_turn = None
+
+    async def _on_interrupted(self):
+        cut = self.playout.clear(self.now_s())
+        for t in self.turns:
+            if t.id in cut: t.cut = True
+        self.open_turn = None
+        await self.send_json({"type": "clear"})
+
+    async def _on_tool_call(self, tc):
+        frs = []
+        for fc in tc.function_calls or []:
+            args = dict(fc.args or {})
+            try: resp = await tools_mod.execute(self, fc.name, args)
+            except Exception as e: resp = {"error": f"{type(e).__name__}: {e}"}
+            self.tool_log.append({"t_ms": self.ms(), "name": fc.name, "args": args, "response": resp})
+            frs.append(types.FunctionResponse(id=fc.id, name=fc.name, response=resp))
+        await self.link.send_tool_response(frs)
+
+    # ---- connection problems
+    async def _reconnect(self, why):
+        ok = await self.link.reconnect(why)
+        self.log("agent", {"reconnect": why, "ok": ok})
+        if not ok and not self.ending: await self._fail("error_gemini_disconnect")
+
+    async def _on_link_closed(self, exc):
+        self.log("gemini->agent", {"closed": f"{type(exc).__name__}: {str(exc)[:200]}"})
+        if self.ending or self.finalized: return
+        self.reconnect_fails += 1
+        if self.reconnect_fails > 2: await self._fail("error_gemini_disconnect")
+        else: await self._reconnect("dropped")
+
+    # ---- ending
+    def request_end(self, outcome):
+        if self.ending: return
+        self.ending = True; self.outcome = outcome
+        self.tasks.append(asyncio.create_task(self._end_flow(outcome)))
+
+    async def _end_flow(self, outcome):
+        deadline = time.monotonic() + 15; stable = None
+        await asyncio.sleep(0.3)
+        while time.monotonic() < deadline:
+            if self.open_turn is None and self.playout.idle(self.now_s()):
+                stable = stable or time.monotonic()
+                if time.monotonic() - stable > 1.2: break
+            else: stable = None
+            await asyncio.sleep(0.05)
+        await self.send_json({"type": "end", "outcome": outcome})
+        try: await self.ws.close()
+        except Exception: pass
+
+    async def _fail(self, outcome):
+        if self.ending: return
+        self.ending = True; self.outcome = outcome
+        try:
+            pcm = open(APOLOGY, "rb").read(); self._tid += 1
+            self.playout.push(self._tid, pcm); self.playout.close_turn(self._tid)
+            self.turns.append(ATurn(self._tid)); self.turns[-1].chunks = [("[apology audio] Maaf kijiye, abhi technical problem aa gayi hai. Main aapko thodi der mein dobara call karti hoon.", 0)]
+            self.turns[-1].recv = len(pcm) // 2; self.turns[-1].closed = True
+        except Exception: pass
+        if not self.tasks: self.tasks = [asyncio.create_task(self._pacer())]
+        await self._end_flow(outcome)
+
+    # ---- transcript + logs
+    def _flush_caller(self):
+        if not self.caller_pending: return
+        text = "".join(t for t, _ in self.caller_pending).strip(); arrive = self.caller_pending[0][1]; self.caller_pending = []
+        segs = self.vad.take_segments(self.now_s() * 1000)
+        start, end = (segs[0][0], segs[-1][1]) if segs else (arrive, arrive)
+        if text: self.caller_turns.append({"role": "caller", "text": devanagari_to_roman(text), "text_raw": text, "start_ms": int(start), "end_ms": int(end)})
+
+    def _transcript(self, end_s):
+        self._flush_caller(); out = list(self.caller_turns)
+        for t in self.turns:
+            if t.id not in self.playout.turn_first: continue
+            heard = self.playout.turn_sent.get(t.id, 0); keep, prev = [], 0
+            for text, pos in t.chunks:
+                if not t.cut or prev < heard: keep.append(text)
+                prev = pos
+            raw = "".join(keep).strip()
+            if not raw: continue
+            out.append({"role": "agent", "text": devanagari_to_roman(raw), "text_raw": raw,
+                        "start_ms": int(self.playout.turn_first[t.id] * 1000), "end_ms": int(self.playout.turn_end.get(t.id, end_s) * 1000),
+                        **({"cut_by_interruption": True} if t.cut else {})})
+        return sorted(out, key=lambda x: (x["start_ms"], x["role"] != "caller"))
+
+    async def finalize(self):
+        if self.finalized: return
+        self.finalized = True
+        end_s = self.now_s()
+        self.playout.clear(end_s)           # anything still unplayed when the line closed was never heard
+        for t in self.tasks: t.cancel()
+        await self.link.close()
+        try: await self.ws.close()
+        except Exception: pass
+        d = os.path.join(self.calls_dir, self.call_id); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "audio.wav"), "wb").write(stereo_wav(bytes(self.caller_track.buf), self.playout.render(), end_s))
+        entries = [{"model": x["model"], "usage": u} for u, x in zip(self.usage, self.usage_index)]
+        try: cr = pricing.cost_report(entries, time.strftime("%Y-%m-%d", time.gmtime(self.wall0)))
+        except Exception as e: cr = {"error": str(e), "usd": {"high": None, "low": None}}
+        call = {"call_id": self.call_id, "version": self.cfg["name"], "duration_s": round(end_s, 2), "models": self.link.models_used,
+                "model_attempts": self.link.attempts, "outcome": self.outcome or ("caller_hangup" if self.hung_up else "connection_closed"),
+                "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(self.wall0)),
+                "transcript": self._transcript(end_s), "events": self.events, "usage": self.usage, "usage_index": self.usage_index,
+                "cost_usd": cr["usd"]["high"], "cost_usd_low": cr["usd"]["low"], "cost_detail": cr,
+                "tool_calls": self.tool_log, "lead": self.lead, "prompt_sha256_16": self.prompt_sha,
+                "config": {k: v for k, v in self.cfg.items() if not k.startswith("_")}}
+        json.dump(call, open(os.path.join(d, "call.json"), "w"), indent=1, ensure_ascii=False)
