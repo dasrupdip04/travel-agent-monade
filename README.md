@@ -41,13 +41,13 @@ On a free key limits are per model and per day (they reset at midnight Pacific =
 
 | Model | Used for | Free limit |
 |---|---|---|
-| `gemini-4-live` | Ria | docs: 65k tokens/min, no request/day cap set; we hit no cap at ~60 sessions |
-| `gemini-3.8-live` | live simulated customers (3 of the 6 dev scenarios) | not published; no cap hit |
+| `gemini-4-live` | Ria | docs: 65k tokens/min, no request/day cap set. **Observed: a 1011 quota error after ~25 Live sessions in one day** |
+| `gemini-3.8-live` | live simulated customers (3 of the 6 dev scenarios) | not published; same ~25 sessions/day cap observed |
 | `gemini-3.8-flash` | judge + optimizer | **20 requests/day** (and 5/min). One round uses about 3 requests |
 | `gemini-3.8-flash-tts` | not needed (scripted-customer wavs are committed) | 10 requests/day |
 | `gemini-live-1` | cost experiments only | 20 sessions/day |
 
-So with a fresh free key you can run roughly 2 to 4 full rounds a day; `--quick` roughly halves the Live sessions. The loop stops at `--max-calls`, or cleanly at a daily-quota error, and never retries a daily-quota 429. Your own account may have different limits; the first lines printed are an estimate, check them against your quota page.
+So a fresh free key supports about 2 full rounds a day (about 10 agent sessions + 3 customer sessions each); `--quick` about doubles that. Use `--max-calls`. The loop stops at `--max-calls`, or cleanly at a daily-quota error, and never retries a daily-quota 429. Your own account may have different limits; the first lines printed are an estimate, check them against your quota page.
 
 ## Optional keys (nothing breaks without them)
 | Variable | Purpose |

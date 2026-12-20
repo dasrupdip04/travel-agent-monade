@@ -7,16 +7,17 @@
   "call_flow",
   "close"
  ],
- "status": "inconclusive",
+ "status": "rejected",
  "dev": {
   "n": 6,
-  "mean_overall": 2.18,
+  "mean_overall": 3.15,
   "gate_fail_counts": {
    "recording_disclosed": 1
   },
   "gate_failures": 1,
-  "cost_per_min_usd": 0.4711,
-  "cost_per_min_usd_low": 0.3778
+  "cost_per_min_usd": 0.463,
+  "cost_per_min_usd_low": 0.3694
  },
- "reject_reason": "live-model quota exhausted mid-batch: 3 of 6 dev calls got no model (interrupt_greeting, skeptical_interrupter, wrong_person); score not comparable. Not accepted; not re-run (free Live quota used up today)"
+ "reject_reason": "dev 3.15 did not improve on 3.23",
+ "heldout": null
 }

@@ -94,3 +94,8 @@
 {"ts": "2026-12-20T11:23:16Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": false, "note": "The read operation timed out"}
 {"ts": "2026-12-20T11:24:33Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}
 {"ts": "2026-12-20T11:26:07Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}
+{"ts": "2026-12-20T11:32:24Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T11:32:24Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T11:32:27Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T11:33:59Z", "day_pt": "2026-12-20", "model": "gemini-3.8-live", "kind": "live_session", "role": "sim_customer", "ok": true}
+{"ts": "2026-12-20T11:34:36Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}

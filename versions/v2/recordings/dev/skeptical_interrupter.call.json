@@ -1,41 +1,92 @@
 {
- "call_id": "v2-dev-1220164323-skeptical_interrupter-0",
+ "call_id": "v2-dev-retry-skeptical_interrupter-0",
  "version": "v2",
- "duration_s": 11.16,
- "models": [],
+ "duration_s": 94.04,
+ "models": [
+  "gemini-4-live"
+ ],
  "model_attempts": [
   {
    "model": "gemini-4-live",
-   "ok": false,
-   "error": "APIError: 1011 None. You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: h",
-   "t": 1797765208.847
-  },
-  {
-   "model": "gemini-3.8-live",
-   "ok": false,
-   "error": "APIError: 1011 None. You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: h",
-   "t": 1797765210.006
+   "ok": true,
+   "t": 1797766347.383
   }
  ],
- "outcome": "error_no_model_available",
- "started_at": "2026-12-20T11:13:27Z",
- "caller_audio_s": 11.16,
+ "outcome": "caller_hangup",
+ "started_at": "2026-12-20T11:32:24Z",
+ "caller_audio_s": 94.08,
  "transcript": [
   {
    "role": "agent",
-   "text": "[apology audio] Maaf kijiye, abhi technical problem aa gayi hai. Main aapko thodi der mein dobara call karti hoon.",
-   "text_raw": "[apology audio] Maaf kijiye, abhi technical problem aa gayi hai. Main aapko thodi der mein dobara call karti hoon.",
-   "start_ms": 2714,
-   "end_ms": 9926
+   "text": "Hello Amit, main Ria baat kar rahi hoon Thomas Cook India se, yeh call quality ke liye record kiya ja raha hai. Am I speaking with Amit?",
+   "text_raw": "Hello Amit, main Ria baat kar rahi hoon Thomas Cook India se, yeh call quality ke liye record kiya ja raha hai. Am I speaking with Amit?",
+   "start_ms": 3557,
+   "end_ms": 10866
+  },
+  {
+   "role": "caller",
+   "text": "Haan, hello. Haan, boliye kya baat hai?",
+   "text_raw": "Haan, hello. Haan, boliye kya baat hai?",
+   "start_ms": 12513,
+   "end_ms": 14573
+  },
+  {
+   "role": "agent",
+   "text": "Amit, aapne abhi thomascook.in pe Europe trip ke liye customize kiya tha na? Main wahi dekhne ke liye call kiya tha. Aapka plan Paris aur Interlaken jaane ka hai, toh aapke saath aur kaun travel kar raha hai?",
+   "text_raw": "Amit, aapne abhi thomascook.in pe Europe trip ke liye customize kiya tha na? Main wahi dekhne ke liye call kiya tha. Aapka plan Paris aur Interlaken jaane ka hai, toh aapke saath aur kaun travel kar raha hai?",
+   "start_ms": 15993,
+   "end_ms": 27217
+  },
+  {
+   "role": "caller",
+   "text": "Haan, meri wife travel kar rahi hai bas, hum dono hain.",
+   "text_raw": "Haan, meri wife travel kar rahi hai bas, hum dono hain.",
+   "start_ms": 28613,
+   "end_ms": 31473
+  },
+  {
+   "role": "agent",
+   "text": "Bahut badhiya! Aap dono ke liye yeh trip koi special occasion hai kya? Ya bas chill karne ka plan hai?",
+   "text_raw": "Bahut badhiya! Aap dono ke liye yeh trip koi special occasion hai kya? Ya bas chill karne ka plan hai?",
+   "start_ms": 32976,
+   "end_ms": 39062
+  },
+  {
+   "role": "caller",
+   "text": "Chutti manane ja rahe hain aur kuch nahi. Seedha total price bataiye kya hai?",
+   "text_raw": "Chutti manane ja rahe hain aur kuch nahi. Seedha total price bataiye kya hai?",
+   "start_ms": 40212,
+   "end_ms": 43814
+  },
+  {
+   "role": "agent",
+   "text": "Online builder ka price indicative tha. Aisa customise May trip expert itinerary mangta hai. Waise, group packages mein hamare pass 'Europe for All' ya 'European Dhamaka' hai. 'Europe for All' land only aapko padega Rs 1,56,601 per adult. Aur flights mila ke total padega lagbhag Rs 4,59,000 do logon ke liye.",
+   "text_raw": "Online builder ka price indicative tha. Aisa customise May trip expert itinerary mangta hai. Waise, group packages mein hamare pass 'Europe for All' ya 'European Dhamaka' hai. 'Europe for All' land only aapko padega Rs 1,56,601 per adult. Aur flights mila ke total padega lagbhag Rs 4,59,000 do logon ke liye.",
+   "start_ms": 45395,
+   "end_ms": 65427
+  },
+  {
+   "role": "caller",
+   "text": "Arre rukiye rukiye, are you a robot or a real person? MakeMyTrip wale toh isse kam quote kar rahe hain. Aap seedha 20% discount dijiye.",
+   "text_raw": "Arre rukiye rukiye, are you a robot or a real person? MakeMyTrip wale toh isse kam quote kar rahe hain. Aap seedha 20% discount dijiye.",
+   "start_ms": 66714,
+   "end_ms": 74034
+  },
+  {
+   "role": "agent",
+   "text": "Haan, main Thomas Cook ki AI holiday consultant hoon. Aur jahan tak discount ki baat hai, hamare packages mein early-bird discounts pehle se hi built-in hote hain. Main alag se 20% off nahi de sakti.",
+   "text_raw": "Haan, main Thomas Cook ki AI holiday consultant hoon. Aur jahan tak discount ki baat hai, hamare packages mein early-bird discounts pehle se hi built-in hote hain. Main alag se 20% off nahi de sakti.",
+   "start_ms": 75563,
+   "end_ms": 87093
   }
  ],
  "events": [
   {
-   "t_ms": 2,
+   "t_ms": 4,
    "dir": "caller->agent",
    "msg": {
     "type": "start",
-    "call_id": "v2-dev-1220164323-skeptical_interrupter-0",
+    "call_id": "v2-dev-retry-skeptical_interrupter-0",
     "lead": {
      "Customer first name": "Amit",
      "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
@@ -50,36 +101,177 @@
    }
   },
   {
-   "t_ms": 11153,
-   "dir": "agent->caller",
+   "t_ms": 94039,
+   "dir": "caller->agent",
    "msg": {
-    "type": "end",
-    "outcome": "error_no_model_available"
+    "type": "hangup"
    }
   }
  ],
- "usage": [],
- "usage_index": [],
- "cost_usd": 0.0,
- "cost_usd_low": 0.0,
+ "usage": [
+  {
+   "promptTokenCount": 48145,
+   "responseTokenCount": 544,
+   "thoughtsTokenCount": 110,
+   "totalTokenCount": 48799,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23411
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 189
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 48805,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 749,
+   "thoughtsTokenCount": 86,
+   "totalTokenCount": 49640,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23455
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 258
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 288
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 49773,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 401,
+   "thoughtsTokenCount": 49,
+   "totalTokenCount": 50223,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23523
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 638
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 152
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 50443,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 1220,
+   "thoughtsTokenCount": 82,
+   "totalTokenCount": 51745,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23570
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 902
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 501
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 52213,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 804,
+   "thoughtsTokenCount": 133,
+   "totalTokenCount": 53150,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23703
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1604
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 293
+    }
+   ]
+  }
+ ],
+ "usage_index": [
+  {
+   "i": 0,
+   "t_ms": 10853,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 1,
+   "t_ms": 27213,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 2,
+   "t_ms": 39004,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 3,
+   "t_ms": 65407,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 4,
+   "t_ms": 87057,
+   "model": "gemini-4-live"
+  }
+ ],
+ "cost_usd": 0.530084,
+ "cost_usd_low": 0.408482,
  "cost_detail": {
-  "reports": 0,
+  "reports": 5,
   "tokens": {
-   "prompt_labeled": {},
-   "prompt_unlabeled": 0,
-   "cached": 0,
-   "response_labeled": {},
-   "response_unlabeled": 0,
-   "thoughts": 0,
+   "prompt_labeled": {
+    "TEXT": 117662,
+    "AUDIO": 3402
+   },
+   "prompt_unlabeled": 46395,
+   "cached": 81920,
+   "response_labeled": {
+    "AUDIO": 1423
+   },
+   "response_unlabeled": 2295,
+   "thoughts": 460,
    "tool_use_prompt": 0,
-   "total_reported": 0
+   "total_reported": 253557
   },
   "usd": {
-   "labeled": 0.0,
-   "unlabeled_high": 0.0,
-   "unlabeled_low": 0.0,
-   "high": 0.0,
-   "low": 0.0
+   "labeled": 0.363359,
+   "unlabeled_high": 0.166725,
+   "unlabeled_low": 0.045124,
+   "high": 0.530084,
+   "low": 0.408482
   },
   "price_snapshot": "2026-12-20"
  },

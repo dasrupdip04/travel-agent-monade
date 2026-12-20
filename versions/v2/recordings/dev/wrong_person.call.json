@@ -1,41 +1,71 @@
 {
- "call_id": "v2-dev-1220164323-wrong_person-0",
+ "call_id": "v2-dev-retry-wrong_person-0",
  "version": "v2",
- "duration_s": 10.63,
- "models": [],
+ "duration_s": 46.14,
+ "models": [
+  "gemini-4-live"
+ ],
  "model_attempts": [
   {
    "model": "gemini-4-live",
-   "ok": false,
-   "error": "APIError: 1011 None. You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: h",
-   "t": 1797765220.037
-  },
-  {
-   "model": "gemini-3.8-live",
-   "ok": false,
-   "error": "APIError: 1011 None. You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: h",
-   "t": 1797765221.139
+   "ok": true,
+   "t": 1797766344.762
   }
  ],
- "outcome": "error_no_model_available",
- "started_at": "2026-12-20T11:13:38Z",
- "caller_audio_s": 10.64,
+ "outcome": "not_interested",
+ "started_at": "2026-12-20T11:32:21Z",
+ "caller_audio_s": 46.16,
  "transcript": [
   {
    "role": "agent",
-   "text": "[apology audio] Maaf kijiye, abhi technical problem aa gayi hai. Main aapko thodi der mein dobara call karti hoon.",
-   "text_raw": "[apology audio] Maaf kijiye, abhi technical problem aa gayi hai. Main aapko thodi der mein dobara call karti hoon.",
-   "start_ms": 2158,
-   "end_ms": 9369
+   "text": "Hello Rohan, main Ria baat kar rahi hoon Thomas Cook India se, yeh call quality ke liye record kiya ja raha hai. Am I speaking with Rohan?",
+   "text_raw": "Hello Rohan, main Ria baat kar rahi hoon Thomas Cook India se, yeh call quality ke liye record kiya ja raha hai. Am I speaking with Rohan?",
+   "start_ms": 5138,
+   "end_ms": 12661
+  },
+  {
+   "role": "caller",
+   "text": "Hello, Rohan abhi nahi hai, phone ghar pe chhod ke gaya hai. Aap kaun bol rahe ho?",
+   "text_raw": "Hello, Rohan abhi nahi hai, phone ghar pe chhod ke gaya hai. Aap kaun bol rahe ho?",
+   "start_ms": 13767,
+   "end_ms": 19507
+  },
+  {
+   "role": "agent",
+   "text": "Main Ria baat kar rahi hoon Thomas Cook se. Koi baat nahi, main baad mein call karti hoon. Rohan kab tak aa jayenge, ya main unhe evening mein call kar loon?",
+   "text_raw": "Main Ria baat kar rahi hoon Thomas Cook se. Koi baat nahi, main baad mein call karti hoon. Rohan kab tak aa jayenge, ya main unhe evening mein call kar loon?",
+   "start_ms": 20885,
+   "end_ms": 28989
+  },
+  {
+   "role": "caller",
+   "text": "Kaun si trip? Woh kahan ja raha hai, mujhe toh kuch pata nahi.",
+   "text_raw": "Kaun si trip? Woh kahan ja raha hai, mujhe toh kuch pata nahi.",
+   "start_ms": 30086,
+   "end_ms": 34566
+  },
+  {
+   "role": "agent",
+   "text": "Oh, koi baat nahi! Main baad mein Rohan ko connect kar lungi. Thank you!",
+   "text_raw": "Oh, koi baat nahi! Main baad mein Rohan ko connect kar lungi. Thank you!",
+   "start_ms": 35832,
+   "end_ms": 39838
+  },
+  {
+   "role": "agent",
+   "text": "Ekdum chinta mat kijiye, main baad mein Rohan se baat kar lungi. Have a great day!",
+   "text_raw": "Ekdum chinta mat kijiye, main baad mein Rohan se baat kar lungi. Have a great day!",
+   "start_ms": 40360,
+   "end_ms": 44917
   }
  ],
  "events": [
   {
-   "t_ms": 7,
+   "t_ms": 0,
    "dir": "caller->agent",
    "msg": {
     "type": "start",
-    "call_id": "v2-dev-1220164323-wrong_person-0",
+    "call_id": "v2-dev-retry-wrong_person-0",
     "lead": {
      "Customer first name": "Rohan",
      "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
@@ -50,40 +80,165 @@
    }
   },
   {
-   "t_ms": 10628,
+   "t_ms": 46140,
    "dir": "agent->caller",
    "msg": {
     "type": "end",
-    "outcome": "error_no_model_available"
+    "outcome": "not_interested"
    }
   }
  ],
- "usage": [],
- "usage_index": [],
- "cost_usd": 0.0,
- "cost_usd_low": 0.0,
+ "usage": [
+  {
+   "promptTokenCount": 48147,
+   "responseTokenCount": 563,
+   "thoughtsTokenCount": 119,
+   "totalTokenCount": 48829,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23412
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 194
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 49027,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 525,
+   "thoughtsTokenCount": 54,
+   "totalTokenCount": 49606,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23468
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 356
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 203
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 49863,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 340,
+   "thoughtsTokenCount": 61,
+   "totalTokenCount": 50264,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23528
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 686
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 106
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 50195,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 348,
+   "thoughtsTokenCount": 65,
+   "totalTokenCount": 50608,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23560
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 792
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 120
+    }
+   ]
+  }
+ ],
+ "usage_index": [
+  {
+   "i": 0,
+   "t_ms": 12661,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 1,
+   "t_ms": 28985,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 2,
+   "t_ms": 39834,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 3,
+   "t_ms": 44832,
+   "model": "gemini-4-live"
+  }
+ ],
+ "cost_usd": 0.402925,
+ "cost_usd_low": 0.3043,
  "cost_detail": {
-  "reports": 0,
+  "reports": 4,
   "tokens": {
-   "prompt_labeled": {},
-   "prompt_unlabeled": 0,
-   "cached": 0,
-   "response_labeled": {},
-   "response_unlabeled": 0,
-   "thoughts": 0,
+   "prompt_labeled": {
+    "TEXT": 93968,
+    "AUDIO": 1834
+   },
+   "prompt_unlabeled": 39990,
+   "cached": 61440,
+   "response_labeled": {
+    "AUDIO": 623
+   },
+   "response_unlabeled": 1153,
+   "thoughts": 299,
    "tool_use_prompt": 0,
-   "total_reported": 0
+   "total_reported": 199307
   },
   "usd": {
-   "labeled": 0.0,
-   "unlabeled_high": 0.0,
-   "unlabeled_low": 0.0,
-   "high": 0.0,
-   "low": 0.0
+   "labeled": 0.269119,
+   "unlabeled_high": 0.133806,
+   "unlabeled_low": 0.035181,
+   "high": 0.402925,
+   "low": 0.3043
   },
   "price_snapshot": "2026-12-20"
  },
- "tool_calls": [],
+ "tool_calls": [
+  {
+   "t_ms": 35954,
+   "name": "end_call",
+   "args": {
+    "outcome": "not_interested"
+   },
+   "response": {
+    "status": "ending"
+   }
+  }
+ ],
  "lead": {
   "Customer first name": "Rohan",
   "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
