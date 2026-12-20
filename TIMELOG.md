@@ -5,6 +5,6 @@
 | Reading + research + plan (chat) | ~13:20 - 13:36 | brief, data, 12 screenshots, Gemini docs research. Start time not recorded precisely |
 | Stage 0 scaffold + spikes | 13:36 - 14:04 | models, prices (primary source), limits, Hinglish, usage, barge-in. Commits b1aa118, 7b71e4a |
 | Stage 1 agent + baseline | 14:04 - 14:35 | interface-compliant server, pacing/recorder, web page, tests. Includes two self-found bugs (receive() loop, late caller recording) |
-| Stage 2 measurement layer | (in progress) | |
+| Stage 2 measurement layer | 14:35 - 15:01 | personas/rubric/sim caller/judge/runner/report; smoke runs 01 (found 3 bugs) and 02 |
 
-Total so far: roughly 1h15m of the ~6h the brief expects.
+Budget (owner, 20 Dec ~14:45): about 1h used; 4-6h left for the whole project. Plan: Stage 3 improvement loop ~2h, Stage 4 cost ~1h, Stage 5 hardening + docs ~1.5h.

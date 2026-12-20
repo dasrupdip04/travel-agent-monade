@@ -46,11 +46,13 @@ class EnergyVAD:
         return segs
 
 class CallerTrack:
-    """Caller line aligned to call time: gaps are padded with silence."""
-    def __init__(self): self.buf = bytearray()
+    """Caller line on the call timeline. The caller streams continuously (silence included), so frames are appended
+    contiguously; only a late FIRST frame is padded. (Padding by wall clock double-counts when the server loop stalls.)"""
+    def __init__(self): self.buf = bytearray(); self.started = False
     def add(self, frame: bytes, now_s: float):
-        want = int(now_s * SR) * 2
-        if len(self.buf) < want - 3200: self.buf += b"\x00" * (want - 3200 - len(self.buf))
+        if not self.started:
+            self.started = True
+            if now_s > 0.1: self.buf += b"\x00" * (int(now_s * SR) * 2)
         self.buf += frame
 
 def stereo_wav(left: bytes, right: bytes, total_s: float) -> bytes:

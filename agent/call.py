@@ -34,7 +34,7 @@ class Call:
         self.heard_speech = False; self.model_spoke = False; self.last_sent_ms = 0
         self.log("caller->agent", start_msg)
         self.tasks = []; self.done = asyncio.Event(); self.reconnect_fails = 0
-        self.ready = False; self.pre_buf = []
+        self.ready = False; self.pre_buf = []; self.up_q = asyncio.Queue(maxsize=3000)
 
     # ---- clock / logging
     def now_s(self): return time.monotonic() - self.t0
@@ -48,7 +48,7 @@ class Call:
     # ---- main
     async def run(self):
         try:
-            self.tasks = [asyncio.create_task(self._pacer()), asyncio.create_task(self._connect()), asyncio.create_task(self._watchdog())]
+            self.tasks = [asyncio.create_task(self._pacer()), asyncio.create_task(self._connect()), asyncio.create_task(self._watchdog()), asyncio.create_task(self._uplink())]
             async for msg in self.ws:
                 if isinstance(msg, (bytes, bytearray)): await self._on_caller_audio(bytes(msg))
                 else:
@@ -66,10 +66,14 @@ class Call:
         if not await self.link.connect():
             await self._fail("error_no_model_available"); return
         self.ready = True
-        for f in self.pre_buf: await self.link.send_audio(f)       # what the caller said while we were connecting
+        for f in self.pre_buf: await self.up_q.put(f)              # what the caller said while we were connecting
         self.pre_buf = []
         await asyncio.sleep(max(0.0, self.cfg.get("greet_delay_s", 1.5) - self.now_s()))
         if not self.heard_speech and not self.model_spoke: await self.link.send_text(KICK_TEXT)
+
+    async def _uplink(self):
+        while True:
+            await self.link.send_audio(await self.up_q.get())
 
     async def _on_caller_audio(self, frame):
         t = self.now_s()
@@ -78,7 +82,9 @@ class Call:
         if speaking: self.heard_speech = True
         if self.cfg.get("forward_silence", True) or speaking or self.vad.in_hangover(t * 1000) or t * 1000 - self.last_sent_ms > 5000:
             self.last_sent_ms = t * 1000
-            if self.ready: await self.link.send_audio(frame)
+            if self.ready:
+                try: self.up_q.put_nowait(frame)
+                except asyncio.QueueFull: pass
             elif len(self.pre_buf) < 1000: self.pre_buf.append(frame)
 
     async def _watchdog(self):
@@ -233,7 +239,7 @@ class Call:
         call = {"call_id": self.call_id, "version": self.cfg["name"], "duration_s": round(end_s, 2), "models": self.link.models_used,
                 "model_attempts": self.link.attempts, "outcome": self.outcome or ("caller_hangup" if self.hung_up else "connection_closed"),
                 "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(self.wall0)),
-                "transcript": self._transcript(end_s), "events": self.events, "usage": self.usage, "usage_index": self.usage_index,
+                "caller_audio_s": round(len(self.caller_track.buf) / 2 / SR, 2), "transcript": self._transcript(end_s), "events": self.events, "usage": self.usage, "usage_index": self.usage_index,
                 "cost_usd": cr["usd"]["high"], "cost_usd_low": cr["usd"]["low"], "cost_detail": cr,
                 "tool_calls": self.tool_log, "lead": self.lead, "prompt_sha256_16": self.prompt_sha,
                 "config": {k: v for k, v in self.cfg.items() if not k.startswith("_")}}
