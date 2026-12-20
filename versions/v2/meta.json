@@ -7,7 +7,7 @@
   "call_flow",
   "close"
  ],
- "status": "rejected",
+ "status": "inconclusive",
  "dev": {
   "n": 6,
   "mean_overall": 2.18,
@@ -18,5 +18,5 @@
   "cost_per_min_usd": 0.4711,
   "cost_per_min_usd_low": 0.3778
  },
- "reject_reason": "dev score 2.18 did not improve on 3.23 (held-out not run)"
+ "reject_reason": "live-model quota exhausted mid-batch: 3 of 6 dev calls got no model (interrupt_greeting, skeptical_interrupter, wrong_person); score not comparable. Not accepted; not re-run (free Live quota used up today)"
 }

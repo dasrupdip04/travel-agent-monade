@@ -10,7 +10,7 @@ PRE = {"gemini-live-1": (21, "live_session", "probes + limit test: 21 sessions, 
        "gemini-3.8-flash": (14, "request", "judge calls in smoke runs + calibration (approx.)"),
        "gemini-3.8-flash-tts": (22, "request", "caller audio, apology, voice-sample prep (approx.)")}
 LIMITS = {"gemini-live-1": "Free: 5 RPM, 20 RPD, 5 concurrent (documented AND confirmed: quota error after ~21 sessions)",
-          "gemini-4-live": "Free: RPM/RPD 'Not set' in docs, TPM 65,000. No cap hit so far (14 sessions + 4 sim sessions on 3.8-live fine)",
+          "gemini-4-live": "**Observed on the 2nd key: 1011 quota error after ~25 Live sessions in a day (4-live and 3.8-live both; the daily Live-session cap seems ~20-25)**. Docs: RPM/RPD 'Not set' in docs, TPM 65,000. No cap hit so far (14 sessions + 4 sim sessions on 3.8-live fine)",
           "gemini-3.8-live": "Not published on the rate-limit page; no cap hit so far",
           "gemini-3.8-flash": "**MEASURED from the 429: 20 generate_content requests/day on Free Tier (GenerateRequestsPerDayPerProjectPerModel-FreeTier). Exhausted on 20 Dec; resets ~13:30 IST 21 Dec**",
           "gemini-3.8-flash-tts": "**MEASURED from the 429: 10 requests/day on Free Tier. Exhausted on 20 Dec; resets ~13:30 IST 21 Dec**",
