@@ -1,0 +1,6 @@
+{
+  "extends": "baseline",
+  "name": "v2",
+  "prompt_dir": "prompt",
+  "description": "v2, child of v1"
+}

@@ -1,0 +1,119 @@
+{
+ "call_id": "v2-dev-1220164323-wrong_person-0",
+ "version": "v2",
+ "duration_s": 10.63,
+ "models": [],
+ "model_attempts": [
+  {
+   "model": "gemini-4-live",
+   "ok": false,
+   "error": "APIError: 1011 None. You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: h",
+   "t": 1797765220.037
+  },
+  {
+   "model": "gemini-3.8-live",
+   "ok": false,
+   "error": "APIError: 1011 None. You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: h",
+   "t": 1797765221.139
+  }
+ ],
+ "outcome": "error_no_model_available",
+ "started_at": "2026-12-20T11:13:38Z",
+ "caller_audio_s": 10.64,
+ "transcript": [
+  {
+   "role": "agent",
+   "text": "[apology audio] Maaf kijiye, abhi technical problem aa gayi hai. Main aapko thodi der mein dobara call karti hoon.",
+   "text_raw": "[apology audio] Maaf kijiye, abhi technical problem aa gayi hai. Main aapko thodi der mein dobara call karti hoon.",
+   "start_ms": 2158,
+   "end_ms": 9369
+  }
+ ],
+ "events": [
+  {
+   "t_ms": 7,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "start",
+    "call_id": "v2-dev-1220164323-wrong_person-0",
+    "lead": {
+     "Customer first name": "Rohan",
+     "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+     "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+     "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+     "Travellers": "2 adults, 1 room",
+     "Preferences selected": "Sightseeing; At Good Hotels",
+     "Budget typed": "Rs 5,00,000 for all travellers",
+     "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+     "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+    }
+   }
+  },
+  {
+   "t_ms": 10628,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "end",
+    "outcome": "error_no_model_available"
+   }
+  }
+ ],
+ "usage": [],
+ "usage_index": [],
+ "cost_usd": 0.0,
+ "cost_usd_low": 0.0,
+ "cost_detail": {
+  "reports": 0,
+  "tokens": {
+   "prompt_labeled": {},
+   "prompt_unlabeled": 0,
+   "cached": 0,
+   "response_labeled": {},
+   "response_unlabeled": 0,
+   "thoughts": 0,
+   "tool_use_prompt": 0,
+   "total_reported": 0
+  },
+  "usd": {
+   "labeled": 0.0,
+   "unlabeled_high": 0.0,
+   "unlabeled_low": 0.0,
+   "high": 0.0,
+   "low": 0.0
+  },
+  "price_snapshot": "2026-12-20"
+ },
+ "tool_calls": [],
+ "lead": {
+  "Customer first name": "Rohan",
+  "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+  "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+  "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+  "Travellers": "2 adults, 1 room",
+  "Preferences selected": "Sightseeing; At Good Hotels",
+  "Budget typed": "Rs 5,00,000 for all travellers",
+  "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+  "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+ },
+ "prompt_sha256_16": "d27b20a9de89089d",
+ "config": {
+  "name": "v2",
+  "description": "v2, child of v1",
+  "prompt_file": "prompt.md",
+  "data_in_prompt": "raw",
+  "model_chain": [
+   "gemini-4-live",
+   "gemini-3.8-live"
+  ],
+  "voice": "Sulafat",
+  "forward_silence": true,
+  "context_compression": false,
+  "thinking_level": null,
+  "transcription": true,
+  "greet_delay_s": 1.5,
+  "playout_lead_s": 0.25,
+  "max_call_seconds": 600,
+  "prompt_dir": "prompt",
+  "extends": "baseline"
+ }
+}

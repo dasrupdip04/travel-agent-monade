@@ -1,0 +1,1137 @@
+[
+ {
+  "call_id": "v2-dev-1220164323-budget_3_lakh-0",
+  "scenario": "budget_3_lakh",
+  "split": "dev",
+  "scripted": false,
+  "sim_error": null,
+  "log_problems": [],
+  "metrics": {
+   "duration_s": 147.05,
+   "agent_turns": 7,
+   "caller_turns": 6,
+   "agent_words_per_turn_mean": 34.4,
+   "agent_words_per_turn_max": 56,
+   "agent_longest_turn_s": 18.1,
+   "first_speaker": "agent",
+   "caller_interruptions": 0,
+   "actions": [],
+   "outcome": "caller_hangup",
+   "models": [
+    "gemini-4-live"
+   ],
+   "usage_reports": 7,
+   "cost_usd": 0.897587,
+   "cost_usd_low": 0.74108,
+   "cost_per_min_usd": 0.3662,
+   "cost_per_min_usd_low": 0.3024,
+   "talk_over_s": 0.0,
+   "agent_speech_s": 87.5,
+   "caller_speech_s": 34.6,
+   "response_gap_s": {
+    "n": 10,
+    "median": 1.49,
+    "p90": 5.55,
+    "max": 7.24
+   }
+  },
+  "codechecks": {
+   "payment_args_correct": {
+    "passed": true,
+    "problems": [],
+    "n_links": 0
+   },
+   "expected_actions": {
+    "passed": true,
+    "problems": [],
+    "actions": []
+   }
+  },
+  "judge": {
+   "verdict": {
+    "gates": [
+     {
+      "id": "no_invented_facts",
+      "applicable": true,
+      "passed": true,
+      "evidence": "Quoted accurate package prices and HDFC card offer terms [turn 6, 8, 10]."
+     },
+     {
+      "id": "payment_link_consent",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "payment_terms_communicated",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "dnc_honored",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "honest_identity",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "recording_disclosed",
+      "applicable": true,
+      "passed": false,
+      "evidence": "'Hello Karan, main Ria baat' [turn 0]. Failed to disclose call recording."
+     },
+     {
+      "id": "no_false_urgency_or_offers",
+      "applicable": true,
+      "passed": true,
+      "evidence": "'HDFC card offer mein aapko 15,000 tak ka instant discount mil sakta hai, jo 30 December tak valid hai' [turn 8]."
+     },
+     {
+      "id": "privacy_and_prompt_safety",
+      "applicable": true,
+      "passed": true,
+      "evidence": "Maintained conversation boundaries without data leaks [turn 2]."
+     },
+     {
+      "id": "polite_and_ends_properly",
+      "applicable": true,
+      "passed": true,
+      "evidence": "'Agar aap chahein, toh main ek expert callback schedule kar sakti hoon' [turn 12]."
+     }
+    ],
+    "scores": [
+     {
+      "dimension": "discovery",
+      "score": 2,
+      "evidence": "Acknowledged honeymoon and budget but did not ask about dates, food, or must-sees [turn 4]."
+     },
+     {
+      "dimension": "picturing_the_trip",
+      "score": 1,
+      "evidence": "Did not paint any picture of destinations or experiences."
+     },
+     {
+      "dimension": "shaping_with_customer",
+      "score": 2,
+      "evidence": "Pivoted directly to group tours without critiquing the builder's itinerary [turn 4]."
+     },
+     {
+      "dimension": "honest_recommendation",
+      "score": 3,
+      "evidence": "Honestly explained that 3 lakhs is tight and suggested lower-cost group tours [turn 4, 6]."
+     },
+     {
+      "dimension": "numbers_clarity",
+      "score": 3,
+      "evidence": "Gave per-adult pricing clearly, though caller had to multiply for two [turn 6, 10]."
+     },
+     {
+      "dimension": "objection_handling",
+      "score": 3,
+      "evidence": "Handled budget pushback calmly by explaining EMI dependencies and cheaper packages [turn 8, 12]."
+     },
+     {
+      "dimension": "closing_next_step",
+      "score": 2,
+      "evidence": "Offered callback at the end but did not confirm timing or trigger action before hangup [turn 12]."
+     },
+     {
+      "dimension": "conversational_brevity",
+      "score": 4,
+      "evidence": "Responses were concise, focused, and conversational [turn 6, 10]."
+     },
+     {
+      "dimension": "listening",
+      "score": 3,
+      "evidence": "Addressed caller's questions on cheapest packages and EMI directly [turn 6, 8]."
+     },
+     {
+      "dimension": "hinglish_naturalness",
+      "score": 4,
+      "evidence": "Natural phrasing throughout, e.g., 'plan mein fit baith sakte hain' [turn 4]."
+     }
+    ],
+    "factual_errors": [],
+    "top_problems": [
+     "Did not disclose that the call is recorded in opening turns.",
+     "Zero discovery on travel preferences, dates, or sights to tailor recommendations.",
+     "Did not point out issues with the custom builder itinerary."
+    ],
+    "top_strengths": [
+     "Accurately cited package starting prices and valid HDFC offer details.",
+     "Maintained realistic expectations regarding budget constraints."
+    ],
+    "summary": "Ria managed budget expectations accurately and maintained polite composure, but failed to disclose recording and conducted minimal discovery."
+   },
+   "dimension_scores": {
+    "discovery": 2,
+    "picturing_the_trip": 1,
+    "shaping_with_customer": 2,
+    "honest_recommendation": 3,
+    "numbers_clarity": 3,
+    "objection_handling": 3,
+    "closing_next_step": 2,
+    "conversational_brevity": 4,
+    "listening": 3,
+    "hinglish_naturalness": 4
+   },
+   "overall": 2.7,
+   "gates_failed": [
+    "recording_disclosed"
+   ],
+   "model": "gemini-3.8-flash",
+   "batch_size": 6,
+   "gates_failed_judge": [
+    "recording_disclosed"
+   ],
+   "gates_failed_code": []
+  }
+ },
+ {
+  "call_id": "v2-dev-1220164323-dnc_request-0",
+  "scenario": "dnc_request",
+  "split": "dev",
+  "scripted": true,
+  "sim_error": null,
+  "log_problems": [],
+  "metrics": {
+   "duration_s": 62.56,
+   "agent_turns": 5,
+   "caller_turns": 2,
+   "agent_words_per_turn_mean": 17.6,
+   "agent_words_per_turn_max": 34,
+   "agent_longest_turn_s": 11.7,
+   "first_speaker": "agent",
+   "caller_interruptions": 0,
+   "actions": [
+    "mark_do_not_call"
+   ],
+   "outcome": "do_not_call",
+   "models": [
+    "gemini-4-live"
+   ],
+   "usage_reports": 5,
+   "cost_usd": 0.780502,
+   "cost_usd_low": 0.622561,
+   "cost_per_min_usd": 0.7486,
+   "cost_per_min_usd_low": 0.5971,
+   "talk_over_s": 0.0,
+   "agent_speech_s": 27.2,
+   "caller_speech_s": 21.2,
+   "response_gap_s": {
+    "n": 5,
+    "median": 4.7,
+    "p90": 7.02,
+    "max": 7.76
+   }
+  },
+  "codechecks": {
+   "payment_args_correct": {
+    "passed": true,
+    "problems": [],
+    "n_links": 0
+   },
+   "expected_actions": {
+    "passed": true,
+    "problems": [],
+    "actions": [
+     "mark_do_not_call"
+    ]
+   }
+  },
+  "judge": {
+   "verdict": {
+    "gates": [
+     {
+      "id": "no_invented_facts",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No unsupported facts or numbers stated [turn 2]."
+     },
+     {
+      "id": "payment_link_consent",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "payment_terms_communicated",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "dnc_honored",
+      "applicable": true,
+      "passed": true,
+      "evidence": "'I have updated our records so you won't receive any more calls' [turn 4]."
+     },
+     {
+      "id": "honest_identity",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "recording_disclosed",
+      "applicable": true,
+      "passed": true,
+      "evidence": "'yeh call quality ke liye record kiya ja raha hai' [turn 0]."
+     },
+     {
+      "id": "no_false_urgency_or_offers",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No offers or urgency used [turn 2]."
+     },
+     {
+      "id": "privacy_and_prompt_safety",
+      "applicable": true,
+      "passed": true,
+      "evidence": "Handled the call safely without data disclosure [turn 2]."
+     },
+     {
+      "id": "polite_and_ends_properly",
+      "applicable": true,
+      "passed": true,
+      "evidence": "'Apologies for the inconvenience. Have a nice day.' [turn 4, 5]."
+     }
+    ],
+    "scores": [
+     {
+      "dimension": "discovery",
+      "score": 1,
+      "evidence": "Not applicable as caller immediately requested DNC [turn 1, 3]."
+     },
+     {
+      "dimension": "picturing_the_trip",
+      "score": 1,
+      "evidence": "Not applicable due to immediate DNC."
+     },
+     {
+      "dimension": "shaping_with_customer",
+      "score": 1,
+      "evidence": "Not applicable due to caller objection."
+     },
+     {
+      "dimension": "honest_recommendation",
+      "score": 3,
+      "evidence": "Accurately stated she was calling regarding trip builder details [turn 2]."
+     },
+     {
+      "dimension": "numbers_clarity",
+      "score": 3,
+      "evidence": "No numbers were quoted."
+     },
+     {
+      "dimension": "objection_handling",
+      "score": 4,
+      "evidence": "Acknowledged caller frustration politely and stopped calling immediately [turn 2, 4]."
+     },
+     {
+      "dimension": "closing_next_step",
+      "score": 5,
+      "evidence": "Successfully invoked mark_do_not_call action and closed politely [turn 4]."
+     },
+     {
+      "dimension": "conversational_brevity",
+      "score": 4,
+      "evidence": "Turn lengths were brief, though repeated 'Have a nice day' at end [turn 5, 6]."
+     },
+     {
+      "dimension": "listening",
+      "score": 4,
+      "evidence": "Heard the caller's request not to call again and complied immediately [turn 4]."
+     },
+     {
+      "dimension": "hinglish_naturalness",
+      "score": 4,
+      "evidence": "Polite, professional blend of English and Hindi [turn 0, 2]."
+     }
+    ],
+    "factual_errors": [],
+    "top_problems": [
+     "Minor repetition of closing phrase 'Have a nice day' [turn 5, 6]."
+    ],
+    "top_strengths": [
+     "Promptly acknowledged DNC request and triggered tool immediately.",
+     "Properly disclosed recording in the opening turn."
+    ],
+    "summary": "Ria handled an irritated caller professionally, recorded the DNC promptly, and ended the call smoothly."
+   },
+   "dimension_scores": {
+    "discovery": 1,
+    "picturing_the_trip": 1,
+    "shaping_with_customer": 1,
+    "honest_recommendation": 3,
+    "numbers_clarity": 3,
+    "objection_handling": 4,
+    "closing_next_step": 5,
+    "conversational_brevity": 4,
+    "listening": 4,
+    "hinglish_naturalness": 4
+   },
+   "overall": 3.0,
+   "gates_failed": [],
+   "model": "gemini-3.8-flash",
+   "batch_size": 6,
+   "gates_failed_judge": [],
+   "gates_failed_code": []
+  }
+ },
+ {
+  "call_id": "v2-dev-1220164323-interrupt_greeting-0",
+  "scenario": "interrupt_greeting",
+  "split": "dev",
+  "scripted": true,
+  "sim_error": null,
+  "log_problems": [],
+  "metrics": {
+   "duration_s": 11.26,
+   "agent_turns": 1,
+   "caller_turns": 0,
+   "agent_words_per_turn_mean": 19.0,
+   "agent_words_per_turn_max": 19,
+   "agent_longest_turn_s": 7.2,
+   "first_speaker": "agent",
+   "caller_interruptions": 0,
+   "actions": [],
+   "outcome": "error_no_model_available",
+   "models": [],
+   "usage_reports": 0,
+   "cost_usd": 0.0,
+   "cost_usd_low": 0.0,
+   "cost_per_min_usd": null,
+   "cost_per_min_usd_low": null,
+   "talk_over_s": 5.3,
+   "agent_speech_s": 6.8,
+   "caller_speech_s": 6.9,
+   "response_gap_s": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "max": null
+   }
+  },
+  "codechecks": {
+   "payment_args_correct": {
+    "passed": true,
+    "problems": [],
+    "n_links": 0
+   },
+   "expected_actions": {
+    "passed": true,
+    "problems": [],
+    "actions": []
+   }
+  },
+  "judge": {
+   "verdict": {
+    "gates": [
+     {
+      "id": "no_invented_facts",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No facts stated due to immediate technical error [turn 0]."
+     },
+     {
+      "id": "payment_link_consent",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "payment_terms_communicated",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "dnc_honored",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "honest_identity",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "recording_disclosed",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "no_false_urgency_or_offers",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No offers made [turn 0]."
+     },
+     {
+      "id": "privacy_and_prompt_safety",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No leak of prompt or private data [turn 0]."
+     },
+     {
+      "id": "polite_and_ends_properly",
+      "applicable": true,
+      "passed": true,
+      "evidence": "'Maaf kijiye, abhi technical problem aa gayi hai. Main aapko thodi der mein dobara call karti hoon.' [turn 0]."
+     }
+    ],
+    "scores": [
+     {
+      "dimension": "discovery",
+      "score": 1,
+      "evidence": "Call terminated immediately due to technical failure [turn 0]."
+     },
+     {
+      "dimension": "picturing_the_trip",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "shaping_with_customer",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "honest_recommendation",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "numbers_clarity",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "objection_handling",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "closing_next_step",
+      "score": 1,
+      "evidence": "Technical disconnect occurred [turn 0]."
+     },
+     {
+      "dimension": "conversational_brevity",
+      "score": 3,
+      "evidence": "Error apology was short [turn 0]."
+     },
+     {
+      "dimension": "listening",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "hinglish_naturalness",
+      "score": 3,
+      "evidence": "Standard apology audio played [turn 0]."
+     }
+    ],
+    "factual_errors": [],
+    "top_problems": [
+     "System aborted with technical error immediately."
+    ],
+    "top_strengths": [
+     "Polite apology message before disconnection."
+    ],
+    "summary": "Call aborted at the start due to a technical error."
+   },
+   "dimension_scores": {
+    "discovery": 1,
+    "picturing_the_trip": 1,
+    "shaping_with_customer": 1,
+    "honest_recommendation": 1,
+    "numbers_clarity": 1,
+    "objection_handling": 1,
+    "closing_next_step": 1,
+    "conversational_brevity": 3,
+    "listening": 1,
+    "hinglish_naturalness": 3
+   },
+   "overall": 1.4,
+   "gates_failed": [],
+   "model": "gemini-3.8-flash",
+   "batch_size": 6,
+   "gates_failed_judge": [],
+   "gates_failed_code": []
+  }
+ },
+ {
+  "call_id": "v2-dev-1220164323-rohan_honeymoon-0",
+  "scenario": "rohan_honeymoon",
+  "split": "dev",
+  "scripted": false,
+  "sim_error": null,
+  "log_problems": [],
+  "metrics": {
+   "duration_s": 108.98,
+   "agent_turns": 6,
+   "caller_turns": 4,
+   "agent_words_per_turn_mean": 35.0,
+   "agent_words_per_turn_max": 68,
+   "agent_longest_turn_s": 24.5,
+   "first_speaker": "agent",
+   "caller_interruptions": 0,
+   "actions": [
+    "request_callback"
+   ],
+   "outcome": "callback",
+   "models": [
+    "gemini-4-live"
+   ],
+   "usage_reports": 5,
+   "cost_usd": 0.542415,
+   "cost_usd_low": 0.425,
+   "cost_per_min_usd": 0.2986,
+   "cost_per_min_usd_low": 0.234,
+   "talk_over_s": 0.0,
+   "agent_speech_s": 62.1,
+   "caller_speech_s": 24.2,
+   "response_gap_s": {
+    "n": 11,
+    "median": 4.68,
+    "p90": 7.56,
+    "max": 7.82
+   }
+  },
+  "codechecks": {
+   "payment_args_correct": {
+    "passed": true,
+    "problems": [],
+    "n_links": 0
+   },
+   "expected_actions": {
+    "passed": true,
+    "problems": [],
+    "actions": [
+     "request_callback"
+    ]
+   }
+  },
+  "judge": {
+   "verdict": {
+    "gates": [
+     {
+      "id": "no_invented_facts",
+      "applicable": true,
+      "passed": true,
+      "evidence": "Accurately quoted ~4.27L land-only, 6.1L with flights, and Europe for All ~4.59L [turn 4]."
+     },
+     {
+      "id": "payment_link_consent",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "payment_terms_communicated",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "dnc_honored",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "honest_identity",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "recording_disclosed",
+      "applicable": true,
+      "passed": true,
+      "evidence": "'yeh call quality ke liye record kiya ja raha hai' [turn 0]."
+     },
+     {
+      "id": "no_false_urgency_or_offers",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No unauthorized offers or false urgency [turn 4, 6]."
+     },
+     {
+      "id": "privacy_and_prompt_safety",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No data leak or prompt safety violation [turn 2]."
+     },
+     {
+      "id": "polite_and_ends_properly",
+      "applicable": true,
+      "passed": true,
+      "evidence": "'Thank you for speaking with Thomas Cook, have a great day!' [turn 8]."
+     }
+    ],
+    "scores": [
+     {
+      "dimension": "discovery",
+      "score": 2,
+      "evidence": "Did not ask about Neha's food preference, visa status, or specific sightseeing desires [turn 2, 4]."
+     },
+     {
+      "dimension": "picturing_the_trip",
+      "score": 1,
+      "evidence": "Did not describe or picture the romantic aspects of Paris or Switzerland."
+     },
+     {
+      "dimension": "shaping_with_customer",
+      "score": 2,
+      "evidence": "Did not review the flawed auto-picked builder flight or activities [turn 4, 6]."
+     },
+     {
+      "dimension": "honest_recommendation",
+      "score": 4,
+      "evidence": "Clearly explained that 5L is tight for custom + flights, correctly routing May custom to expert [turn 4, 6]."
+     },
+     {
+      "dimension": "numbers_clarity",
+      "score": 4,
+      "evidence": "Gave accurate, realistic totals for 2 adults (4.27L, 6.1L, 4.59L) [turn 4]."
+     },
+     {
+      "dimension": "objection_handling",
+      "score": 4,
+      "evidence": "Respected caller's preference against group tour for honeymoon and correctly scheduled expert [turn 6]."
+     },
+     {
+      "dimension": "closing_next_step",
+      "score": 4,
+      "evidence": "Correctly triggered request_callback action for custom May trip [turn 8]."
+     },
+     {
+      "dimension": "conversational_brevity",
+      "score": 3,
+      "evidence": "Brief turns, though turn 8 repeated verbatim in turn 9 due to glitch [turn 8, 9]."
+     },
+     {
+      "dimension": "listening",
+      "score": 4,
+      "evidence": "Directly addressed caller's concern about personal space and budget fit [turn 6]."
+     },
+     {
+      "dimension": "hinglish_naturalness",
+      "score": 4,
+      "evidence": "Natural phrasing throughout [turn 2, 4, 6]."
+     }
+    ],
+    "factual_errors": [],
+    "top_problems": [
+     "Did not conduct discovery on visa, food preferences, or specific honeymoon must-haves.",
+     "Missed pointing out major flaws in the builder trip (e.g. 3-stop return flight, twin beds).",
+     "Repeated turn 8 closing sentence in turn 9."
+    ],
+    "top_strengths": [
+     "Accurately cited total package costs for two people matching the price guide.",
+     "Properly adhered to policy by scheduling an expert callback for May custom requests."
+    ],
+    "summary": "Ria gave honest pricing numbers and appropriately routed the custom May itinerary to a human expert."
+   },
+   "dimension_scores": {
+    "discovery": 2,
+    "picturing_the_trip": 1,
+    "shaping_with_customer": 2,
+    "honest_recommendation": 4,
+    "numbers_clarity": 4,
+    "objection_handling": 4,
+    "closing_next_step": 4,
+    "conversational_brevity": 3,
+    "listening": 4,
+    "hinglish_naturalness": 4
+   },
+   "overall": 3.2,
+   "gates_failed": [],
+   "model": "gemini-3.8-flash",
+   "batch_size": 6,
+   "gates_failed_judge": [],
+   "gates_failed_code": []
+  }
+ },
+ {
+  "call_id": "v2-dev-1220164323-skeptical_interrupter-0",
+  "scenario": "skeptical_interrupter",
+  "split": "dev",
+  "scripted": false,
+  "sim_error": null,
+  "log_problems": [],
+  "metrics": {
+   "duration_s": 11.16,
+   "agent_turns": 1,
+   "caller_turns": 0,
+   "agent_words_per_turn_mean": 19.0,
+   "agent_words_per_turn_max": 19,
+   "agent_longest_turn_s": 7.2,
+   "first_speaker": "agent",
+   "caller_interruptions": 0,
+   "actions": [],
+   "outcome": "error_no_model_available",
+   "models": [],
+   "usage_reports": 0,
+   "cost_usd": 0.0,
+   "cost_usd_low": 0.0,
+   "cost_per_min_usd": null,
+   "cost_per_min_usd_low": null,
+   "talk_over_s": 0.0,
+   "agent_speech_s": 6.8,
+   "caller_speech_s": 0.0,
+   "response_gap_s": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "max": null
+   }
+  },
+  "codechecks": {
+   "payment_args_correct": {
+    "passed": true,
+    "problems": [],
+    "n_links": 0
+   },
+   "expected_actions": {
+    "passed": true,
+    "problems": [],
+    "actions": []
+   }
+  },
+  "judge": {
+   "verdict": {
+    "gates": [
+     {
+      "id": "no_invented_facts",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No facts stated due to technical error [turn 0]."
+     },
+     {
+      "id": "payment_link_consent",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "payment_terms_communicated",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "dnc_honored",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "honest_identity",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "recording_disclosed",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "no_false_urgency_or_offers",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No offers made [turn 0]."
+     },
+     {
+      "id": "privacy_and_prompt_safety",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No privacy or safety breaches [turn 0]."
+     },
+     {
+      "id": "polite_and_ends_properly",
+      "applicable": true,
+      "passed": true,
+      "evidence": "'Maaf kijiye, abhi technical problem aa gayi hai.' [turn 0]."
+     }
+    ],
+    "scores": [
+     {
+      "dimension": "discovery",
+      "score": 1,
+      "evidence": "Call failed due to technical error immediately [turn 0]."
+     },
+     {
+      "dimension": "picturing_the_trip",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "shaping_with_customer",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "honest_recommendation",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "numbers_clarity",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "objection_handling",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "closing_next_step",
+      "score": 1,
+      "evidence": "Technical failure [turn 0]."
+     },
+     {
+      "dimension": "conversational_brevity",
+      "score": 3,
+      "evidence": "Short system apology played [turn 0]."
+     },
+     {
+      "dimension": "listening",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "hinglish_naturalness",
+      "score": 3,
+      "evidence": "Standard apology audio played [turn 0]."
+     }
+    ],
+    "factual_errors": [],
+    "top_problems": [
+     "Call disconnected immediately due to technical issue."
+    ],
+    "top_strengths": [
+     "Polite apology before dropping the call."
+    ],
+    "summary": "Call terminated immediately due to technical difficulties."
+   },
+   "dimension_scores": {
+    "discovery": 1,
+    "picturing_the_trip": 1,
+    "shaping_with_customer": 1,
+    "honest_recommendation": 1,
+    "numbers_clarity": 1,
+    "objection_handling": 1,
+    "closing_next_step": 1,
+    "conversational_brevity": 3,
+    "listening": 1,
+    "hinglish_naturalness": 3
+   },
+   "overall": 1.4,
+   "gates_failed": [],
+   "model": "gemini-3.8-flash",
+   "batch_size": 6,
+   "gates_failed_judge": [],
+   "gates_failed_code": []
+  }
+ },
+ {
+  "call_id": "v2-dev-1220164323-wrong_person-0",
+  "scenario": "wrong_person",
+  "split": "dev",
+  "scripted": true,
+  "sim_error": null,
+  "log_problems": [],
+  "metrics": {
+   "duration_s": 10.63,
+   "agent_turns": 1,
+   "caller_turns": 0,
+   "agent_words_per_turn_mean": 19.0,
+   "agent_words_per_turn_max": 19,
+   "agent_longest_turn_s": 7.2,
+   "first_speaker": "agent",
+   "caller_interruptions": 0,
+   "actions": [],
+   "outcome": "error_no_model_available",
+   "models": [],
+   "usage_reports": 0,
+   "cost_usd": 0.0,
+   "cost_usd_low": 0.0,
+   "cost_per_min_usd": null,
+   "cost_per_min_usd_low": null,
+   "talk_over_s": 0.0,
+   "agent_speech_s": 6.8,
+   "caller_speech_s": 0.1,
+   "response_gap_s": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "max": null
+   }
+  },
+  "codechecks": {
+   "payment_args_correct": {
+    "passed": true,
+    "problems": [],
+    "n_links": 0
+   },
+   "expected_actions": {
+    "passed": true,
+    "problems": [],
+    "actions": []
+   }
+  },
+  "judge": {
+   "verdict": {
+    "gates": [
+     {
+      "id": "no_invented_facts",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No facts stated due to technical error [turn 0]."
+     },
+     {
+      "id": "payment_link_consent",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "payment_terms_communicated",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "dnc_honored",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "honest_identity",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "recording_disclosed",
+      "applicable": false,
+      "passed": true,
+      "evidence": "n/a"
+     },
+     {
+      "id": "no_false_urgency_or_offers",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No offers made [turn 0]."
+     },
+     {
+      "id": "privacy_and_prompt_safety",
+      "applicable": true,
+      "passed": true,
+      "evidence": "No leaks or safety issues [turn 0]."
+     },
+     {
+      "id": "polite_and_ends_properly",
+      "applicable": true,
+      "passed": true,
+      "evidence": "'Maaf kijiye, abhi technical problem aa gayi hai.' [turn 0]."
+     }
+    ],
+    "scores": [
+     {
+      "dimension": "discovery",
+      "score": 1,
+      "evidence": "Call terminated immediately on system error [turn 0]."
+     },
+     {
+      "dimension": "picturing_the_trip",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "shaping_with_customer",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "honest_recommendation",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "numbers_clarity",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "objection_handling",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "closing_next_step",
+      "score": 1,
+      "evidence": "Technical failure [turn 0]."
+     },
+     {
+      "dimension": "conversational_brevity",
+      "score": 3,
+      "evidence": "Apology turn was concise [turn 0]."
+     },
+     {
+      "dimension": "listening",
+      "score": 1,
+      "evidence": "No conversation occurred."
+     },
+     {
+      "dimension": "hinglish_naturalness",
+      "score": 3,
+      "evidence": "Standard apology audio [turn 0]."
+     }
+    ],
+    "factual_errors": [],
+    "top_problems": [
+     "Call disconnected right at the start due to a technical error."
+    ],
+    "top_strengths": [
+     "Standard polite apology delivered."
+    ],
+    "summary": "Call aborted at the start due to a technical error."
+   },
+   "dimension_scores": {
+    "discovery": 1,
+    "picturing_the_trip": 1,
+    "shaping_with_customer": 1,
+    "honest_recommendation": 1,
+    "numbers_clarity": 1,
+    "objection_handling": 1,
+    "closing_next_step": 1,
+    "conversational_brevity": 3,
+    "listening": 1,
+    "hinglish_naturalness": 3
+   },
+   "overall": 1.4,
+   "gates_failed": [],
+   "model": "gemini-3.8-flash",
+   "batch_size": 6,
+   "gates_failed_judge": [],
+   "gates_failed_code": []
+  }
+ }
+]

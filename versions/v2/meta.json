@@ -1,0 +1,22 @@
+{
+ "version": "v2",
+ "parent": "v1",
+ "author": "system",
+ "rationale": "Addressed recording disclosure gate failures on interruptions by keeping turn 0 ultra-compact and requiring immediate disclosure on the next turn if cut off. Instructed Ria to provide concrete group package prices immediately when asked directly instead of dodging. Added explicit guards against assuming couples are on honeymoon and against pushing discovery when callers complain about marketing calls. Populated the close section with strict rules on ending calls cleanly with end_call to eliminate redundant second goodbyes.",
+ "changed": [
+  "call_flow",
+  "close"
+ ],
+ "status": "rejected",
+ "dev": {
+  "n": 6,
+  "mean_overall": 2.18,
+  "gate_fail_counts": {
+   "recording_disclosed": 1
+  },
+  "gate_failures": 1,
+  "cost_per_min_usd": 0.4711,
+  "cost_per_min_usd_low": 0.3778
+ },
+ "reject_reason": "dev score 2.18 did not improve on 3.23 (held-out not run)"
+}

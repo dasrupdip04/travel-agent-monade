@@ -1,0 +1,395 @@
+{
+ "call_id": "v2-dev-1220164323-budget_3_lakh-0",
+ "version": "v2",
+ "duration_s": 147.05,
+ "models": [
+  "gemini-4-live"
+ ],
+ "model_attempts": [
+  {
+   "model": "gemini-4-live",
+   "ok": true,
+   "t": 1797765208.397
+  }
+ ],
+ "outcome": "caller_hangup",
+ "started_at": "2026-12-20T11:13:27Z",
+ "caller_audio_s": 147.06,
+ "transcript": [
+  {
+   "role": "agent",
+   "text": "Hello Karan, main Ria baat",
+   "text_raw": "Hello Karan, main Ria baat",
+   "start_ms": 2342,
+   "end_ms": 10232
+  },
+  {
+   "role": "caller",
+   "text": "haan, karn bol raha hoon. bolo Ria ji, kya baat hai?",
+   "text_raw": "हां, करण बोल रहा हूं। बोलो रिया जी, क्या बात है?",
+   "start_ms": 11480,
+   "end_ms": 14100
+  },
+  {
+   "role": "agent",
+   "text": "Karan, aapne abhi thomascook.in par Paris aur Interlaken ke liye trip builder use kiya tha na? Main bas wahi dekhne ke liye call kiya ki aapka plan kaisa hai, aur main kaise help kar sakti hoon.",
+   "text_raw": "Karan, aapne abhi thomascook.in par Paris aur Interlaken ke liye trip builder use kiya tha na? Main bas wahi dekhne ke liye call kiya ki aapka plan kaisa hai, aur main kaise help kar sakti hoon.",
+   "start_ms": 15544,
+   "end_ms": 26125
+  },
+  {
+   "role": "caller",
+   "text": "Haan, woh honeymoon ke liye plan kar raha hoon main. Actually, main budget 3 lakhs tak ka soch raha hoon poore trip ke liye do logon ke liye.",
+   "text_raw": "Haan, woh honeymoon ke liye plan kar raha hoon main. Actually, main budget 3 lakhs tak ka soch raha hoon poore trip ke liye do logon ke liye.",
+   "start_ms": 27400,
+   "end_ms": 33501
+  },
+  {
+   "role": "agent",
+   "text": "Congrats Karan! Honeymoon ke liye toh perfect trip hai. Aapka budget 3 lakhs ka hai, lekin online builder price indicative hoti hai. Paris aur Swiss ke land package ya group tours jo hum offer karte hain, jaise Europe for All, woh aapke plan mein fit baith sakte hain. Thoda flexible rahenge toh best options mil jayenge.",
+   "text_raw": "Congrats Karan! Honeymoon ke liye toh perfect trip hai. Aapka budget 3 lakhs ka hai, lekin online builder price indicative hoti hai. Paris aur Swiss ke land package ya group tours jo hum offer karte hain, jaise Europe for All, woh aapke plan mein fit baith sakte hain. Thoda flexible rahenge toh best options mil jayenge.",
+   "start_ms": 34898,
+   "end_ms": 52973
+  },
+  {
+   "role": "caller",
+   "text": "Aap hi bataiye na sabse cheapest option kya padega aur kya EMI facilities available hain?",
+   "text_raw": "Aap hi bataiye na sabse cheapest option kya padega aur kya EMI facilities available hain?",
+   "start_ms": 54540,
+   "end_ms": 59560
+  },
+  {
+   "role": "agent",
+   "text": "Cheapest group tour European Dhamaka hai, jo lagbhag 1,99,400 per adult se shuru hota hai. Aur haan, EMI options available hain! HDFC card par special ophrs bhi chal rahe hain.",
+   "text_raw": "Cheapest group tour European Dhamaka hai, jo lagbhag 1,99,400 per adult se shuru hota hai. Aur haan, EMI options available hain! HDFC card par special ऑफर्स bhi chal rahe hain.",
+   "start_ms": 61060,
+   "end_ms": 73293
+  },
+  {
+   "role": "caller",
+   "text": "Yeh toh budget se zyada ho raha hai. Do logon ke liye toh almost 4 lakhs ho gaya. EMI ka exact breakdown kya padega per month?",
+   "text_raw": "Yeh toh budget se zyada ho raha hai. Do logon ke liye toh almost 4 lakhs ho gaya. EMI ka exact breakdown kya padega per month?",
+   "start_ms": 74720,
+   "end_ms": 81520
+  },
+  {
+   "role": "agent",
+   "text": "Karan, EMI ka exact breakdown bank aur tenure par depend karta hai, toh main abhi exact figure nahi bata sakti. Par HDFC card offer mein aapko 15,000 tak ka instant discount mil sakta hai, jo 30 December tak valid hai. Aap 'Europe for All' package bhi dekh sakte hain, jo kaafi balanced option hai.",
+   "text_raw": "Karan, EMI ka exact breakdown bank aur tenure par depend karta hai, toh main abhi exact figure nahi bata sakti. Par HDFC card offer mein aapko 15,000 tak ka instant discount mil sakta hai, jo 30 December tak valid hai. Aap 'Europe for All' package bhi dekh sakte hain, jo kaafi balanced option hai.",
+   "start_ms": 82751,
+   "end_ms": 99603
+  },
+  {
+   "role": "caller",
+   "text": "'Europe for All' package ka cost kya padega phir?",
+   "text_raw": "'Europe for All' package ka cost kya padega phir?",
+   "start_ms": 100760,
+   "end_ms": 103079
+  },
+  {
+   "role": "agent",
+   "text": "Europe for All package ka cost lagbhag 2,18,600 per adult padega. Isme aapka return airfare, visa, accommodations, meals, aur sightseeing sab cover hota hai.",
+   "text_raw": "Europe for All package ka cost lagbhag 2,18,600 per adult padega. Isme aapka return airfare, visa, accommodations, meals, aur sightseeing sab cover hota hai.",
+   "start_ms": 104316,
+   "end_ms": 115571
+  },
+  {
+   "role": "caller",
+   "text": "Yeh bhi budget ke upar ja raha hai yaar. Around 4.3 lakhs pad jayega do logon ke liye. Koi aur cheaper option hai kya jo budget mein fit ho sake?",
+   "text_raw": "Yeh bhi budget ke upar ja raha hai yaar. Around 4.3 lakhs pad jayega do logon ke liye. Koi aur cheaper option hai kya jo budget mein fit ho sake?",
+   "start_ms": 116841,
+   "end_ms": 124341
+  },
+  {
+   "role": "agent",
+   "text": "Aapne European Dhamaka dekha tha? Woh lagbhag 1,99,401 per adult se shuru hota hai. Agar aap chahein, toh main ek expert callback schedule kar sakti hoon, jo aapke budget ke hisab se tailor-made option nikal sakein.",
+   "text_raw": "Aapne European Dhamaka dekha tha? Woh lagbhag 1,99,401 per adult se shuru hota hai. Agar aap chahein, toh main ek expert callback schedule kar sakti hoon, jo aapke budget ke hisab se tailor-made option nikal sakein.",
+   "start_ms": 125676,
+   "end_ms": 138644
+  }
+ ],
+ "events": [
+  {
+   "t_ms": 0,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "start",
+    "call_id": "v2-dev-1220164323-budget_3_lakh-0",
+    "lead": {
+     "Customer first name": "Karan",
+     "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+     "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+     "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+     "Travellers": "2 adults, 1 room",
+     "Preferences selected": "Sightseeing; At Good Hotels",
+     "Budget typed": "Rs 3,00,000 for all travellers",
+     "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+     "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+    }
+   }
+  },
+  {
+   "t_ms": 147051,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "hangup"
+   }
+  }
+ ],
+ "usage": [
+  {
+   "promptTokenCount": 48147,
+   "responseTokenCount": 453,
+   "thoughtsTokenCount": 32,
+   "totalTokenCount": 48632,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23412
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 204
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 48803,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 676,
+   "thoughtsTokenCount": 52,
+   "totalTokenCount": 49531,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23435
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 289
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 270
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 49925,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 1131,
+   "thoughtsTokenCount": 109,
+   "totalTokenCount": 51165,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23522
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 729
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 452
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 51387,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 859,
+   "thoughtsTokenCount": 165,
+   "totalTokenCount": 52411,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23617
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1317
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 306
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 52605,
+   "cachedContentTokenCount": 24576,
+   "responseTokenCount": 1154,
+   "thoughtsTokenCount": 192,
+   "totalTokenCount": 53951,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23700
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1807
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 421
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 56546,
+   "cachedContentTokenCount": 26624,
+   "responseTokenCount": 852,
+   "thoughtsTokenCount": 200,
+   "totalTokenCount": 57598,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23791
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 2300
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 287
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 88531,
+   "cachedContentTokenCount": 53248,
+   "responseTokenCount": 1371,
+   "thoughtsTokenCount": 104,
+   "totalTokenCount": 90006,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23874
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 2791
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 330
+    }
+   ]
+  }
+ ],
+ "usage_index": [
+  {
+   "i": 0,
+   "t_ms": 10211,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 1,
+   "t_ms": 26102,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 2,
+   "t_ms": 52963,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 3,
+   "t_ms": 73278,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 4,
+   "t_ms": 99581,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 5,
+   "t_ms": 115556,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 6,
+   "t_ms": 138620,
+   "model": "gemini-4-live"
+  }
+ ],
+ "cost_usd": 0.897587,
+ "cost_usd_low": 0.74108,
+ "cost_detail": {
+  "reports": 7,
+  "tokens": {
+   "prompt_labeled": {
+    "TEXT": 165351,
+    "AUDIO": 9233
+   },
+   "prompt_unlabeled": 55472,
+   "cached": 165888,
+   "response_labeled": {
+    "AUDIO": 2270
+   },
+   "response_unlabeled": 4226,
+   "thoughts": 854,
+   "tool_use_prompt": 0,
+   "total_reported": 403294
+  },
+  "usd": {
+   "labeled": 0.680459,
+   "unlabeled_high": 0.217128,
+   "unlabeled_low": 0.060621,
+   "high": 0.897587,
+   "low": 0.74108
+  },
+  "price_snapshot": "2026-12-20"
+ },
+ "tool_calls": [],
+ "lead": {
+  "Customer first name": "Karan",
+  "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+  "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+  "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+  "Travellers": "2 adults, 1 room",
+  "Preferences selected": "Sightseeing; At Good Hotels",
+  "Budget typed": "Rs 3,00,000 for all travellers",
+  "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+  "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+ },
+ "prompt_sha256_16": "5f53078386d2db3c",
+ "config": {
+  "name": "v2",
+  "description": "v2, child of v1",
+  "prompt_file": "prompt.md",
+  "data_in_prompt": "raw",
+  "model_chain": [
+   "gemini-4-live",
+   "gemini-3.8-live"
+  ],
+  "voice": "Sulafat",
+  "forward_silence": true,
+  "context_compression": false,
+  "thinking_level": null,
+  "transcription": true,
+  "greet_delay_s": 1.5,
+  "playout_lead_s": 0.25,
+  "max_call_seconds": 600,
+  "prompt_dir": "prompt",
+  "extends": "baseline"
+ }
+}

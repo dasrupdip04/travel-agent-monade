@@ -83,7 +83,7 @@ def summarize(run_id, version, ids, results, judge_models):
             "gate_failures": sum(len(r["judge"]["gates_failed"]) for r in ok), "gate_fail_counts": gm, "calls_with_gate_failure": sum(1 for r in ok if r["judge"]["gates_failed"]),
             "mean_cost_per_min_usd": round(sum(mins) / len(mins), 4) if mins else None, "mean_cost_per_min_usd_low": round(sum(lows) / len(lows), 4) if lows else None,
             "mean_cost_usd": round(sum(r["metrics"]["cost_usd"] or 0 for r in withm) / max(1, len(withm)), 4),
-            "response_gap_median_s": sorted([r["metrics"]["response_gap_s"]["median"] for r in withm if r["metrics"].get("response_gap_s", {}).get("median")] or [None])[len(withm) // 2 if withm else 0],
+            "response_gap_median_s": (lambda g: sorted(g)[len(g) // 2] if g else None)([r["metrics"]["response_gap_s"]["median"] for r in withm if (r["metrics"].get("response_gap_s") or {}).get("median")]),
             "started": time.strftime("%Y-%m-%d %H:%M:%S")}
 
 async def evaluate(args, version, ids, run_id, client=None, judge=True):

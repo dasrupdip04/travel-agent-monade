@@ -140,7 +140,7 @@ def propose(client, model, parent, failures_digest):
             quota.log(model, "request", "optimizer", True); return Proposal(**json.loads(r.text))
         except Exception as e:
             quota.log(model, "request", "optimizer", False, str(e)); last = e
-            if "PerDay" in str(e) or attempt == 3 or not any(k in str(e) for k in ("503", "500", "429", "UNAVAILABLE")): raise
+            if "PerDay" in str(e) or attempt == 3 or not any(k in str(e) for k in ("503", "500", "429", "UNAVAILABLE", "timed out")): raise
             time.sleep(5 * (attempt + 1))
     raise last
 
