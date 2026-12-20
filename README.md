@@ -56,6 +56,9 @@ So a fresh free key supports about 2 full rounds a day (about 10 agent sessions 
 | `SARVAM_API_KEY` | only for regenerating the scripted customer wavs with Indian voices (`tools/record_scripts.py`); never used in a call and never needed to run anything |
 | `MAX_CONCURRENT_CALLS`, `MAX_CALL_SECONDS`, `MAX_CALL_COST_USD`, `EVAL_PARALLEL_CALLS` | safety and speed limits |
 
+## Production guards (no extra keys)
+Server-level, every version: max concurrent calls, per-IP rate limit (`MAX_CALLS_PER_IP_PER_HOUR`), max call seconds, running cost cap (`MAX_CALL_COST_USD`), hang-up after `MAX_CALLER_SILENCE_S` of caller silence, oversized/odd frames ignored, lead fields size-capped (treated as data). `final` also validates payment links in code (right package/date/deposit/total, one per call) and hangs up after a do-not-call. Baseline has none of the action guards on purpose.
+
 ## Tests (no API calls)
 ```bash
 for t in tests/test_*.py; do .venv/bin/python $t; done

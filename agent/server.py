@@ -9,6 +9,23 @@ import json
 from .versions import ROOT, load_version
 from .call import Call
 
+_HITS = {}
+def rate_limited(ip, limit=None, window=3600.0):
+    """Sliding-window cap on calls per client IP (MAX_CALLS_PER_IP_PER_HOUR, default 20; 0 = off). Loopback is exempt unless FORCE_IP_LIMIT is set (tests)."""
+    limit = int(os.environ.get("MAX_CALLS_PER_IP_PER_HOUR", "20")) if limit is None else limit
+    if not limit or (ip in ("127.0.0.1", "::1") and not os.environ.get("FORCE_IP_LIMIT")): return False
+    import time; now = time.monotonic(); q = [t for t in _HITS.get(ip, []) if now - t < window]
+    if len(q) >= limit: _HITS[ip] = q; return True
+    q.append(now); _HITS[ip] = q; return False
+
+def clean_lead(lead):
+    """The lead comes from the caller's start message: treat it as data. Cap size, keep only short string/number fields."""
+    if not isinstance(lead, dict): return {}
+    out = {}
+    for k, v in list(lead.items())[:40]:
+        if isinstance(v, (str, int, float, bool)): out[str(k)[:60]] = v if not isinstance(v, str) else v[:600]
+    return out
+
 def make_handler(cfg, client, calls_dir, sem):
     async def handler(ws):
         if ws.request.path.split("?")[0] != "/call": await ws.close(1008, "use /call"); return
@@ -17,6 +34,11 @@ def make_handler(cfg, client, calls_dir, sem):
             start = json.loads(first) if isinstance(first, str) else None
         except Exception: await ws.close(1008, "expected a start message"); return
         if not isinstance(start, dict) or start.get("type") != "start": await ws.close(1008, "expected a start message"); return
+        try: ip = ws.remote_address[0]
+        except Exception: ip = "?"
+        if rate_limited(ip):
+            await ws.send(json.dumps({"type": "end", "outcome": "rate_limited"})); await ws.close(); return
+        start["lead"] = clean_lead(start.get("lead"))
         if sem.locked():
             await ws.send(json.dumps({"type": "end", "outcome": "busy"})); await ws.close(); return
         async with sem:
@@ -49,7 +71,7 @@ async def amain(args):
         try:
             import socket; socket.getaddrinfo("::1", None); hosts.append("::1")
         except Exception: pass
-    async with serve(make_handler(cfg, client, calls_dir, sem), hosts, args.port, process_request=process_request, max_size=2 ** 20):
+    async with serve(make_handler(cfg, client, calls_dir, sem), hosts, args.port, process_request=process_request, max_size=2 ** 18):
         print(f"Ria agent '{cfg['name']}' (models: {' > '.join(cfg['model_chain'])}) listening on ws://localhost:{args.port}/call  |  web caller: http://localhost:{args.port}/", flush=True)
         await asyncio.Future()
 

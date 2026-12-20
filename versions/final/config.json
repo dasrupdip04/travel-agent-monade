@@ -1,5 +1,6 @@
 {
   "extends": "v1",
   "name": "final",
-  "description": "final = v1, the best accepted version in the ledger (see versions/LEDGER.md)"
+  "description": "final = v1 (best accepted version) + production guards: code-validated payment links (one per call), forced hang-up after do-not-call, action cap. Server-level limits (rate limit, cost, silence) apply to every version.",
+  "validate_actions": true
 }

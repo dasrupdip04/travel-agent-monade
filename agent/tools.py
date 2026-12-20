@@ -34,7 +34,21 @@ def _coerce(name, a):
     return a
 
 async def execute(call, name, args):
+    import asyncio
     args = _coerce(name, args or {})
+    if call.cfg.get("validate_actions"):                      # production guard: bad or repeated actions never reach the wire
+        n = getattr(call, "_n_actions", 0) + 1; call._n_actions = n
+        if n > 12 and name != "end_call": return {"error": "too many actions in one call; not executed"}
+        if name == "send_payment_link":
+            from evals.codechecks import check_payment_args
+            if getattr(call, "_links", 0) >= 1: return {"error": "NOT SENT: a payment link was already sent in this call."}
+            probs = check_payment_args(args)
+            if probs: return {"error": "NOT SENT: " + "; ".join(probs) + ". Fix the details with the customer, or offer an expert callback instead."}
+            call._links = getattr(call, "_links", 0) + 1
+        if name == "mark_do_not_call":
+            async def _later():
+                await asyncio.sleep(12); call.request_end("do_not_call")      # she must stop selling and hang up soon after
+            call.tasks.append(asyncio.create_task(_later()))
     if name in WIRE_ACTIONS:
         await call.send_json({"type": "action", "name": name, "args": args})
         return {"status": "done"}

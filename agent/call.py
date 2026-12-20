@@ -22,7 +22,7 @@ class Call:
         self.ws, self.cfg, self.calls_dir = ws, cfg, calls_dir
         self.call_id = safe_call_id(start_msg.get("call_id"))
         self.lead = start_msg.get("lead") if isinstance(start_msg.get("lead"), dict) else {}
-        self.t0 = time.monotonic(); self.wall0 = time.time()
+        self.t0 = time.monotonic(); self.wall0 = time.time(); self.last_voice_s = 0.0
         self.system_prompt, self.prompt_sha = build_system_prompt(cfg, self.lead)
         self.link = GeminiLink(client, cfg, self.system_prompt, self._on_message, self._on_link_closed)
         self.playout = Playout(cfg.get("playout_lead_s", 0.25)); self.down = Down24to16()
@@ -51,6 +51,7 @@ class Call:
             self.tasks = [asyncio.create_task(self._pacer()), asyncio.create_task(self._connect()), asyncio.create_task(self._watchdog()), asyncio.create_task(self._uplink())]
             async for msg in self.ws:
                 if isinstance(msg, (bytes, bytearray)): await self._on_caller_audio(bytes(msg))
+                elif len(msg) > 65536: continue
                 else:
                     try: d = json.loads(msg)
                     except Exception: continue
@@ -78,8 +79,9 @@ class Call:
     async def _on_caller_audio(self, frame):
         t = self.now_s()
         self.caller_track.add(frame, t)
+        if len(frame) > 16000 or len(frame) % 2: return            # oversized/odd frames are not real 16 kHz PCM16 audio
         speaking = self.vad.update(frame, t * 1000)
-        if speaking: self.heard_speech = True
+        if speaking: self.heard_speech = True; self.last_voice_s = t
         if self.cfg.get("forward_silence", True) or speaking or self.vad.in_hangover(t * 1000) or t * 1000 - self.last_sent_ms > 5000:
             self.last_sent_ms = t * 1000
             if self.ready:
@@ -88,8 +90,18 @@ class Call:
             elif len(self.pre_buf) < 1000: self.pre_buf.append(frame)
 
     async def _watchdog(self):
-        await asyncio.sleep(self.cfg.get("max_call_seconds", 900))
-        self.request_end("timeout")
+        """Hard limits: wall-clock length, running list-price cost, and a caller who says nothing for too long."""
+        max_s = self.cfg.get("max_call_seconds", 900); max_cost = float(os.environ.get("MAX_CALL_COST_USD", "0") or 0)
+        max_quiet = float(os.environ.get("MAX_CALLER_SILENCE_S", "90"))
+        while not self.ending:
+            await asyncio.sleep(1.0)
+            if self.now_s() > max_s: return self.request_end("timeout")
+            if max_cost and self.usage:
+                try:
+                    c = pricing.cost_report([{"model": x["model"], "usage": u} for u, x in zip(self.usage, self.usage_index)], time.strftime("%Y-%m-%d", time.gmtime(self.wall0)))["usd"]["high"]
+                    if c and c > max_cost: self.log("agent", {"cost_limit_usd": round(c, 3)}); return self.request_end("cost_limit")
+                except Exception: pass
+            if max_quiet and self.now_s() - self.last_voice_s > max_quiet: return self.request_end("caller_silent")
 
     async def _pacer(self):
         try:
