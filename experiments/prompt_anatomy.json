@@ -1,0 +1,67 @@
+{
+ "assembly_order": [
+  "prompt sections (identity_style, call_flow, facts, objections, safety, close; only non-empty ones)",
+  "'Customer details:' + lead JSON",
+  "'Package information:' + every data/*.md as '### filename' blocks, alphabetical"
+ ],
+ "chars_total": 76812,
+ "approx_tokens_total": 19203,
+ "data_files_chars": {
+  "company_facts.md": 646,
+  "custom_trip_builder_flow.md": 5105,
+  "flight_fares_15dec.md": 875,
+  "package_details.md": 59470,
+  "paris_swiss_package_listing.md": 4925,
+  "price_guide.md": 1158
+ },
+ "package_details_sections_chars": [
+  [
+   "1. Paris And Swiss (CUSTOMISED)",
+   7067
+  ],
+  [
+   "2. Swiss French Delight - Summer 2027 (GROUP)",
+   8019
+  ],
+  [
+   "3. European Dhamaka - Summer 2027 (GROUP, budget)",
+   4098
+  ],
+  [
+   "4. Europe for All - Summer 2027 (GROUP)",
+   4510
+  ],
+  [
+   "5. Swiss French Magic With French Riviera - Summer 2027 (GRO",
+   5066
+  ],
+  [
+   "6. Magical Europe - Summer 2027 (GROUP, premium)",
+   4337
+  ],
+  [
+   "7. Aneru Europe - Gujarati Special (GROUP, Gujarati special)",
+   3689
+  ],
+  [
+   "8. London Paris And Swiss (CUSTOMISED)",
+   4104
+  ],
+  [
+   "9. Swiss With Paris - Private Journeys (Winter) (CUSTOMISED,",
+   4414
+  ],
+  [
+   "10. Swiss French Magic (Winter) (GROUP, premium) \u2013 key facts",
+   2256
+  ],
+  [
+   "Quick comparison for a lead travelling around 15 May 2027 fr",
+   2009
+  ],
+  [
+   "Thomas Cook company & policy facts",
+   8655
+  ]
+ ]
+}
