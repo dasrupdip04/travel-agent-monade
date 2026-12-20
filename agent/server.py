@@ -73,6 +73,8 @@ async def amain(args):
         except Exception: pass
     async with serve(make_handler(cfg, client, calls_dir, sem), hosts, args.port, process_request=process_request, max_size=2 ** 18):
         print(f"Ria agent '{cfg['name']}' (models: {' > '.join(cfg['model_chain'])}) listening on ws://localhost:{args.port}/call  |  web caller: http://localhost:{args.port}/", flush=True)
+        wrap = float(os.environ.get("WRAPUP_SECONDS", cfg.get("wrapup_seconds", 720))); cost = float(os.environ.get("MAX_CALL_COST_USD", "0") or 0)
+        print(f"  effective limits: wrap-up at {wrap:.0f}s (outcome time_limit) | hard stop {cfg.get('max_call_seconds', 1200)}s (timeout) | idle caller {os.environ.get('MAX_CALLER_SILENCE_S', '90')}s (caller_silent) | cost cap {'$%.2f' % cost if cost else 'OFF'} | max concurrent {os.environ.get('MAX_CONCURRENT_CALLS', '?')} | per-IP/h {os.environ.get('MAX_CALLS_PER_IP_PER_HOUR', '?')} | quota error -> provider_quota_exhausted", flush=True)
         await asyncio.Future()
 
 def main():

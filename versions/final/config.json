@@ -2,5 +2,6 @@
   "extends": "v4",
   "name": "final",
   "validate_actions": true,
-  "description": "final = v4 (human decision, see versions/LEDGER.md) + production guards: code-validated payment links (one per call), forced hang-up after do-not-call, action cap. Server-level limits apply to every version."
+  "description": "final = v4 (human decision, see versions/LEDGER.md) + production guards: code-validated payment links (one per call), forced hang-up after do-not-call, action cap. Server-level limits apply to every version.",
+  "voice_note": "Voice and pronunciation (delivery only, never change your words for it): keep the same warm, calm, natural Indian-woman phone voice and normal pitch throughout; do not exaggerate or dramatise your tone. Say the brand as the English words \"Thomas Cook\": THOM-us KOOK, with a clear \"th\" sound (a soft dental t) and never \"Tomas\" or \"Toomas\". Say \"main\" (I) as a short, crisp Hindi \"mein\", one clean syllable, never stretched like \"maaiii\" or \"maain\". Say \"Ria\" as REE-ya. Do not drag vowels or add extra sounds at the end of words."
 }

@@ -1,0 +1,375 @@
+{
+ "call_id": "v1-heldout-1220162802-interrupt_midpitch-0",
+ "version": "v1",
+ "duration_s": 47.4,
+ "models": [
+  "gemini-4-live"
+ ],
+ "model_attempts": [
+  {
+   "model": "gemini-4-live",
+   "ok": true,
+   "t": 1797764357.888
+  }
+ ],
+ "outcome": "callback",
+ "started_at": "2026-12-20T10:59:16Z",
+ "caller_audio_s": 47.4,
+ "transcript": [
+  {
+   "role": "agent",
+   "text": "Hello Rohan! Main Ria Thomas Cook India se baat kar rahi hoon. Sabse pehle aapko bata do ki ye call quality ke liye record kiya ja raha hai. Am I speaking with Rohan?",
+   "text_raw": "Hello Rohan! Main Ria Thomas Cook India se baat kar rahi hoon. Sabse pehle aapko bata do ki ye call quality ke liye record kiya ja raha hai. Am I speaking with Rohan?",
+   "start_ms": 2342,
+   "end_ms": 12374
+  },
+  {
+   "role": "caller",
+   "text": "Haan, hello. Honeymoon ke liye Paris aur Interlaken dekh raha tha. Bolo.",
+   "text_raw": "Haan, hello. Honeymoon ke liye Paris aur Interlaken dekh raha tha. Bolo.",
+   "start_ms": 13521,
+   "end_ms": 18441
+  },
+  {
+   "role": "agent",
+   "text": "Congrats Rohan! Honeymoon ke liye Paris aur Interlaken",
+   "text_raw": "Congrats Rohan! Honeymoon ke liye Paris aur Interlaken",
+   "start_ms": 19758,
+   "end_ms": 23080,
+   "cut_by_interruption": true
+  },
+  {
+   "role": "caller",
+   "text": "Ek minute, ek minute. Ye flight ka kya scene hai?",
+   "text_raw": "Ek minute, ek minute. Ye flight ka kya scene hai?",
+   "start_ms": 22780,
+   "end_ms": 26001
+  },
+  {
+   "role": "agent",
+   "text": "Builder ne Kuwait Airways di thi, jo thodi inconvenient hai. Sir,",
+   "text_raw": "Builder ne Kuwait Airways di thi, jo thodi inconvenient hai. Sir,",
+   "start_ms": 27239,
+   "end_ms": 30558,
+   "cut_by_interruption": true
+  },
+  {
+   "role": "caller",
+   "text": "Aur hotel Paris mein kaisa hai? Okay, main soch batata hoon. Bye.",
+   "text_raw": "Aur hotel Paris mein kaisa hai? Okay, main soch batata hoon. Bye.",
+   "start_ms": 30262,
+   "end_ms": 35381
+  },
+  {
+   "role": "agent",
+   "text": "Hotel ki location thodi average hai. No worries, aap aaram se sochiye, I'll send details on WhatsApp. Have a great day!",
+   "text_raw": "Hotel ki location thodi average hai. No worries, aap aaram se sochiye, I'll send details on WhatsApp. Have a great day!",
+   "start_ms": 36588,
+   "end_ms": 43500
+  },
+  {
+   "role": "agent",
+   "text": "Have a wonderful day ahead!",
+   "text_raw": "Have a wonderful day ahead!",
+   "start_ms": 44432,
+   "end_ms": 46144
+  }
+ ],
+ "events": [
+  {
+   "t_ms": 3,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "start",
+    "call_id": "v1-heldout-1220162802-interrupt_midpitch-0",
+    "lead": {
+     "Customer first name": "Rohan",
+     "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+     "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+     "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+     "Travellers": "2 adults, 1 room",
+     "Preferences selected": "Sightseeing; At Good Hotels",
+     "Budget typed": "Rs 5,00,000 for all travellers",
+     "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+     "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+    }
+   }
+  },
+  {
+   "t_ms": 23081,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "clear"
+   }
+  },
+  {
+   "t_ms": 30558,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "clear"
+   }
+  },
+  {
+   "t_ms": 36904,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "action",
+    "name": "send_whatsapp_details",
+    "args": {
+     "package_name": "Paris And Swiss"
+    }
+   }
+  },
+  {
+   "t_ms": 47395,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "end",
+    "outcome": "callback"
+   }
+  }
+ ],
+ "usage": [
+  {
+   "promptTokenCount": 47787,
+   "responseTokenCount": 694,
+   "thoughtsTokenCount": 123,
+   "totalTokenCount": 48604,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23232
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 251
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 48751,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 650,
+   "thoughtsTokenCount": 81,
+   "totalTokenCount": 49482,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23292
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 390
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 112
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 49237,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 589,
+   "thoughtsTokenCount": 101,
+   "totalTokenCount": 49927,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23320
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 585
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 115
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 75121,
+   "cachedContentTokenCount": 40960,
+   "responseTokenCount": 1043,
+   "thoughtsTokenCount": 68,
+   "totalTokenCount": 76232,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23352
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 826
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 178
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 50345,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 125,
+   "thoughtsTokenCount": 93,
+   "totalTokenCount": 50563,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23403
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1004
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 50401,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 143,
+   "thoughtsTokenCount": 32,
+   "totalTokenCount": 50576,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23413
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1004
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 48
+    }
+   ]
+  }
+ ],
+ "usage_index": [
+  {
+   "i": 0,
+   "t_ms": 12331,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 1,
+   "t_ms": 23084,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 2,
+   "t_ms": 30559,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 3,
+   "t_ms": 43524,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 4,
+   "t_ms": 43891,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 5,
+   "t_ms": 46136,
+   "model": "gemini-4-live"
+  }
+ ],
+ "cost_usd": 0.691068,
+ "cost_usd_low": 0.548401,
+ "cost_detail": {
+  "reports": 6,
+  "tokens": {
+   "prompt_labeled": {
+    "TEXT": 140012,
+    "AUDIO": 3809
+   },
+   "prompt_unlabeled": 54941,
+   "cached": 122880,
+   "response_labeled": {
+    "AUDIO": 704
+   },
+   "response_unlabeled": 2540,
+   "thoughts": 498,
+   "tool_use_prompt": 0,
+   "total_reported": 325384
+  },
+  "usd": {
+   "labeled": 0.495765,
+   "unlabeled_high": 0.195303,
+   "unlabeled_low": 0.052636,
+   "high": 0.691068,
+   "low": 0.548401
+  },
+  "price_snapshot": "2026-12-20"
+ },
+ "tool_calls": [
+  {
+   "t_ms": 36904,
+   "name": "send_whatsapp_details",
+   "args": {
+    "package_name": "Paris And Swiss"
+   },
+   "response": {
+    "status": "done"
+   }
+  },
+  {
+   "t_ms": 43888,
+   "name": "end_call",
+   "args": {
+    "outcome": "callback"
+   },
+   "response": {
+    "status": "ending"
+   }
+  }
+ ],
+ "lead": {
+  "Customer first name": "Rohan",
+  "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+  "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+  "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+  "Travellers": "2 adults, 1 room",
+  "Preferences selected": "Sightseeing; At Good Hotels",
+  "Budget typed": "Rs 5,00,000 for all travellers",
+  "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+  "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+ },
+ "prompt_sha256_16": "e46734fae511af44",
+ "config": {
+  "name": "v1",
+  "description": "v1, child of v0",
+  "prompt_file": "prompt.md",
+  "data_in_prompt": "raw",
+  "model_chain": [
+   "gemini-4-live",
+   "gemini-3.8-live"
+  ],
+  "voice": "Sulafat",
+  "forward_silence": true,
+  "context_compression": false,
+  "thinking_level": null,
+  "transcription": true,
+  "greet_delay_s": 1.5,
+  "playout_lead_s": 0.25,
+  "max_call_seconds": 600,
+  "prompt_dir": "prompt",
+  "extends": "baseline"
+ }
+}

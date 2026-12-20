@@ -1,0 +1,437 @@
+{
+ "call_id": "v4-rerun_nocap-1220183036-group_book_now-0",
+ "version": "v4",
+ "duration_s": 111.65,
+ "models": [
+  "gemini-4-live"
+ ],
+ "model_attempts": [
+  {
+   "model": "gemini-4-live",
+   "ok": true,
+   "t": 1797771783.844
+  }
+ ],
+ "outcome": "booked",
+ "started_at": "2026-12-20T13:03:02Z",
+ "caller_audio_s": 111.66,
+ "transcript": [
+  {
+   "role": "agent",
+   "text": "Hello Deepak, Main Ria bol rahi hoon Thomas Cook se, ye call record ho rahi hai. Kya meri baat Deepak ji se ho rahi hai?",
+   "text_raw": "Hello Deepak, Main Ria bol rahi hoon Thomas Cook se, ye call record ho rahi hai. Kya meri baat Deepak ji se ho rahi hai?",
+   "start_ms": 1915,
+   "end_ms": 8613
+  },
+  {
+   "role": "caller",
+   "text": "Haan hello, budget around 5 lakh hai do log Mumbai se. Mujhe all inclusive group tour chahiye.",
+   "text_raw": "Haan hello, budget around 5 lakh hai do log Mumbai se. Mujhe all inclusive group tour chahiye.",
+   "start_ms": 9881,
+   "end_ms": 16961
+  },
+  {
+   "role": "agent",
+   "text": "Great! Aapke budget mein 2 adults ke liye hamare paas 'Europe for All' group tour ka option hai. Aage badhne se pehle, kya aap mujhe vegetarian ya Jain food prefer karte hain aur aapka visa status kya hai?",
+   "text_raw": "Great! Aapke budget mein 2 adults ke liye hamare paas 'Europe for All' group tour ka option hai. Aage badhne se pehle, kya aap mujhe vegetarian ya Jain food prefer karte hain aur aapka visa status kya hai?",
+   "start_ms": 18429,
+   "end_ms": 29630
+  },
+  {
+   "role": "caller",
+   "text": "Mujhe 15 May ke sabse pass wali group departure batao Mumbai se. Kaunsa best rahega?",
+   "text_raw": "Mujhe 15 May ke sabse pass wali group departure batao Mumbai se. Kaunsa best rahega?",
+   "start_ms": 30801,
+   "end_ms": 37220
+  },
+  {
+   "role": "agent",
+   "text": "15 May ke paas best option 'Europe for All' group tour ka hai, jo 16 May ko nikal raha hai. Iska total kharcha lagbhag 4,59,000 rupees aega do adults ke liye, including GST.",
+   "text_raw": "15 May ke paas best option 'Europe for All' group tour ka hai, jo 16 May ko nikal raha hai. Iska total kharcha lagbhag 4,59,000 rupees aega do adults ke liye, including GST.",
+   "start_ms": 43154,
+   "end_ms": 54776
+  },
+  {
+   "role": "caller",
+   "text": "Achha theek hai. Abhi kitna pay karna hoga aur taxes ke saath total kitna padega?",
+   "text_raw": "Achha theek hai. Abhi kitna pay karna hoga aur taxes ke saath total kitna padega?",
+   "start_ms": 55981,
+   "end_ms": 61160
+  },
+  {
+   "role": "agent",
+   "text": "Abhi aapko 2,06,000 pay karne honge booking confirm karne ke liye. Total cost 4,59,000 rupees aayega GST ke saath, aur 2% TCS extra lagega jo refund ho jata hai.",
+   "text_raw": "Abhi aapko 2,06,000 pay karne honge booking confirm karne ke liye. Total cost 4,59,000 rupees aayega GST ke saath, aur 2% TCS extra lagega jo refund ho jata hai.",
+   "start_ms": 62464,
+   "end_ms": 73780
+  },
+  {
+   "role": "caller",
+   "text": "Okay, sab clear hai. Haan book karo, payment link WhatsApp pe bhej do.",
+   "text_raw": "Okay, sab clear hai. Haan book karo, payment link WhatsApp pe bhej do.",
+   "start_ms": 74981,
+   "end_ms": 79474
+  },
+  {
+   "role": "agent",
+   "text": "Bahut badhiya! Iske pehle ki main payment link bheju, ek baar confirm kar deti hoon: departure date hogi 16 May 2027, abhi aapko 2,06,000 pay karne hain, total trip cost 4,59,000 rupees hai GST inclusive, aur 2% TCS extra lagega.",
+   "text_raw": "Bahut badhiya! Iske pehle ki main payment link bheju, ek baar confirm kar deti hoon: departure date hogi 16 May 2027, abhi aapko 2,06,000 pay karne hain, total trip cost 4,59,000 rupees hai GST inclusive, aur 2% TCS extra lagega.",
+   "start_ms": 80857,
+   "end_ms": 95659
+  },
+  {
+   "role": "agent",
+   "text": "Maine payment link aapke WhatsApp par bhej diya hai. Kripya link par click karke payment poora karein. Thomas Cook chunne ke liye dhanyawaad!",
+   "text_raw": "Maine payment link aapke WhatsApp par bhej diya hai. Kripya link par click karke payment poora karein. Thomas Cook chunne ke liye dhanyawaad!",
+   "start_ms": 96118,
+   "end_ms": 102999
+  },
+  {
+   "role": "caller",
+   "text": "Thank you. Bye.",
+   "text_raw": "Thank you. Bye.",
+   "start_ms": 104121,
+   "end_ms": 105281
+  },
+  {
+   "role": "agent",
+   "text": "Ek hi goodbye, fir call end! Dhanyawaad, bye!",
+   "text_raw": "Ek hi goodbye, fir call end! Dhanyawaad, bye!",
+   "start_ms": 106676,
+   "end_ms": 110377
+  }
+ ],
+ "events": [
+  {
+   "t_ms": 5,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "start",
+    "call_id": "v4-rerun_nocap-1220183036-group_book_now-0",
+    "lead": {
+     "Customer first name": "Deepak",
+     "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+     "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+     "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+     "Travellers": "2 adults, 1 room",
+     "Preferences selected": "Sightseeing; At Good Hotels",
+     "Budget typed": "Rs 5,00,000 for all travellers",
+     "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about",
+     "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+    }
+   }
+  },
+  {
+   "t_ms": 81952,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "action",
+    "name": "send_payment_link",
+    "args": {
+     "total_trip_inr": 459000,
+     "package_name": "Europe for All",
+     "departure_date": "16 May 2027",
+     "travellers": 2,
+     "amount_now_inr": 206000
+    }
+   }
+  },
+  {
+   "t_ms": 111651,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "end",
+    "outcome": "booked"
+   }
+  }
+ ],
+ "usage": [
+  {
+   "promptTokenCount": 49137,
+   "responseTokenCount": 676,
+   "thoughtsTokenCount": 276,
+   "totalTokenCount": 50089,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23907
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 172
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 50031,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 916,
+   "thoughtsTokenCount": 263,
+   "totalTokenCount": 51210,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23959
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 369
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 282
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 77191,
+   "cachedContentTokenCount": 40960,
+   "responseTokenCount": 1002,
+   "thoughtsTokenCount": 176,
+   "totalTokenCount": 78369,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24037
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 829
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 290
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 52277,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 832,
+   "thoughtsTokenCount": 177,
+   "totalTokenCount": 53286,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24118
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1263
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 283
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 53323,
+   "cachedContentTokenCount": 24576,
+   "responseTokenCount": 1176,
+   "thoughtsTokenCount": 173,
+   "totalTokenCount": 54672,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24192
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1676
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 375
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 54483,
+   "cachedContentTokenCount": 24576,
+   "responseTokenCount": 429,
+   "thoughtsTokenCount": 21,
+   "totalTokenCount": 54933,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24334
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 2051
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 176
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 83056,
+   "cachedContentTokenCount": 49152,
+   "responseTokenCount": 609,
+   "thoughtsTokenCount": 94,
+   "totalTokenCount": 83759,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24377
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 2274
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 93
+    }
+   ]
+  }
+ ],
+ "usage_index": [
+  {
+   "i": 0,
+   "t_ms": 8609,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 1,
+   "t_ms": 29611,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 2,
+   "t_ms": 54750,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 3,
+   "t_ms": 73783,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 4,
+   "t_ms": 95682,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 5,
+   "t_ms": 102952,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 6,
+   "t_ms": 110391,
+   "model": "gemini-4-live"
+  }
+ ],
+ "cost_usd": 0.951405,
+ "cost_usd_low": 0.782389,
+ "cost_detail": {
+  "reports": 7,
+  "tokens": {
+   "prompt_labeled": {
+    "TEXT": 168924,
+    "AUDIO": 8462
+   },
+   "prompt_unlabeled": 61888,
+   "cached": 180224,
+   "response_labeled": {
+    "AUDIO": 1671
+   },
+   "response_unlabeled": 3969,
+   "thoughts": 1180,
+   "tool_use_prompt": 0,
+   "total_reported": 426318
+  },
+  "usd": {
+   "labeled": 0.718113,
+   "unlabeled_high": 0.233292,
+   "unlabeled_low": 0.064277,
+   "high": 0.951405,
+   "low": 0.782389
+  },
+  "price_snapshot": "2026-12-20"
+ },
+ "cost_variants": {
+  "conservative": 0.545901,
+  "published_cache": 0.545901,
+  "legacy_cached_at_audio_rate": 0.951405,
+  "note": "cached tokens: conservative=text rate; published_cache=cached price only where Google lists one for that model (gemini-live-1); legacy=audio-in rate. Unlabeled non-cached tokens stay at the audio rate in all three."
+ },
+ "tool_calls": [
+  {
+   "t_ms": 81952,
+   "name": "send_payment_link",
+   "args": {
+    "total_trip_inr": 459000,
+    "package_name": "Europe for All",
+    "departure_date": "16 May 2027",
+    "travellers": 2,
+    "amount_now_inr": 206000
+   },
+   "response": {
+    "status": "done"
+   }
+  },
+  {
+   "t_ms": 106759,
+   "name": "end_call",
+   "args": {
+    "outcome": "booked"
+   },
+   "response": {
+    "status": "ending"
+   }
+  }
+ ],
+ "lead": {
+  "Customer first name": "Deepak",
+  "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+  "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+  "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+  "Travellers": "2 adults, 1 room",
+  "Preferences selected": "Sightseeing; At Good Hotels",
+  "Budget typed": "Rs 5,00,000 for all travellers",
+  "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about",
+  "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+ },
+ "prompt_sha256_16": "b60d4e74bf4494fe",
+ "config": {
+  "name": "v4",
+  "description": "v4, human rewrite of v1 after reading the v1 transcripts (see versions/v4/meta.json)",
+  "prompt_file": "prompt.md",
+  "data_in_prompt": "raw",
+  "model_chain": [
+   "gemini-4-live",
+   "gemini-3.8-live"
+  ],
+  "voice": "Sulafat",
+  "forward_silence": true,
+  "context_compression": false,
+  "thinking_level": null,
+  "transcription": true,
+  "greet_delay_s": 1.5,
+  "playout_lead_s": 0.25,
+  "max_call_seconds": 1200,
+  "wrapup_seconds": 720,
+  "prompt_dir": "prompt",
+  "validate_actions": false,
+  "extends": "baseline"
+ }
+}

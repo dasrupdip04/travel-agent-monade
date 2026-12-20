@@ -54,7 +54,8 @@ def write_ledger(row):
     rows.sort(key=lambda r: int(r["version"][1:]))
     with open(os.path.join(VDIR, "LEDGER.jsonl"), "w") as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    L = ["# Version ledger (every candidate, accepted or not)", "", "| Version | Parent | Author | Status | Dev score | Held-out | Dev gate failures | Cost/min (high / low) | Changed | Why |", "|---|---|---|---|---|---|---|---|---|---|"]
+    hp = os.path.join(VDIR, "LEDGER_HEADER.md"); hdr = open(hp).read().rstrip("\n").split("\n") + [""] if os.path.exists(hp) else []
+    L = ["# Version ledger (every candidate, accepted or not)", ""] + hdr + [ "| Version | Parent | Author | Status | Dev score | Held-out | Dev gate failures | Cost/min (high / low) | Changed | Why |", "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         d, h = r.get("dev") or {}, r.get("heldout") or {}
         L.append(f"| {r['version']} | {r.get('parent') or '-'} | {r['author']} | {r['status']} | {d.get('mean_overall')} | {h.get('mean_overall', 'not run')} | {d.get('gate_failures')} | "
@@ -218,7 +219,7 @@ async def amain(args):
         s, res, rdir = await RE.evaluate(args, vid, dev, f"{vid}-dev-{time.strftime('%m%d%H%M%S')}", client); budget.spend(n_dev); archive(os.path.join(VDIR, vid), "dev", rdir, res)
         cd = subset_score(res, dev); row["dev"] = cd
         worse = [g for g, n in cd["gate_fail_counts"].items() if n > best_dev["gate_fail_counts"].get(g, 0)]
-        infra = [r["scenario"] for r in res if (r.get("metrics") or {}).get("outcome") == "error_no_model_available" or r.get("error")]
+        infra = [r["scenario"] for r in res if (r.get("metrics") or {}).get("outcome") in ("error_no_model_available", "provider_quota_exhausted") or r.get("error")]
         if infra: row.update(status="inconclusive", reject_reason=f"live-model quota/capacity failure on {infra}; not a verdict on the candidate"); write_ledger(row); print("  -> INCONCLUSIVE:", row["reject_reason"], "\n  Stopping: free-tier Live quota is probably exhausted for today."); break
         if cd["mean_overall"] is None or cd["n"] < n_dev: row.update(status="rejected", reject_reason="not all dev calls were judged (infrastructure/quota); not counted")
         elif not (cd["mean_overall"] > best_dev["mean_overall"]): row.update(status="rejected", reject_reason=f"dev score {cd['mean_overall']} did not improve on {best_dev['mean_overall']}")

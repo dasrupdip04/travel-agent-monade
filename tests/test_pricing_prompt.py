@@ -23,5 +23,5 @@ class T(unittest.TestCase):
         self.assertIn("package_details.md", text); self.assertNotIn("Rohan", text.split("Package information:")[0])   # lead is not hardcoded
     def test_final_is_v4_plus_guards(self):
         a, b = load_version("v4"), load_version("final")
-        self.assertEqual(build_system_prompt(a, {})[1], build_system_prompt(b, {})[1]); self.assertTrue(b["validate_actions"]); self.assertFalse(a.get("validate_actions"))
+        ta, tb = build_system_prompt(a, {})[0], build_system_prompt(b, {})[0]; self.assertTrue(tb.endswith(ta)); self.assertEqual(tb[:-len(ta)].strip(), b["voice_note"]); self.assertTrue(b["validate_actions"]); self.assertFalse(a.get("validate_actions"))
 if __name__ == "__main__": unittest.main()

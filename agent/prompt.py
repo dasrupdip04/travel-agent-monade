@@ -28,5 +28,6 @@ def build_system_prompt(cfg, lead):
     if cfg.get("prompt_order") == "data_first":     # stable prefix first (sections, data), the per-call lead last: friendlier to implicit prefix caching
         parts = [prompt] + ([data_block] if data_block else []) + [lead_block]
     else: parts = [prompt, lead_block] + ([data_block] if data_block else [])
+    if cfg.get("voice_note"): parts.insert(0, cfg["voice_note"])      # delivery-only note (pronunciation); no change to what Ria says
     text = "\n\n".join(parts)
     return text, hashlib.sha256(text.encode()).hexdigest()[:16]

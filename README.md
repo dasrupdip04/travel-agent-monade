@@ -54,16 +54,25 @@ So a fresh free key supports about 2 full rounds a day (about 10 agent sessions 
 |---|---|
 | `JUDGE_MODEL`, `OPTIMIZER_MODEL`, `SIM_CALLER_MODEL`, `LIVE_MODEL_CHAIN` | override models (see `.env.example`) |
 | `SARVAM_API_KEY` | only for regenerating the scripted customer wavs with Indian voices (`tools/record_scripts.py`); never used in a call and never needed to run anything |
-| `MAX_CONCURRENT_CALLS`, `MAX_CALL_SECONDS`, `MAX_CALL_COST_USD`, `EVAL_PARALLEL_CALLS` | safety and speed limits |
+| `MAX_CONCURRENT_CALLS`, `WRAPUP_SECONDS`, `MAX_CALL_SECONDS`, `MAX_CALLER_SILENCE_S`, `MAX_CALL_COST_USD`, `EVAL_PARALLEL_CALLS` | safety and speed limits (defaults below; `MAX_CALL_COST_USD` is off unless you set it) |
 
 ## Production guards (no extra keys)
-Server-level, every version: max concurrent calls, per-IP rate limit (`MAX_CALLS_PER_IP_PER_HOUR`), max call seconds, running cost cap (`MAX_CALL_COST_USD`), hang-up after `MAX_CALLER_SILENCE_S` of caller silence, oversized/odd frames ignored, lead fields size-capped (treated as data). `final` also validates payment links in code (right package/date/deposit/total, one per call) and hangs up after a do-not-call. Baseline has none of the action guards on purpose.
+Server-level, every version: max concurrent calls, per-IP rate limit (`MAX_CALLS_PER_IP_PER_HOUR`), call length (see below), hang-up after `MAX_CALLER_SILENCE_S` (default 90 s) of caller silence, an optional running cost cap (`MAX_CALL_COST_USD`, **off by default**; it uses the conservative list-price figure), oversized/odd frames ignored, lead fields size-capped (treated as data). `final` also validates payment links in code (right package/date/deposit/total, one per call) and hangs up after a do-not-call. Baseline has none of the action guards on purpose.
+
+**Call length.** At 12 minutes (`WRAPUP_SECONDS`, default 720) the agent asks Ria to say the next step in one sentence and end the call (outcome `time_limit`); hard stop at 20 minutes (`MAX_CALL_SECONDS`, default 1200; outcome `timeout`). Evals are never cut: their calls are far shorter.
+
+**Provider quota.** If Gemini answers with a quota/rate-limit error (RESOURCE_EXHAUSTED, 429, 1011) the call ends cleanly with outcome `provider_quota_exhausted` (a short apology is played). The server log and `call.json` events say "Gemini API quota exhausted (free tier limit)". The evals and the improvement loop treat these calls as inconclusive, never as a low score.
+
+**Other outcomes** in `end` and `call.json`: `booked`, `callback`, `caller_hangup`, `do_not_call`, `not_interested`, `caller_silent`, `time_limit`, `timeout`, `cost_limit`, `provider_quota_exhausted`, `error_no_model_available`, `error_gemini_disconnect`.
+
+## Cost: one rule everywhere
+Cost per minute = **total dollars / total call minutes**, from the raw `usageMetadata` in each call.json at Google's paid list prices (never billed to anyone on the free tier). Headline = *conservative*: cached tokens are priced at the text rate (no cache discount). The older `cost_usd` field in call.json prices cached tokens at the audio rate and overstates; it is kept for transparency and labelled *legacy*. Recompute any of it yourself: `python tools/recompute_cost.py` (default: every archived call in `versions/*/recordings`; prints per version calls, minutes, total $, $/min conservative and legacy, and checks each call against its stored figure). `python tools/cost_table.py` adds the per-bucket breakdown.
 
 ## Tests (no API calls)
 ```bash
 for t in tests/test_*.py; do .venv/bin/python $t; done
 ```
-Covers transliteration, audio playout/barge-in truncation, GoAway reconnect, model fallback, pricing/prompt build and "connection killed mid-call still writes audio.wav and call.json".
+Covers `tests/test_safety_suite.py` (15 cases, results in `SAFETY.md`), transliteration, audio playout/barge-in truncation, GoAway reconnect, model fallback, pricing/prompt build and "connection killed mid-call still writes audio.wav and call.json".
 
 ## Where to look next
 `ARCHITECTURE.md` (map of the code and how-to recipes), `NOTES.md` (design notes), `versions/LEDGER.md` (every version), `QUOTA.md` (free-tier usage), `experiments/LATENCY.md`.

@@ -9,6 +9,9 @@ from . import tools as tools_mod, pricing
 from .versions import ROOT
 
 KICK_TEXT = "[Call connected. Greet the customer now.]"   # harness trigger, not part of the prompt text
+WRAPUP_TEXT = "[Time limit: this call must end now. In one short sentence say the agreed next step, say goodbye, and call end_call.]"   # harness trigger
+QUOTA_MARKERS = ("RESOURCE_EXHAUSTED", "429", "1011", "quota", "rate limit", "rate-limit", "exhausted")
+def is_quota_error(text): return any(m.lower() in (text or "").lower() for m in QUOTA_MARKERS)
 APOLOGY = os.path.join(ROOT, "assets", "apology_16k.pcm")
 
 def safe_call_id(cid):
@@ -30,7 +33,7 @@ class Call:
         self.events, self.usage, self.usage_index, self.tool_log = [], [], [], []
         self.turns, self.caller_turns, self.open_turn, self._tid = [], [], None, 0
         self.caller_pending = []           # [(text, t_ms)]
-        self.outcome = None; self.hung_up = False; self.ending = False; self.finalized = False
+        self.outcome = None; self.wrapup = False; self.hung_up = False; self.ending = False; self.finalized = False
         self.heard_speech = False; self.model_spoke = False; self.last_sent_ms = 0
         self.log("caller->agent", start_msg)
         self.tasks = []; self.done = asyncio.Event(); self.reconnect_fails = 0
@@ -65,7 +68,10 @@ class Call:
     async def _connect(self):
         """Connect to Gemini while the caller line is already being read and recorded."""
         if not await self.link.connect():
-            await self._fail("error_no_model_available"); return
+            errs = [a.get("error", "") for a in self.link.attempts if not a.get("ok")]
+            if errs and all(is_quota_error(e) for e in errs): await self._quota_fail("connect: " + errs[-1])
+            else: await self._fail("error_no_model_available")
+            return
         self.ready = True
         for f in self.pre_buf: await self.up_q.put(f)              # what the caller said while we were connecting
         self.pre_buf = []
@@ -90,15 +96,20 @@ class Call:
             elif len(self.pre_buf) < 1000: self.pre_buf.append(frame)
 
     async def _watchdog(self):
-        """Hard limits: wall-clock length, running list-price cost, and a caller who says nothing for too long."""
-        max_s = self.cfg.get("max_call_seconds", 900); max_cost = float(os.environ.get("MAX_CALL_COST_USD", "0") or 0)
-        max_quiet = float(os.environ.get("MAX_CALLER_SILENCE_S", "90"))
+        """Limits: graceful wrap-up at WRAPUP_SECONDS (default 12 min; Ria states the next step and ends, outcome time_limit), hard stop at max_call_seconds (default 20 min, outcome timeout),
+        idle caller, and an OPTIONAL running-cost cap that is only active when MAX_CALL_COST_USD is set."""
+        max_s = self.cfg.get("max_call_seconds", 1200); wrap_s = float(os.environ.get("WRAPUP_SECONDS", self.cfg.get("wrapup_seconds", 720)))
+        max_cost = float(os.environ.get("MAX_CALL_COST_USD", "0") or 0); max_quiet = float(os.environ.get("MAX_CALLER_SILENCE_S", "90"))
         while not self.ending:
             await asyncio.sleep(1.0)
             if self.now_s() > max_s: return self.request_end("timeout")
+            if wrap_s and not self.wrapup and self.now_s() > wrap_s and self.ready:
+                self.wrapup = True; self.log("agent", {"wrapup_at_s": round(self.now_s(), 1)}); await self.link.send_text(WRAPUP_TEXT)
+                self.wrapup_deadline = self.now_s() + float(os.environ.get("WRAPUP_GRACE_S", "45"))
+            if self.wrapup and not self.ending and self.now_s() > getattr(self, "wrapup_deadline", 1e9): return self.request_end("time_limit")
             if max_cost and self.usage:
                 try:
-                    c = pricing.cost_report([{"model": x["model"], "usage": u} for u, x in zip(self.usage, self.usage_index)], time.strftime("%Y-%m-%d", time.gmtime(self.wall0)))["usd"]["high"]
+                    c = pricing.cost_variants([{"model": x["model"], "usage": u} for u, x in zip(self.usage, self.usage_index)], time.strftime("%Y-%m-%d", time.gmtime(self.wall0)))["conservative"]
                     if c and c > max_cost: self.log("agent", {"cost_limit_usd": round(c, 3)}); return self.request_end("cost_limit")
                 except Exception: pass
             if max_quiet and self.now_s() - self.last_voice_s > max_quiet: return self.request_end("caller_silent")
@@ -178,6 +189,7 @@ class Call:
     async def _on_link_closed(self, exc):
         self.log("gemini->agent", {"closed": f"{type(exc).__name__}: {str(exc)[:200]}"})
         if self.ending or self.finalized: return
+        if is_quota_error(f"{type(exc).__name__}: {exc}"): return await self._quota_fail(f"{type(exc).__name__}: {str(exc)[:200]}")
         self.reconnect_fails += 1
         if self.reconnect_fails > 2: await self._fail("error_gemini_disconnect")
         else: await self._reconnect("dropped")
@@ -185,6 +197,7 @@ class Call:
     # ---- ending
     def request_end(self, outcome):
         if self.ending: return
+        if self.wrapup and outcome not in ("timeout", "caller_silent"): outcome = "time_limit"      # we asked her to wrap up: the call ended because of the time limit
         self.ending = True; self.outcome = outcome
         self.tasks.append(asyncio.create_task(self._end_flow(outcome)))
 
@@ -200,6 +213,11 @@ class Call:
         await self.send_json({"type": "end", "outcome": outcome})
         try: await self.ws.close()
         except Exception: pass
+
+    async def _quota_fail(self, detail):
+        msg = "Gemini API quota exhausted (free tier limit)"
+        print(f"[agent] {msg}: {detail}", flush=True); self.log("agent", {"provider_quota_exhausted": msg, "detail": detail})
+        await self._fail("provider_quota_exhausted")
 
     async def _fail(self, outcome):
         if self.ending: return

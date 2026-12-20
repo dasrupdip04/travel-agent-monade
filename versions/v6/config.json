@@ -1,0 +1,7 @@
+{
+  "extends": "baseline",
+  "name": "v6",
+  "prompt_dir": "prompt",
+  "description": "v6 = v4 (better of v4/v1 by the gate-failure rule) + one added call_flow rule: always move toward a clear, honest next step",
+  "validate_actions": false
+}

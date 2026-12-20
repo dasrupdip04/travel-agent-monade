@@ -1,0 +1,361 @@
+{
+ "call_id": "v6-same4-1220184817-budget_3_lakh-0",
+ "version": "v6",
+ "duration_s": 115.0,
+ "models": [
+  "gemini-4-live"
+ ],
+ "model_attempts": [
+  {
+   "model": "gemini-4-live",
+   "ok": true,
+   "t": 1797772700.67
+  }
+ ],
+ "outcome": "caller_hangup",
+ "started_at": "2026-12-20T13:18:19Z",
+ "caller_audio_s": 115.06,
+ "transcript": [
+  {
+   "role": "agent",
+   "text": "Hello Karan, Main Ria bol rahi hoon Thomas Cook se, ye call rikord ho rahi hai. kya meri baat Karan se ho rahi hai?",
+   "text_raw": "Hello Karan, Main Ria bol rahi hoon Thomas Cook से, ये कॉल रिकॉर्ड हो रही है। क्या मेरी बात Karan से हो रही है?",
+   "start_ms": 2802,
+   "end_ms": 9683
+  },
+  {
+   "role": "caller",
+   "text": "haan, helo.",
+   "text_raw": "हां, हेलो।",
+   "start_ms": 11177,
+   "end_ms": 11877
+  },
+  {
+   "role": "agent",
+   "text": "Karan, maine dekha aapne hamari website par Paris aur Interlaken ka trip plan kiya tha. Ye trip aap kiske lie plaan kar rahe hain, aur koi khaas mauka hai kya?",
+   "text_raw": "Karan, maine dekha aapne hamari website par Paris aur Interlaken ka trip plan kiya tha. Ye trip aap किसके लिए प्लान कर रहे हैं, और कोई खास मौका है क्या?",
+   "start_ms": 13440,
+   "end_ms": 22217
+  },
+  {
+   "role": "caller",
+   "text": "haan, ekchuali meri nai shaadi hui hai toh vaaiph ke lie haneemoon plaan kar raha hoon.",
+   "text_raw": "हां, एक्चुअली मेरी नई शादी हुई है तो वाइफ के लिए हनीमून प्लान कर रहा हूं।",
+   "start_ms": 23517,
+   "end_ms": 27337
+  },
+  {
+   "role": "agent",
+   "text": "Mubarak ho Karan! Aapke honeymoon ke liye best options bataungi. Khane mein aapko vegetarian ya Jain khana chahiye, aur visa ka kya status hai aapka?",
+   "text_raw": "Mubarak ho Karan! Aapke honeymoon ke liye best options bataungi. Khane mein aapko vegetarian ya Jain khana chahiye, aur visa ka kya status hai aapka?",
+   "start_ms": 28708,
+   "end_ms": 37639
+  },
+  {
+   "role": "caller",
+   "text": "Hum log vegetarian khate hain aur visa abhi tak nahi banwaya hai.",
+   "text_raw": "Hum log vegetarian khate hain aur visa abhi tak nahi banwaya hai.",
+   "start_ms": 38977,
+   "end_ms": 41977
+  },
+  {
+   "role": "agent",
+   "text": "Group tours mein aapko visa aur Indian meals mil jaate hain. Aapne Jo private trip plan ki hai, uska kharch lagbhag 4.27 lakh padega do logo ke liye, jisme flights aur visa alag se hoga. Iske badle agar aap hamara group tour dekhein,jaise 'Europe for All', toh wo flights, visa aur khaane ke saath lagbhag 4.37 lakh mein padega. Aapka budget 3 lakh hai, toh inme se kya aapko better laga?",
+   "text_raw": "Group tours mein aapko visa aur Indian meals mil jaate hain. Aapne Jo private trip plan ki hai, uska kharch lagbhag 4.27 lakh padega do logo ke liye, jisme flights aur visa alag se hoga. Iske badle agar aap hamara group tour dekhein,jaise 'Europe for All', toh wo flights, visa aur khaane ke saath lagbhag 4.37 lakh mein padega. Aapka budget 3 lakh hai, toh inme se kya aapko better laga?",
+   "start_ms": 43532,
+   "end_ms": 66622
+  },
+  {
+   "role": "caller",
+   "text": "Nahi yaar, 3 lakh se upar ja raha hai ye toh. 2 lakh ke aas paas ka kuch option nahi hai kya? Aur EMI wagera hai toh batao.",
+   "text_raw": "Nahi yaar, 3 lakh se upar ja raha hai ye toh. 2 lakh ke aas paas ka kuch option nahi hai kya? Aur EMI wagera hai toh batao.",
+   "start_ms": 68557,
+   "end_ms": 74897
+  },
+  {
+   "role": "agent",
+   "text": "Aapka budget 3 lakh hai, aur European Dhamaka tour lagbhag 4.19 lakh ka padega do logon ke liye, yaani lagbhag 1.19 lakh zyada. Isme flights aur meals included hain. EMI ki jaankari abhi system mein nahi dikh rahi hai. Kya main aapko iska detail WhatsApp karoon?",
+   "text_raw": "Aapka budget 3 lakh hai, aur European Dhamaka tour lagbhag 4.19 lakh ka padega do logon ke liye, yaani lagbhag 1.19 lakh zyada. Isme flights aur meals included hain. EMI ki jaankari abhi system mein nahi dikh rahi hai. Kya main aapko iska detail WhatsApp karoon?",
+   "start_ms": 76293,
+   "end_ms": 92625
+  },
+  {
+   "role": "caller",
+   "text": "Haan, WhatsApp kar do. Par yaar, 3 lakh se upar jaana mushkil hai. Kuch sasta option batao, shayad destination change karni padegi.",
+   "text_raw": "Haan, WhatsApp kar do. Par yaar, 3 lakh se upar jaana mushkil hai. Kuch sasta option batao, shayad destination change karni padegi.",
+   "start_ms": 94057,
+   "end_ms": 101277
+  },
+  {
+   "role": "agent",
+   "text": "Main aapko Europe for All ka WhatsApp detail bhejti hoon. Gap kaafi hai, isliye ek expert callback arrange karti hoon jo aapko budget-friendly options bata sakein.\n\n{function_call:send_whatsapp_details{package_name:Europe for All - Summer 2027}}",
+   "text_raw": "Main aapko Europe for All ka WhatsApp detail bhejti hoon. Gap kaafi hai, isliye ek expert callback arrange karti hoon jo aapko budget-friendly options bata sakein.\n\n{function_call:send_whatsapp_details{package_name:Europe for All - Summer 2027}}",
+   "start_ms": 102478,
+   "end_ms": 110312
+  }
+ ],
+ "events": [
+  {
+   "t_ms": 1,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "start",
+    "call_id": "v6-same4-1220184817-budget_3_lakh-0",
+    "lead": {
+     "Customer first name": "Karan",
+     "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+     "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+     "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+     "Travellers": "2 adults, 1 room",
+     "Preferences selected": "Sightseeing; At Good Hotels",
+     "Budget typed": "Rs 3,00,000 for all travellers",
+     "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about",
+     "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+    }
+   }
+  },
+  {
+   "t_ms": 115000,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "hangup"
+   }
+  }
+ ],
+ "usage": [
+  {
+   "promptTokenCount": 49437,
+   "responseTokenCount": 493,
+   "thoughtsTokenCount": 88,
+   "totalTokenCount": 50018,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24057
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 177
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 49977,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 609,
+   "thoughtsTokenCount": 93,
+   "totalTokenCount": 50679,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24090
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 211
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 225
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 50835,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 586,
+   "thoughtsTokenCount": 74,
+   "totalTokenCount": 51495,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24152
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 548
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 224
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 51647,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 1832,
+   "thoughtsTokenCount": 502,
+   "totalTokenCount": 53981,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24208
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 868
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 577
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 80702,
+   "cachedContentTokenCount": 49152,
+   "responseTokenCount": 2136,
+   "thoughtsTokenCount": 299,
+   "totalTokenCount": 83137,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24361
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1620
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 413
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 55115,
+   "cachedContentTokenCount": 24576,
+   "responseTokenCount": 715,
+   "thoughtsTokenCount": 220,
+   "totalTokenCount": 56050,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24479
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 2227
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 200
+    }
+   ]
+  }
+ ],
+ "usage_index": [
+  {
+   "i": 0,
+   "t_ms": 9694,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 1,
+   "t_ms": 22180,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 2,
+   "t_ms": 37609,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 3,
+   "t_ms": 66597,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 4,
+   "t_ms": 92615,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 5,
+   "t_ms": 110295,
+   "model": "gemini-4-live"
+  }
+ ],
+ "cost_usd": 0.768302,
+ "cost_usd_low": 0.617761,
+ "cost_detail": {
+  "reports": 6,
+  "tokens": {
+   "prompt_labeled": {
+    "TEXT": 145347,
+    "AUDIO": 5474
+   },
+   "prompt_unlabeled": 51724,
+   "cached": 135168,
+   "response_labeled": {
+    "AUDIO": 1816
+   },
+   "response_unlabeled": 4555,
+   "thoughts": 1276,
+   "tool_use_prompt": 0,
+   "total_reported": 345360
+  },
+  "usd": {
+   "labeled": 0.55847,
+   "unlabeled_high": 0.209832,
+   "unlabeled_low": 0.059291,
+   "high": 0.768302,
+   "low": 0.617761
+  },
+  "price_snapshot": "2026-12-20"
+ },
+ "cost_variants": {
+  "conservative": 0.464174,
+  "published_cache": 0.464174,
+  "legacy_cached_at_audio_rate": 0.768302,
+  "note": "cached tokens: conservative=text rate; published_cache=cached price only where Google lists one for that model (gemini-live-1); legacy=audio-in rate. Unlabeled non-cached tokens stay at the audio rate in all three."
+ },
+ "tool_calls": [],
+ "lead": {
+  "Customer first name": "Karan",
+  "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+  "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+  "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+  "Travellers": "2 adults, 1 room",
+  "Preferences selected": "Sightseeing; At Good Hotels",
+  "Budget typed": "Rs 3,00,000 for all travellers",
+  "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about",
+  "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+ },
+ "prompt_sha256_16": "937fa284e18fd1cb",
+ "config": {
+  "name": "v6",
+  "description": "v6 = v4 (better of v4/v1 by the gate-failure rule) + one added call_flow rule: always move toward a clear, honest next step",
+  "prompt_file": "prompt.md",
+  "data_in_prompt": "raw",
+  "model_chain": [
+   "gemini-4-live",
+   "gemini-3.8-live"
+  ],
+  "voice": "Sulafat",
+  "forward_silence": true,
+  "context_compression": false,
+  "thinking_level": null,
+  "transcription": true,
+  "greet_delay_s": 1.5,
+  "playout_lead_s": 0.25,
+  "max_call_seconds": 1200,
+  "wrapup_seconds": 720,
+  "prompt_dir": "prompt",
+  "validate_actions": false,
+  "extends": "baseline"
+ }
+}
