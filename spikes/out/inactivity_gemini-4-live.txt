@@ -1,0 +1,3 @@
+0.9 msg setup_complete=None server_content=None tool_call=None tool_call_cancellation=None usage_metadata=None go_away=None session_resumption_update=LiveServerSessionResumptionUpdate(
+  new_handle='ec90a3bb-
+120.8 CLOSED: APIError 1008 None. Session closed due to client inactivity.

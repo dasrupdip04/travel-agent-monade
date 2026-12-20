@@ -1,0 +1,1468 @@
+{
+ "model": "gemini-4-live",
+ "events": [
+  {
+   "t": 1.377,
+   "kind": "CALLER_TURN",
+   "i": 0,
+   "text": "Hello? Haan, kaun bol rahi hai?"
+  },
+  {
+   "t": 1.378,
+   "kind": "resumption",
+   "v": {
+    "new_handle": "fe9d9c36-0d58-4a57-bf63-ab1bb2715a46",
+    "resumable": true
+   }
+  },
+  {
+   "t": 5.01,
+   "kind": "in_tx",
+   "v": "हेलो, हां, कौन बोल रही हैं?"
+  },
+  {
+   "t": 5.011,
+   "kind": "audio",
+   "bytes": 2
+  },
+  {
+   "t": 5.011,
+   "kind": "out_tx",
+   "v": "हेलो रोहन! मैं "
+  },
+  {
+   "t": 5.012,
+   "kind": "audio",
+   "bytes": 2880
+  },
+  {
+   "t": 5.024,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 5.085,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 5.104,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 5.133,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 5.146,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 5.146,
+   "kind": "out_tx",
+   "v": "रिया बात"
+  },
+  {
+   "t": 5.212,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 5.231,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 5.425,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 5.553,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 5.754,
+   "kind": "audio",
+   "bytes": 1920
+  },
+  {
+   "t": 5.79,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 5.79,
+   "kind": "out_tx",
+   "v": " कर रही हूँ Thomas Cook India"
+  },
+  {
+   "t": 5.952,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 6.112,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 6.321,
+   "kind": "audio",
+   "bytes": 21120
+  },
+  {
+   "t": 6.698,
+   "kind": "audio",
+   "bytes": 3840
+  },
+  {
+   "t": 6.798,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 6.798,
+   "kind": "out_tx",
+   "v": " से। आपने"
+  },
+  {
+   "t": 7.119,
+   "kind": "audio",
+   "bytes": 19200
+  },
+  {
+   "t": 7.513,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 7.798,
+   "kind": "audio",
+   "bytes": 17280
+  },
+  {
+   "t": 7.798,
+   "kind": "out_tx",
+   "v": " अभी वेबसाइट पर एक"
+  },
+  {
+   "t": 8.16,
+   "kind": "audio",
+   "bytes": 19200
+  },
+  {
+   "t": 8.55,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 8.809,
+   "kind": "audio",
+   "bytes": 21120
+  },
+  {
+   "t": 8.809,
+   "kind": "out_tx",
+   "v": " ट्रिप प्लान किया था"
+  },
+  {
+   "t": 9.239,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 9.531,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 9.741,
+   "kind": "audio",
+   "bytes": 1920
+  },
+  {
+   "t": 9.807,
+   "kind": "audio",
+   "bytes": 24960
+  },
+  {
+   "t": 9.807,
+   "kind": "out_tx",
+   "v": " ना, उसी के बारे में"
+  },
+  {
+   "t": 10.32,
+   "kind": "audio",
+   "bytes": 21120
+  },
+  {
+   "t": 10.757,
+   "kind": "audio",
+   "bytes": 1920
+  },
+  {
+   "t": 10.8,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 10.8,
+   "kind": "out_tx",
+   "v": " बात करनी थी। क्या"
+  },
+  {
+   "t": 11.077,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 11.39,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 11.637,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 11.802,
+   "kind": "audio",
+   "bytes": 21120
+  },
+  {
+   "t": 11.802,
+   "kind": "out_tx",
+   "v": " अभी बात करने का सही"
+  },
+  {
+   "t": 12.239,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 12.589,
+   "kind": "audio",
+   "bytes": 21120
+  },
+  {
+   "t": 13.173,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 13.173,
+   "kind": "out_tx",
+   "v": " टाइम है?"
+  },
+  {
+   "t": 13.247,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 13.479,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 13.792,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 14.9,
+   "kind": "generation_complete"
+  },
+  {
+   "t": 14.908,
+   "kind": "turn_complete"
+  },
+  {
+   "t": 16.025,
+   "kind": "CALLER_TURN",
+   "i": 1,
+   "text": "Haan haan, maine abhi website pe trip banaya tha. Hum do log hain, Paris aur Switzerland jaana hai."
+  },
+  {
+   "t": 23.158,
+   "kind": "in_tx",
+   "v": "हां, हां, मैंने अभी वेबसाइट पर ट्रिप बनाया था। हम दो लोग हैं, पेरिस और स्विट्जरलैंड जाना है।"
+  },
+  {
+   "t": 23.17,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 23.17,
+   "kind": "out_tx",
+   "v": "जी बिल्कुल! "
+  },
+  {
+   "t": 23.176,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 23.201,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 23.201,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 23.202,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 23.202,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 23.202,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 23.208,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 23.208,
+   "kind": "out_tx",
+   "v": "आपका पेरिस"
+  },
+  {
+   "t": 23.333,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 23.534,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 23.688,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 23.932,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 24.044,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 24.168,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 24.168,
+   "kind": "out_tx",
+   "v": " और स्विट्जरलैंड का प्लान"
+  },
+  {
+   "t": 24.375,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 24.617,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 24.856,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 25.014,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 25.172,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 25.172,
+   "kind": "out_tx",
+   "v": " एकदम सॉर्टेड"
+  },
+  {
+   "t": 25.459,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 25.648,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 25.862,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 26.18,
+   "kind": "audio",
+   "bytes": 19200
+  },
+  {
+   "t": 26.18,
+   "kind": "out_tx",
+   "v": " है। मैंने आपके"
+  },
+  {
+   "t": 26.57,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 26.813,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 27.044,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 27.188,
+   "kind": "audio",
+   "bytes": 24960
+  },
+  {
+   "t": 27.188,
+   "kind": "out_tx",
+   "v": " डिटेल्स देख लिए हैं,"
+  },
+  {
+   "t": 27.697,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 28.014,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 28.189,
+   "kind": "audio",
+   "bytes": 23040
+  },
+  {
+   "t": 28.189,
+   "kind": "out_tx",
+   "v": " होटल्स"
+  },
+  {
+   "t": 28.658,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 28.9,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 29.174,
+   "kind": "audio",
+   "bytes": 21120
+  },
+  {
+   "t": 29.174,
+   "kind": "out_tx",
+   "v": " और फ्लाइट्स सब उसमें"
+  },
+  {
+   "t": 29.614,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 29.943,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 30.179,
+   "kind": "audio",
+   "bytes": 24960
+  },
+  {
+   "t": 30.179,
+   "kind": "out_tx",
+   "v": " आ गया है। चलिए,"
+  },
+  {
+   "t": 30.7,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 30.972,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 31.181,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 31.181,
+   "kind": "out_tx",
+   "v": " मैं आपको बेस्ट"
+  },
+  {
+   "t": 31.5,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 31.75,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 31.974,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 32.262,
+   "kind": "audio",
+   "bytes": 17280
+  },
+  {
+   "t": 32.262,
+   "kind": "out_tx",
+   "v": " पैकेज ऑप्शन बताती हूँ।"
+  },
+  {
+   "t": 32.623,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 32.898,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 33.185,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 33.366,
+   "kind": "audio",
+   "bytes": 3840
+  },
+  {
+   "t": 34.438,
+   "kind": "generation_complete"
+  },
+  {
+   "t": 34.439,
+   "kind": "turn_complete"
+  },
+  {
+   "t": 35.572,
+   "kind": "CALLER_TURN",
+   "i": 2,
+   "text": "Budget paanch lakh tak hai bas. Kitna padega, ye batao pehle."
+  },
+  {
+   "t": 40.843,
+   "kind": "in_tx",
+   "v": "बजट 5 लाख तक है बस। कितना पड़ेगा, यह बताओ पहले।"
+  },
+  {
+   "t": 40.848,
+   "kind": "audio",
+   "bytes": 2
+  },
+  {
+   "t": 40.848,
+   "kind": "out_tx",
+   "v": "आपका बजट एकदम "
+  },
+  {
+   "t": 40.851,
+   "kind": "audio",
+   "bytes": 2880
+  },
+  {
+   "t": 40.859,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 40.869,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 40.883,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 40.884,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 40.984,
+   "kind": "audio",
+   "bytes": 28800
+  },
+  {
+   "t": 40.984,
+   "kind": "out_tx",
+   "v": "परफेक्ट है!"
+  },
+  {
+   "t": 41.099,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 41.333,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 41.454,
+   "kind": "audio",
+   "bytes": 26880
+  },
+  {
+   "t": 41.454,
+   "kind": "out_tx",
+   "v": " यह पूरा पैकेज"
+  },
+  {
+   "t": 42.008,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 42.24,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 42.45,
+   "kind": "audio",
+   "bytes": 21120
+  },
+  {
+   "t": 42.45,
+   "kind": "out_tx",
+   "v": " आपको लगभग 5"
+  },
+  {
+   "t": 42.898,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 43.208,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 43.454,
+   "kind": "audio",
+   "bytes": 23040
+  },
+  {
+   "t": 43.454,
+   "kind": "out_tx",
+   "v": " लाख के अंदर ही पड़ेगा।"
+  },
+  {
+   "t": 43.942,
+   "kind": "audio",
+   "bytes": 21120
+  },
+  {
+   "t": 44.355,
+   "kind": "audio",
+   "bytes": 3840
+  },
+  {
+   "t": 44.463,
+   "kind": "audio",
+   "bytes": 23040
+  },
+  {
+   "t": 44.463,
+   "kind": "out_tx",
+   "v": " इसमें आपकी"
+  },
+  {
+   "t": 44.934,
+   "kind": "audio",
+   "bytes": 19200
+  },
+  {
+   "t": 45.317,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 45.448,
+   "kind": "audio",
+   "bytes": 17280
+  },
+  {
+   "t": 45.448,
+   "kind": "out_tx",
+   "v": " फ्लाइट्स, 4-star"
+  },
+  {
+   "t": 45.806,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 46.122,
+   "kind": "audio",
+   "bytes": 17280
+  },
+  {
+   "t": 46.452,
+   "kind": "audio",
+   "bytes": 23040
+  },
+  {
+   "t": 46.452,
+   "kind": "out_tx",
+   "v": " होटल्स,"
+  },
+  {
+   "t": 46.934,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 47.249,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 47.459,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 47.459,
+   "kind": "out_tx",
+   "v": " और पेरिस-इंटरlaken"
+  },
+  {
+   "t": 47.73,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 47.969,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 48.206,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 48.461,
+   "kind": "audio",
+   "bytes": 23040
+  },
+  {
+   "t": 48.461,
+   "kind": "out_tx",
+   "v": " के ज़बरदस्त"
+  },
+  {
+   "t": 48.943,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 49.214,
+   "kind": "audio",
+   "bytes": 17280
+  },
+  {
+   "t": 49.699,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 49.699,
+   "kind": "out_tx",
+   "v": " एक्टिविटीज़ शामिल हैं।"
+  },
+  {
+   "t": 49.888,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 50.105,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 50.4,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 50.635,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 51.019,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 52.002,
+   "kind": "generation_complete"
+  },
+  {
+   "t": 52.002,
+   "kind": "turn_complete"
+  },
+  {
+   "t": 53.138,
+   "kind": "CALLER_TURN",
+   "i": 3,
+   "text": "Achha, aur flight kaun si hai? Wo Kuwait wali mujhe thodi lambi lag rahi hai."
+  },
+  {
+   "t": 59.609,
+   "kind": "in_tx",
+   "v": "अच्छा, और फ्लाइट कौन सी है? वह कुवैत वाली मुझे थोड़ी लंबी लग रही है।"
+  },
+  {
+   "t": 59.615,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 59.615,
+   "kind": "out_tx",
+   "v": "समझ सकती हूँ। "
+  },
+  {
+   "t": 59.615,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 59.628,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 59.629,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 59.629,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 59.633,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 59.639,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 59.646,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 59.646,
+   "kind": "out_tx",
+   "v": "जाने के लिए"
+  },
+  {
+   "t": 59.774,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 59.934,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 60.058,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 60.176,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 60.336,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 60.455,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 60.623,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 60.623,
+   "kind": "out_tx",
+   "v": " Kuwait Airways"
+  },
+  {
+   "t": 60.894,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 61.11,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 61.298,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 61.493,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 61.643,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 61.643,
+   "kind": "out_tx",
+   "v": " है और वापसी"
+  },
+  {
+   "t": 61.9,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 62.146,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 62.423,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 62.629,
+   "kind": "audio",
+   "bytes": 17280
+  },
+  {
+   "t": 62.629,
+   "kind": "out_tx",
+   "v": " में थोड़ी कनेक्टिंग फ्लाइट्स"
+  },
+  {
+   "t": 62.987,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 63.228,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 63.464,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 63.627,
+   "kind": "audio",
+   "bytes": 21120
+  },
+  {
+   "t": 63.627,
+   "kind": "out_tx",
+   "v": " ज़्यादा हैं। पर"
+  },
+  {
+   "t": 64.12,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 64.31,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 64.627,
+   "kind": "audio",
+   "bytes": 26880
+  },
+  {
+   "t": 64.627,
+   "kind": "out_tx",
+   "v": " पैकेज और होटल्स"
+  },
+  {
+   "t": 65.181,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 65.414,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 65.63,
+   "kind": "audio",
+   "bytes": 17280
+  },
+  {
+   "t": 65.63,
+   "kind": "out_tx",
+   "v": " एकदम बढ़िया हैं आपके"
+  },
+  {
+   "t": 65.989,
+   "kind": "audio",
+   "bytes": 19200
+  },
+  {
+   "t": 66.387,
+   "kind": "audio",
+   "bytes": 21120
+  },
+  {
+   "t": 66.827,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 66.827,
+   "kind": "out_tx",
+   "v": " बजट के हिसाब से।"
+  },
+  {
+   "t": 67.066,
+   "kind": "audio",
+   "bytes": 17280
+  },
+  {
+   "t": 67.421,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 68.526,
+   "kind": "generation_complete"
+  },
+  {
+   "t": 68.53,
+   "kind": "turn_complete"
+  },
+  {
+   "t": 69.655,
+   "kind": "CALLER_TURN",
+   "i": 4,
+   "text": "Theek hai, mujhe thoda sochna padega. Aap WhatsApp pe details bhej do."
+  },
+  {
+   "t": 75.038,
+   "kind": "in_tx",
+   "v": "ठीक है, मुझे थोड़ा सोचना पड़ेगा। आप WhatsApp पर डिटेल्स भेज दो।"
+  },
+  {
+   "t": 75.047,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 75.047,
+   "kind": "out_tx",
+   "v": "जी बिल्कुल, "
+  },
+  {
+   "t": 75.049,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 75.051,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 75.057,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 75.066,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 75.068,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 75.078,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 75.078,
+   "kind": "out_tx",
+   "v": "मैं सारी"
+  },
+  {
+   "t": 75.31,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 75.488,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 75.616,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 75.889,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 75.997,
+   "kind": "audio",
+   "bytes": 1920
+  },
+  {
+   "t": 76.057,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 76.057,
+   "kind": "out_tx",
+   "v": " डिटेल्स और पैकेज"
+  },
+  {
+   "t": 76.325,
+   "kind": "audio",
+   "bytes": 7680
+  },
+  {
+   "t": 76.477,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 76.604,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 76.809,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 76.918,
+   "kind": "audio",
+   "bytes": 5760
+  },
+  {
+   "t": 77.051,
+   "kind": "audio",
+   "bytes": 17280
+  },
+  {
+   "t": 77.051,
+   "kind": "out_tx",
+   "v": " की जानकारी आपके"
+  },
+  {
+   "t": 77.411,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 77.651,
+   "kind": "audio",
+   "bytes": 19200
+  },
+  {
+   "t": 78.057,
+   "kind": "audio",
+   "bytes": 24960
+  },
+  {
+   "t": 78.057,
+   "kind": "out_tx",
+   "v": " WhatsApp पर भेज देती"
+  },
+  {
+   "t": 78.569,
+   "kind": "audio",
+   "bytes": 13440
+  },
+  {
+   "t": 78.939,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 79.057,
+   "kind": "audio",
+   "bytes": 23040
+  },
+  {
+   "t": 79.057,
+   "kind": "out_tx",
+   "v": " हूँ। आप आराम"
+  },
+  {
+   "t": 79.529,
+   "kind": "audio",
+   "bytes": 17280
+  },
+  {
+   "t": 80.062,
+   "kind": "audio",
+   "bytes": 19200
+  },
+  {
+   "t": 80.062,
+   "kind": "out_tx",
+   "v": " से सोच लीजिये!"
+  },
+  {
+   "t": 80.286,
+   "kind": "audio",
+   "bytes": 15360
+  },
+  {
+   "t": 80.603,
+   "kind": "audio",
+   "bytes": 11520
+  },
+  {
+   "t": 80.852,
+   "kind": "audio",
+   "bytes": 9600
+  },
+  {
+   "t": 82.039,
+   "kind": "generation_complete"
+  },
+  {
+   "t": 82.043,
+   "kind": "turn_complete"
+  },
+  {
+   "t": 83.182,
+   "kind": "RX_EXC",
+   "v": "CancelledError: "
+  }
+ ],
+ "usage": [
+  {
+   "t": 14.908,
+   "usage": {
+    "prompt_token_count": 2322,
+    "response_token_count": 647,
+    "thoughts_token_count": 69,
+    "total_token_count": 3038,
+    "prompt_tokens_details": [
+     {
+      "modality": "TEXT",
+      "token_count": 609
+     },
+     {
+      "modality": "AUDIO",
+      "token_count": 58
+     }
+    ],
+    "response_tokens_details": [
+     {
+      "modality": "AUDIO",
+      "token_count": 253
+     }
+    ]
+   }
+  },
+  {
+   "t": 34.439,
+   "usage": {
+    "prompt_token_count": 3310,
+    "response_token_count": 693,
+    "thoughts_token_count": 50,
+    "total_token_count": 4053,
+    "prompt_tokens_details": [
+     {
+      "modality": "TEXT",
+      "token_count": 682
+     },
+     {
+      "modality": "AUDIO",
+      "token_count": 447
+     }
+    ],
+    "response_tokens_details": [
+     {
+      "modality": "AUDIO",
+      "token_count": 282
+     }
+    ]
+   }
+  },
+  {
+   "t": 52.002,
+   "usage": {
+    "prompt_token_count": 6808,
+    "response_token_count": 1232,
+    "thoughts_token_count": 157,
+    "total_token_count": 8197,
+    "prompt_tokens_details": [
+     {
+      "modality": "TEXT",
+      "token_count": 748
+     },
+     {
+      "modality": "AUDIO",
+      "token_count": 824
+     }
+    ],
+    "response_tokens_details": [
+     {
+      "modality": "AUDIO",
+      "token_count": 289
+     }
+    ]
+   }
+  },
+  {
+   "t": 68.53,
+   "usage": {
+    "prompt_token_count": 5310,
+    "response_token_count": 575,
+    "thoughts_token_count": 66,
+    "total_token_count": 5951,
+    "prompt_tokens_details": [
+     {
+      "modality": "TEXT",
+      "token_count": 819
+     },
+     {
+      "modality": "AUDIO",
+      "token_count": 1242
+     }
+    ],
+    "response_tokens_details": [
+     {
+      "modality": "AUDIO",
+      "token_count": 223
+     }
+    ]
+   }
+  },
+  {
+   "t": 82.043,
+   "usage": {
+    "prompt_token_count": 6126,
+    "response_token_count": 451,
+    "thoughts_token_count": 54,
+    "total_token_count": 6631,
+    "prompt_tokens_details": [
+     {
+      "modality": "TEXT",
+      "token_count": 873
+     },
+     {
+      "modality": "AUDIO",
+      "token_count": 1566
+     }
+    ],
+    "response_tokens_details": [
+     {
+      "modality": "AUDIO",
+      "token_count": 175
+     }
+    ]
+   }
+  }
+ ],
+ "mimes": [
+  "audio/pcm;rate=24000"
+ ]
+}

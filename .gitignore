@@ -29,3 +29,6 @@ tmp/
 .DS_Store
 .idea/
 .vscode/
+
+# Stage 0 scratch (TTS cache); keep call logs and wavs
+spikes/out/*.pcm

@@ -1,0 +1,308 @@
+[
+ {
+  "name": "models/gemma-4-26b-a4b-it",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Gemma 4 26B A4B IT"
+ },
+ {
+  "name": "models/gemma-4-31b-it",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Gemma 4 31B IT"
+ },
+ {
+  "name": "models/gemini-2.5-pro",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "createCachedContent",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 2.5 Pro"
+ },
+ {
+  "name": "models/gemini-2.5-flash",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "createCachedContent",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 2.5 Flash"
+ },
+ {
+  "name": "models/gemini-2.5-flash-lite",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "createCachedContent",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 2.5 Flash-Lite"
+ },
+ {
+  "name": "models/gemini-2.5-flash-image",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Nano Banana"
+ },
+ {
+  "name": "models/gemini-3.1-flash-lite",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "createCachedContent",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 3.1 Flash Lite"
+ },
+ {
+  "name": "models/gemini-3-pro-image",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Nano Banana Pro"
+ },
+ {
+  "name": "models/gemini-3.1-flash-image",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Nano Banana 2"
+ },
+ {
+  "name": "models/gemini-3.1-flash-lite-image",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Nano Banana 2 Lite"
+ },
+ {
+  "name": "models/gemini-nano-banana-2.1",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Nano Banana 2.1"
+ },
+ {
+  "name": "models/gemini-nano-banana-3",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Nano Banana 3"
+ },
+ {
+  "name": "models/gemini-3.5-flash",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "createCachedContent",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 3.5 Flash"
+ },
+ {
+  "name": "models/gemini-3.5-flash-lite",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "createCachedContent",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 3.5 Flash Lite"
+ },
+ {
+  "name": "models/gemini-omni-flash-preview",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Gemini Omni Flash Preview"
+ },
+ {
+  "name": "models/gemini-omni-1.2-flash",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Gemini Omni 1.2 Flash"
+ },
+ {
+  "name": "models/gemini-3.6-flash",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "createCachedContent",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 3.6 Flash"
+ },
+ {
+  "name": "models/gemini-3.7-flash",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "createCachedContent",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 3.7 Flash"
+ },
+ {
+  "name": "models/gemini-3.8-flash",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "createCachedContent",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 3.8 Flash"
+ },
+ {
+  "name": "models/gemini-4-argon",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 4 Argon"
+ },
+ {
+  "name": "models/gemini-4-carbon",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 4 Carbon"
+ },
+ {
+  "name": "models/gemini-4-hydrogen",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 4 Hydrogen"
+ },
+ {
+  "name": "models/gemini-4-neon",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 4 Neon"
+ },
+ {
+  "name": "models/gemini-helium",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini Helium"
+ },
+ {
+  "name": "models/gemini-4-helium",
+  "actions": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Gemini 4 Helium"
+ },
+ {
+  "name": "models/lyria-3.5",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Lyria 3.5"
+ },
+ {
+  "name": "models/lyria-4",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Lyria 4"
+ },
+ {
+  "name": "models/antigravity-preview-05-2026",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Antigravity Agent Preview"
+ },
+ {
+  "name": "models/antigravity-preview-09-2026",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Antigravity Agent Preview"
+ },
+ {
+  "name": "models/antigravity-preview-latest",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Antigravity Agent Preview Latest"
+ },
+ {
+  "name": "models/deep-research-max-preview-04-2026",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Deep Research Max Preview (Apr-21-2026)"
+ },
+ {
+  "name": "models/deep-research-preview-04-2026",
+  "actions": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Deep Research Preview (Apr-21-2026)"
+ },
+ {
+  "name": "models/gemini-embedding-001",
+  "actions": [
+   "embedContent",
+   "countTextTokens",
+   "countTokens",
+   "asyncBatchEmbedContent"
+  ],
+  "display": "Gemini Embedding 001"
+ },
+ {
+  "name": "models/gemini-embedding-2",
+  "actions": [
+   "embedContent",
+   "countTextTokens",
+   "countTokens",
+   "asyncBatchEmbedContent"
+  ],
+  "display": "Gemini Embedding 2"
+ }
+]
