@@ -2,7 +2,7 @@
 import asyncio, time
 from contextlib import AsyncExitStack
 from google.genai import types
-from . import tools as tools_mod
+from . import tools as tools_mod, quota
 
 class GeminiLink:
     def __init__(self, client, cfg, system_prompt, on_message, on_closed):
@@ -23,6 +23,11 @@ class GeminiLink:
             kw["output_audio_transcription"] = types.AudioTranscriptionConfig()
         if c.get("context_compression"):
             kw["context_window_compression"] = types.ContextWindowCompressionConfig(sliding_window=types.SlidingWindow())
+        if c.get("vad_end_sensitivity") or c.get("vad_silence_ms"):
+            aad = {}
+            if c.get("vad_end_sensitivity"): aad["end_of_speech_sensitivity"] = getattr(types.EndSensitivity, "END_SENSITIVITY_" + c["vad_end_sensitivity"].upper())
+            if c.get("vad_silence_ms"): aad["silence_duration_ms"] = int(c["vad_silence_ms"])
+            kw["realtime_input_config"] = types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(**aad))
         if c.get("thinking_level"):
             kw["thinking_config"] = types.ThinkingConfig(thinking_level=c["thinking_level"])
         return types.LiveConnectConfig(**kw)
@@ -31,8 +36,9 @@ class GeminiLink:
         stack = AsyncExitStack()
         try:
             sess = await stack.enter_async_context(self.client.aio.live.connect(model=model, config=self.build_config(handle)))
-        except BaseException:
-            await stack.aclose(); raise
+            quota.log(model, "live_session", "agent", True)
+        except BaseException as e:
+            quota.log(model, "live_session", "agent", False, str(e)); await stack.aclose(); raise
         return stack, sess
 
     async def _connect(self, handle=None):

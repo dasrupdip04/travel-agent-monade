@@ -4,7 +4,7 @@
   "prompt_file": "prompt.md",
   "data_in_prompt": "raw",
   "model_chain": ["gemini-live-1", "gemini-4-live", "gemini-3.8-live"],
-  "voice": "Kore",
+  "voice": "Sulafat",
   "forward_silence": true,
   "context_compression": false,
   "thinking_level": null,

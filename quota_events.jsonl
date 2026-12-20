@@ -1,0 +1,16 @@
+{"ts": "2026-12-20T09:48:30Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:48:30Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:48:30Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": false, "note": "1011 You exceeded your current quota"}
+{"ts": "2026-12-20T09:48:30Z", "day_pt": "2026-12-20", "model": "m-b", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:48:43Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:48:43Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:48:43Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:49:01Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:49:08Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:49:09Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:49:09Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:49:27Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:49:28Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:49:28Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T09:49:29Z", "day_pt": "2026-12-20", "model": "m-a", "kind": "live_session", "role": "agent", "ok": false, "note": "1011 You exceeded your current quota"}
+{"ts": "2026-12-20T09:49:29Z", "day_pt": "2026-12-20", "model": "m-b", "kind": "live_session", "role": "agent", "ok": true}

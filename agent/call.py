@@ -8,7 +8,7 @@ from .translit import devanagari_to_roman
 from . import tools as tools_mod, pricing
 from .versions import ROOT
 
-KICK_TEXT = "[The customer has just picked up the phone.]"
+KICK_TEXT = "[Call connected. Greet the customer now.]"   # harness trigger, not part of the prompt text
 APOLOGY = os.path.join(ROOT, "assets", "apology_16k.pcm")
 
 def safe_call_id(cid):
@@ -68,8 +68,8 @@ class Call:
         self.ready = True
         for f in self.pre_buf: await self.up_q.put(f)              # what the caller said while we were connecting
         self.pre_buf = []
-        await asyncio.sleep(max(0.0, self.cfg.get("greet_delay_s", 1.5) - self.now_s()))
-        if not self.heard_speech and not self.model_spoke: await self.link.send_text(KICK_TEXT)
+        await asyncio.sleep(max(0.0, self.cfg.get("greet_trigger_s", 1.0) - self.now_s()))
+        await self.link.send_text(KICK_TEXT)                       # Ria speaks first
 
     async def _uplink(self):
         while True:
@@ -226,13 +226,21 @@ class Call:
         if self.finalized: return
         self.finalized = True
         end_s = self.now_s()
-        self.playout.clear(end_s)           # anything still unplayed when the line closed was never heard
         for t in self.tasks: t.cancel()
-        await self.link.close()
-        try: await self.ws.close()
+        try: self._write_logs(end_s)
+        except Exception as e:                                          # never lose the call: write a minimal log
+            d = os.path.join(self.calls_dir, self.call_id); os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, "call.json"), "w") as f: json.dump({"call_id": self.call_id, "version": self.cfg.get("name"), "duration_s": round(end_s, 2), "models": self.link.models_used, "transcript": [],
+                       "events": self.events, "usage": self.usage, "cost_usd": None, "log_error": f"{type(e).__name__}: {e}"}, f, indent=1, default=str)
+        try: await asyncio.wait_for(self.link.close(), 3)
         except Exception: pass
+        try: await asyncio.wait_for(self.ws.close(), 2)
+        except Exception: pass
+
+    def _write_logs(self, end_s):
+        self.playout.clear(end_s)           # anything still unplayed when the line closed was never heard
         d = os.path.join(self.calls_dir, self.call_id); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "audio.wav"), "wb").write(stereo_wav(bytes(self.caller_track.buf), self.playout.render(), end_s))
+        with open(os.path.join(d, "audio.wav"), "wb") as f: f.write(stereo_wav(bytes(self.caller_track.buf), self.playout.render(), end_s))
         entries = [{"model": x["model"], "usage": u} for u, x in zip(self.usage, self.usage_index)]
         try: cr = pricing.cost_report(entries, time.strftime("%Y-%m-%d", time.gmtime(self.wall0)))
         except Exception as e: cr = {"error": str(e), "usd": {"high": None, "low": None}}
@@ -243,4 +251,6 @@ class Call:
                 "cost_usd": cr["usd"]["high"], "cost_usd_low": cr["usd"]["low"], "cost_detail": cr,
                 "tool_calls": self.tool_log, "lead": self.lead, "prompt_sha256_16": self.prompt_sha,
                 "config": {k: v for k, v in self.cfg.items() if not k.startswith("_")}}
-        json.dump(call, open(os.path.join(d, "call.json"), "w"), indent=1, ensure_ascii=False)
+        tmp = os.path.join(d, "call.json.tmp")
+        with open(tmp, "w", encoding="utf-8") as f: json.dump(call, f, indent=1, ensure_ascii=False, default=str)
+        os.replace(tmp, os.path.join(d, "call.json"))      # atomic: a reader never sees half a file
