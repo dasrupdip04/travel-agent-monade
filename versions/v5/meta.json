@@ -1,0 +1,11 @@
+{
+ "version": "v5",
+ "parent": "v4",
+ "author": "human",
+ "changed": [
+  "config.data_dir=data_compact",
+  "config.prompt_order=data_first"
+ ],
+ "rationale": "Cost phase: same prompt as v4, only the data changes (compact fact sheet, 72k -> 41k chars of data; data before lead). Zero-quota check tools/check_compact.py passes. NOT YET TESTED: needs a quick A/B (live quota).",
+ "status": "untested"
+}

@@ -1,0 +1,8 @@
+{
+  "extends": "baseline",
+  "name": "v5",
+  "prompt_dir": "prompt",
+  "prompt_order": "data_first",
+  "data_dir": "data_compact",
+  "description": "v4 prompt sections unchanged; ONLY the data changes: compact fact sheet (data_compact/), data before the lead, lead last"
+}

@@ -75,3 +75,16 @@ def cost_report(entries, on=None):
     usd = {"labeled": round(labeled, 6), "unlabeled_high": round(unl_hi, 6), "unlabeled_low": round(unl_lo, 6),
            "high": round(labeled + unl_hi, 6), "low": round(labeled + unl_lo, 6)}
     return {"reports": len(entries), "tokens": tok, "usd": usd, "price_snapshot": _P["snapshot_date"]}
+
+
+def cost_variants(entries, on=None):
+    """Extra figures for call.json (the legacy cost_usd prices cached tokens at the AUDIO-in rate, which overstates a cached text prefix).
+    conservative: cached tokens at the text-in rate, no discount.  published_cache: cached tokens at the published cached price for that exact model (gemini-live-1 only)."""
+    base = cost_report(entries, on); tot_c = tot_p = 0.0
+    for e in entries:
+        u, r = e["usage"], rates(e["model"], on); c = int(_g(u, "cachedContentTokenCount", "cached_content_token_count"))
+        legacy = c * r.get("cached_audio", r["audio_in"]) / 1e6
+        tot_c += c * r["text_in"] / 1e6 - legacy; tot_p += c * r.get("cached_text", r["text_in"]) / 1e6 - legacy
+    h = base["usd"]["high"]
+    return {"conservative": round(h + tot_c, 6), "published_cache": round(h + tot_p, 6), "legacy_cached_at_audio_rate": h,
+            "note": "cached tokens: conservative=text rate; published_cache=cached price only where Google lists one for that model (gemini-live-1); legacy=audio-in rate. Unlabeled non-cached tokens stay at the audio rate in all three."}

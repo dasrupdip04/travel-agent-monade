@@ -1,0 +1,320 @@
+{
+ "call_id": "v4-dev-1220172634-rohan_honeymoon-0",
+ "version": "v4",
+ "duration_s": 103.59,
+ "models": [
+  "gemini-4-live"
+ ],
+ "model_attempts": [
+  {
+   "model": "gemini-4-live",
+   "ok": true,
+   "t": 1797767797.413
+  }
+ ],
+ "outcome": "cost_limit",
+ "started_at": "2026-12-20T11:56:35Z",
+ "caller_audio_s": 103.62,
+ "transcript": [
+  {
+   "role": "agent",
+   "text": "Hello Rohan, main Ria bol rahi hoon Thomas Cook se, ye call record ho rahi hai. Am I speaking with Rohan?",
+   "text_raw": "Hello Rohan, main Ria bol rahi hoon Thomas Cook se, ye call record ho rahi hai. Am I speaking with Rohan?",
+   "start_ms": 2392,
+   "end_ms": 8509
+  },
+  {
+   "role": "caller",
+   "text": "Haan, hello, Rohan bol raha hoon. Bolo Ria, kya help kar sakti ho?",
+   "text_raw": "Haan, hello, Rohan bol raha hoon. Bolo Ria, kya help kar sakti ho?",
+   "start_ms": 10007,
+   "end_ms": 13687
+  },
+  {
+   "role": "agent",
+   "text": "Rohan, aapne abhi Thomas Cook ki website par apna trip customize kiya tha. Pehle yeh bataiye, aapke saath travel kaun kar raha hai aur kya koi special occasion hai?",
+   "text_raw": "Rohan, aapne abhi Thomas Cook ki website par apna trip customize kiya tha. Pehle yeh bataiye, aapke saath travel kaun kar raha hai aur kya koi special occasion hai?",
+   "start_ms": 15155,
+   "end_ms": 24574
+  },
+  {
+   "role": "caller",
+   "text": "Haan, mere saath meri wife Neha ja rahi hai aur ye hamara honeymoon trip hai.",
+   "text_raw": "Haan, mere saath meri wife Neha ja rahi hai aur ye hamara honeymoon trip hai.",
+   "start_ms": 25819,
+   "end_ms": 29688
+  },
+  {
+   "role": "agent",
+   "text": "Congratulations to both of you! Khane mein aapko veg ya Jain preference hai, aur kya aap logon ka visa status ready hai?",
+   "text_raw": "Congratulations to both of you! Khane mein aapko veg ya Jain preference hai, aur kya aap logon ka visa status ready hai?",
+   "start_ms": 31018,
+   "end_ms": 37929
+  },
+  {
+   "role": "caller",
+   "text": "Hum log veg preferred karte hain aur visa process humne abhi tak start nahi kiya hai.",
+   "text_raw": "Hum log veg preferred karte hain aur visa process humne abhi tak start nahi kiya hai.",
+   "start_ms": 39187,
+   "end_ms": 43128
+  },
+  {
+   "role": "agent",
+   "text": "Soniye honeymoon ke liye Paris aur Switzerland best hai! Aapke customize trip ka price system mein abhi calculate nahi hua, par is type ke trip ka range lagbhag 4.2 lakh se shuru hota hai, jisme flights alag se hongi. Aapke builder plan mein Kuwait Airways ka lamba layover aur hotels non-refundable hone ki wajah se problem hai. Isse better option main bataun?",
+   "text_raw": "Soniye honeymoon ke liye Paris aur Switzerland best hai! Aapke customize trip ka price system mein abhi calculate nahi hua, par is type ke trip ka range lagbhag 4.2 lakh se shuru hota hai, jisme flights alag se hongi. Aapke builder plan mein Kuwait Airways ka lamba layover aur hotels non-refundable hone ki wajah se problem hai. Isse better option main bataun?",
+   "start_ms": 44582,
+   "end_ms": 65410
+  },
+  {
+   "role": "caller",
+   "text": "Wait a minute, 4.2 lakh aur upar flights alag se? Mera total budget hi 5 lakh hai, toh ye toh bahut zyada ho jayega. Aapke paas koi better options hain kya mere budget ke andar?",
+   "text_raw": "Wait a minute, 4.2 lakh aur upar flights alag se? Mera total budget hi 5 lakh hai, toh ye toh bahut zyada ho jayega. Aapke paas koi better options hain kya mere budget ke andar?",
+   "start_ms": 67108,
+   "end_ms": 76947
+  },
+  {
+   "role": "agent",
+   "text": "Aapki pareshani main samajh sakti hoon. Agar aap customised trip flights ke sath lete hain, toh woh lagbhag 6.1 lakh ka padega, yaani aapke budget se lagbhag 1.1 lakh zyada. Isliye main suggest karungi hamara popular group tour, 'Europe for All'. Yeh flights, visa, aur meals ke sath do logon ke liye lagbhag 4.37 lakh mein ho jayega, jo aapke budget ke andar hai. Kya main iski details aapke WhatsApp par bhejti hoon?",
+   "text_raw": "Aapki pareshani main samajh sakti hoon. Agar aap customised trip flights ke sath lete hain, toh woh lagbhag 6.1 lakh ka padega, yaani aapke budget se lagbhag 1.1 lakh zyada. Isliye main suggest karungi hamara popular group tour, 'Europe for All'. Yeh flights, visa, aur meals ke sath do logon ke liye lagbhag 4.37 lakh mein ho jayega, jo aapke budget ke andar hai. Kya main iski details aapke WhatsApp par bhejti hoon?",
+   "start_ms": 78253,
+   "end_ms": 101650
+  }
+ ],
+ "events": [
+  {
+   "t_ms": 1,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "start",
+    "call_id": "v4-dev-1220172634-rohan_honeymoon-0",
+    "lead": {
+     "Customer first name": "Rohan",
+     "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+     "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+     "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+     "Travellers": "2 adults, 1 room",
+     "Preferences selected": "Sightseeing; At Good Hotels",
+     "Budget typed": "Rs 5,00,000 for all travellers",
+     "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about",
+     "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+    }
+   }
+  },
+  {
+   "t_ms": 102078,
+   "dir": "agent",
+   "msg": {
+    "cost_limit_usd": 0.55
+   }
+  },
+  {
+   "t_ms": 103590,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "end",
+    "outcome": "cost_limit"
+   }
+  }
+ ],
+ "usage": [
+  {
+   "promptTokenCount": 49139,
+   "responseTokenCount": 451,
+   "thoughtsTokenCount": 89,
+   "totalTokenCount": 49679,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23908
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 158
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 49807,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 624,
+   "thoughtsTokenCount": 84,
+   "totalTokenCount": 50515,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23954
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 264
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 236
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 50687,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 471,
+   "thoughtsTokenCount": 67,
+   "totalTokenCount": 51225,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24012
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 614
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 177
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 51425,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 1383,
+   "thoughtsTokenCount": 202,
+   "totalTokenCount": 53010,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24059
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 910
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 521
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 53379,
+   "cachedContentTokenCount": 24576,
+   "responseTokenCount": 1555,
+   "thoughtsTokenCount": 199,
+   "totalTokenCount": 55133,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24198
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1694
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 591
+    }
+   ]
+  }
+ ],
+ "usage_index": [
+  {
+   "i": 0,
+   "t_ms": 8515,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 1,
+   "t_ms": 24570,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 2,
+   "t_ms": 37925,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 3,
+   "t_ms": 65420,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 4,
+   "t_ms": 101657,
+   "model": "gemini-4-live"
+  }
+ ],
+ "cost_usd": 0.549709,
+ "cost_usd_low": 0.427883,
+ "cost_detail": {
+  "reports": 5,
+  "tokens": {
+   "prompt_labeled": {
+    "TEXT": 120131,
+    "AUDIO": 3482
+   },
+   "prompt_unlabeled": 44808,
+   "cached": 86016,
+   "response_labeled": {
+    "AUDIO": 1683
+   },
+   "response_unlabeled": 2801,
+   "thoughts": 641,
+   "tool_use_prompt": 0,
+   "total_reported": 259562
+  },
+  "usd": {
+   "labeled": 0.381673,
+   "unlabeled_high": 0.168036,
+   "unlabeled_low": 0.04621,
+   "high": 0.549709,
+   "low": 0.427883
+  },
+  "price_snapshot": "2026-12-20"
+ },
+ "tool_calls": [],
+ "lead": {
+  "Customer first name": "Rohan",
+  "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+  "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+  "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+  "Travellers": "2 adults, 1 room",
+  "Preferences selected": "Sightseeing; At Good Hotels",
+  "Budget typed": "Rs 5,00,000 for all travellers",
+  "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about",
+  "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+ },
+ "prompt_sha256_16": "398912410fb16977",
+ "config": {
+  "name": "v4",
+  "description": "v4, human rewrite of v1 after reading the v1 transcripts (see versions/v4/meta.json)",
+  "prompt_file": "prompt.md",
+  "data_in_prompt": "raw",
+  "model_chain": [
+   "gemini-4-live",
+   "gemini-3.8-live"
+  ],
+  "voice": "Sulafat",
+  "forward_silence": true,
+  "context_compression": false,
+  "thinking_level": null,
+  "transcription": true,
+  "greet_delay_s": 1.5,
+  "playout_lead_s": 0.25,
+  "max_call_seconds": 600,
+  "prompt_dir": "prompt",
+  "validate_actions": false,
+  "extends": "baseline"
+ }
+}

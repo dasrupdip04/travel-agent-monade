@@ -1,0 +1,16 @@
+{
+ "v0": {
+  "calls": 10,
+  "minutes": 14.04,
+  "usd_per_min_conservative": 0.2495,
+  "usd_per_min_published_cache": 0.2495,
+  "usd_per_min_legacy": 0.4087
+ },
+ "v1": {
+  "calls": 10,
+  "minutes": 14.93,
+  "usd_per_min_conservative": 0.2857,
+  "usd_per_min_published_cache": 0.2857,
+  "usd_per_min_legacy": 0.4796
+ }
+}

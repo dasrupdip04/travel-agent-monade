@@ -258,11 +258,13 @@ class Call:
         entries = [{"model": x["model"], "usage": u} for u, x in zip(self.usage, self.usage_index)]
         try: cr = pricing.cost_report(entries, time.strftime("%Y-%m-%d", time.gmtime(self.wall0)))
         except Exception as e: cr = {"error": str(e), "usd": {"high": None, "low": None}}
+        try: cost_var = pricing.cost_variants(entries, time.strftime("%Y-%m-%d", time.gmtime(self.wall0)))
+        except Exception as e: cost_var = {"error": str(e)}
         call = {"call_id": self.call_id, "version": self.cfg["name"], "duration_s": round(end_s, 2), "models": self.link.models_used,
                 "model_attempts": self.link.attempts, "outcome": self.outcome or ("caller_hangup" if self.hung_up else "connection_closed"),
                 "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(self.wall0)),
                 "caller_audio_s": round(len(self.caller_track.buf) / 2 / SR, 2), "transcript": self._transcript(end_s), "events": self.events, "usage": self.usage, "usage_index": self.usage_index,
-                "cost_usd": cr["usd"]["high"], "cost_usd_low": cr["usd"]["low"], "cost_detail": cr,
+                "cost_usd": cr["usd"]["high"], "cost_usd_low": cr["usd"]["low"], "cost_detail": cr, "cost_variants": cost_var,
                 "tool_calls": self.tool_log, "lead": self.lead, "prompt_sha256_16": self.prompt_sha,
                 "config": {k: v for k, v in self.cfg.items() if not k.startswith("_")}}
         tmp = os.path.join(d, "call.json.tmp")

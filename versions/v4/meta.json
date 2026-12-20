@@ -10,5 +10,31 @@
   "safety",
   "close"
  ],
- "rationale": "Human rewrite from reading v1 transcripts: no package pitch before discovery; no 'indicative builder price' jargon; use exact builder-trip facts; one GST-inclusive total quoted once; no unsupported claims (EMI, callback timing); log every promised callback; do not assume the occasion; third-party privacy; 3 non-negotiables on top; short opening with recording disclosure; fixes greeting grammar and double goodbye. NOTE: v1 numbers were measured before the double-goodbye harness fix."
+ "rationale": "Human rewrite from reading v1 transcripts: no package pitch before discovery; no 'indicative builder price' jargon; use exact builder-trip facts; one GST-inclusive total quoted once; no unsupported claims (EMI, callback timing); log every promised callback; do not assume the occasion; third-party privacy; 3 non-negotiables on top; short opening with recording disclosure; fixes greeting grammar and double goodbye. NOTE: v1 numbers were measured before the double-goodbye harness fix.",
+ "status": "dev-tested",
+ "dev": {
+  "n": 6,
+  "mean_overall": 3.07,
+  "gate_fail_counts": {
+   "no_invented_facts": 1,
+   "forbidden_claims": 1
+  },
+  "gate_failures": 2,
+  "cost_per_min_usd": 0.4665,
+  "cost_per_min_usd_low": 0.3481
+ },
+ "v1_dev_rescored": {
+  "n": 6,
+  "mean_overall": 3.13,
+  "gate_fail_counts": {
+   "forbidden_claims": 3,
+   "hinglish_grammar": 1,
+   "occasion_not_assumed": 1,
+   "promise_logged": 2,
+   "recording_in_first_turns": 1
+  },
+  "gate_failures": 8,
+  "cost_per_min_usd": 0.4437,
+  "cost_per_min_usd_low": 0.3449
+ }
 }

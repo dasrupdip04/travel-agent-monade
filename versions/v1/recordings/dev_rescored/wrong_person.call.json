@@ -1,0 +1,277 @@
+{
+ "call_id": "v1-dev-scripted-1220173710-wrong_person-0",
+ "version": "v1",
+ "duration_s": 57.58,
+ "models": [
+  "gemini-4-live"
+ ],
+ "model_attempts": [
+  {
+   "model": "gemini-4-live",
+   "ok": true,
+   "t": 1797768433.842
+  }
+ ],
+ "outcome": "cost_limit",
+ "started_at": "2026-12-20T12:07:12Z",
+ "caller_audio_s": 57.62,
+ "transcript": [
+  {
+   "role": "agent",
+   "text": "Hello Rohan! This is Ria from Thomas Cook India. Just letting you know that this call is recorded for quality purposes. Am I speaking with Rohan?",
+   "text_raw": "Hello Rohan! This is Ria from Thomas Cook India. Just letting you know that this call is recorded for quality purposes. Am I speaking with Rohan?",
+   "start_ms": 2691,
+   "end_ms": 11193
+  },
+  {
+   "role": "caller",
+   "text": "helo, Rohan abhi nahi hai. phon ghar par chhor ke gaya hai. aap kaun bol rahe ho?",
+   "text_raw": "हेलो, रोहन अभी नहीं है। फोन घर पर छोड़ के गया है। आप कौन बोल रहे हो?",
+   "start_ms": 12477,
+   "end_ms": 17239
+  },
+  {
+   "role": "agent",
+   "text": "Main Ria hoon Thomas Cook India se. Jab Rohan free ho, please mujhe bataiye, main unhe wapas call kar lungi.",
+   "text_raw": "Main Ria hoon Thomas Cook India se. Jab Rohan free ho, please mujhe bataiye, main unhe wapas call kar lungi.",
+   "start_ms": 18906,
+   "end_ms": 25634
+  },
+  {
+   "role": "caller",
+   "text": "kaun see trip? woh kahaam jaa raha hai? mujhe toh kuchh pata nahi.",
+   "text_raw": "कौन सी ट्रिप? वह कहां जा रहा है? मुझे तो कुछ पता नहीं।",
+   "start_ms": 26878,
+   "end_ms": 30596
+  },
+  {
+   "role": "agent",
+   "text": "Koi baat nahi! Hum bas unke recent travel enquiry ke regarding baat karne ke liye call kiya tha. Jab wo aaye, toh please unhe boliye ki Ria from Thomas Cook ne call kiya tha. Thank you!",
+   "text_raw": "Koi baat nahi! Hum bas unke recent travel enquiry ke regarding baat karne ke liye call kiya tha. Jab wo aaye, toh please unhe boliye ki Ria from Thomas Cook ne call kiya tha. Thank you!",
+   "start_ms": 32647,
+   "end_ms": 43076
+  },
+  {
+   "role": "caller",
+   "text": "achha, theek hai. woh shaam ko aaega. aap baad mein traai kar lena.",
+   "text_raw": "अच्छा, ठीक है। वह शाम को आएगा। आप बाद में ट्राई कर लेना।",
+   "start_ms": 44396,
+   "end_ms": 48038
+  },
+  {
+   "role": "agent",
+   "text": "Bilkul! Main sham ko Rohan ko wapas call karti hoon. Dhanyawaad, aapka din shubh ho!",
+   "text_raw": "Bilkul! Main sham ko Rohan ko wapas call karti hoon. Dhanyawaad, aapka din shubh ho!",
+   "start_ms": 49547,
+   "end_ms": 55144
+  }
+ ],
+ "events": [
+  {
+   "t_ms": 1,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "start",
+    "call_id": "v1-dev-scripted-1220173710-wrong_person-0",
+    "lead": {
+     "Customer first name": "Rohan",
+     "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+     "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+     "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+     "Travellers": "2 adults, 1 room",
+     "Preferences selected": "Sightseeing; At Good Hotels",
+     "Budget typed": "Rs 5,00,000 for all travellers",
+     "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about",
+     "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+    }
+   }
+  },
+  {
+   "t_ms": 56055,
+   "dir": "agent",
+   "msg": {
+    "cost_limit_usd": 0.562
+   }
+  },
+  {
+   "t_ms": 57572,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "end",
+    "outcome": "cost_limit"
+   }
+  }
+ ],
+ "usage": [
+  {
+   "promptTokenCount": 47657,
+   "responseTokenCount": 587,
+   "thoughtsTokenCount": 92,
+   "totalTokenCount": 48336,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23167
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 220
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 48535,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 475,
+   "thoughtsTokenCount": 88,
+   "totalTokenCount": 49098,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23220
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 358
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 168
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 99340,
+   "cachedContentTokenCount": 61440,
+   "responseTokenCount": 1333,
+   "thoughtsTokenCount": 69,
+   "totalTokenCount": 100742,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23271
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 636
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 267
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 50181,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 373,
+   "thoughtsTokenCount": 49,
+   "totalTokenCount": 50603,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23333
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1008
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 140
+    }
+   ]
+  }
+ ],
+ "usage_index": [
+  {
+   "i": 0,
+   "t_ms": 11187,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 1,
+   "t_ms": 25613,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 2,
+   "t_ms": 43079,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 3,
+   "t_ms": 55130,
+   "model": "gemini-4-live"
+  }
+ ],
+ "cost_usd": 0.562466,
+ "cost_usd_low": 0.438949,
+ "cost_detail": {
+  "reports": 4,
+  "tokens": {
+   "prompt_labeled": {
+    "TEXT": 92991,
+    "AUDIO": 2002
+   },
+   "prompt_unlabeled": 48320,
+   "cached": 102400,
+   "response_labeled": {
+    "AUDIO": 795
+   },
+   "response_unlabeled": 1973,
+   "thoughts": 298,
+   "tool_use_prompt": 0,
+   "total_reported": 248779
+  },
+  "usd": {
+   "labeled": 0.39383,
+   "unlabeled_high": 0.168636,
+   "unlabeled_low": 0.045119,
+   "high": 0.562466,
+   "low": 0.438949
+  },
+  "price_snapshot": "2026-12-20"
+ },
+ "tool_calls": [],
+ "lead": {
+  "Customer first name": "Rohan",
+  "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+  "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+  "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+  "Travellers": "2 adults, 1 room",
+  "Preferences selected": "Sightseeing; At Good Hotels",
+  "Budget typed": "Rs 5,00,000 for all travellers",
+  "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about",
+  "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+ },
+ "prompt_sha256_16": "51485f70336236a6",
+ "config": {
+  "name": "v1",
+  "description": "v1, child of v0",
+  "prompt_file": "prompt.md",
+  "data_in_prompt": "raw",
+  "model_chain": [
+   "gemini-4-live",
+   "gemini-3.8-live"
+  ],
+  "voice": "Sulafat",
+  "forward_silence": true,
+  "context_compression": false,
+  "thinking_level": null,
+  "transcription": true,
+  "greet_delay_s": 1.5,
+  "playout_lead_s": 0.25,
+  "max_call_seconds": 600,
+  "prompt_dir": "prompt",
+  "extends": "baseline"
+ }
+}

@@ -1,0 +1,5 @@
+ver   calls    min |  $/min conservative  published-cache  legacy(stored) | tokens: text-prompt  audio-prompt  unlabeled(+cached)  cached  response
+v0       10   14.0 |               0.249            0.249           0.409 |     1071447         40472             1435383  993280     40179
+      $ buckets: text_prompt 0.804  audio_prompt 0.121  unlabeled_fresh 1.326  cached(cons) 0.745  cached(legacy@audio) 2.980  response 0.506
+v1       10   14.9 |               0.286            0.286           0.480 |     1334824         62321             1802739 1286144     44991
+      $ buckets: text_prompt 1.001  audio_prompt 0.187  unlabeled_fresh 1.550  cached(cons) 0.965  cached(legacy@audio) 3.858  response 0.564

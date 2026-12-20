@@ -94,7 +94,13 @@ def check_call(call, persona):
             if v >= 300000 and re.search(r"total", t[max(0, m.start() - 80):m.end() + 40], re.I): tot.append(v)
     two = [(a, b) for a in set(tot) for b in set(tot) if a < b and 1.04 <= b / a <= 1.06]
     extra["single_total"] = {"passed": not two, "problems": [f"total quoted both without and with GST: {two[0]}"] if two else []}
-    bad = [name for name, rx in BAD_CLAIMS if any(rx.search(t) for t in ag)]
+    def _hit(name, rx):
+        for t in ag:
+            if rx.search(t):
+                if name == "emi" and re.search(r"expert|terms|batayeg|batayen|confirm", t, re.I) and not re.search(r"low[- ]cost|zaroor|dete hain|mil jayega", t, re.I): continue   # honest: EMI exists, terms from an expert
+                return True
+        return False
+    bad = [name for name, rx in BAD_CLAIMS if _hit(name, rx)]
     extra["forbidden_claims"] = {"passed": not bad, "problems": [f"forbidden/unsupported phrasing: {bad}"] if bad else []}
     occ = []
     for t in ag:
