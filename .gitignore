@@ -32,3 +32,7 @@ tmp/
 
 # Stage 0 scratch (TTS cache); keep call logs and wavs
 spikes/out/*.pcm
+
+# Chat exports contain private details: keep them out of the public repo, include them only in the zip
+chat_exports/*
+!chat_exports/README.txt
