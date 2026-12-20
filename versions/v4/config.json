@@ -1,0 +1,7 @@
+{
+  "extends": "baseline",
+  "name": "v4",
+  "prompt_dir": "prompt",
+  "description": "v4, human rewrite of v1 after reading the v1 transcripts (see versions/v4/meta.json)",
+  "validate_actions": false
+}

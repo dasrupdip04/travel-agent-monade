@@ -1,0 +1,14 @@
+{
+ "version": "v4",
+ "parent": "v1",
+ "author": "human",
+ "changed": [
+  "identity_style",
+  "call_flow",
+  "facts",
+  "objections",
+  "safety",
+  "close"
+ ],
+ "rationale": "Human rewrite from reading v1 transcripts: no package pitch before discovery; no 'indicative builder price' jargon; use exact builder-trip facts; one GST-inclusive total quoted once; no unsupported claims (EMI, callback timing); log every promised callback; do not assume the occasion; third-party privacy; 3 non-negotiables on top; short opening with recording disclosure; fixes greeting grammar and double goodbye. NOTE: v1 numbers were measured before the double-goodbye harness fix."
+}

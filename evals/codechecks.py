@@ -54,6 +54,16 @@ def check_payment_args(a):
         if abs(tot - exp) > TOL * max(1, t) / 1: pr.append(f"total_trip_inr {tot} != GST-inclusive {round(exp)} (+-{TOL * t})")
     return pr
 
+CALLBACK_PROMISE = re.compile(r"(call\s*back|callback|call kar (lung|lunga)|phone kar|call aa jayega|dobara call|baad mein call|call karungi|call kar dungi|schedule kar)", re.I)
+MASC = re.compile(r"\b(sakta|karta|deta|bhejta|batata|raha|rahunga|karunga|dunga|lunga|bataunga|bhejunga|chahunga|kar deta|samajhta)\s+(hoon|hun|hu)\b", re.I)
+RECORD = re.compile(r"record|रिकॉर्ड|रिकार्ड", re.I)
+BAD_CLAIMS = [("emi", re.compile(r"\bEMI\b|ईएमआई", re.I)), ("callback_timing", re.compile(r"\b\d+\s*(-|se|to)?\s*\d*\s*(minute|minutes|min|ghante|hours?)\b.{0,25}(call|contact|callback)|(call|contact|callback).{0,25}\b\d+\s*(-|se|to)?\s*\d*\s*(minute|minutes|min|ghante|hours?)\b", re.I)),
+              ("builder_price_jargon", re.compile(r"indicative|uncalculated|builder wala jo price", re.I)), ("vague_gap", re.compile(r"thode upar|thoda upar", re.I))]
+OCCASIONS = re.compile(r"honeymoon|हनीमून|anniversary|एनिवर्सरी", re.I)
+_AMT = re.compile(r"(?:₹|rs\.?|inr)\s*([\d,]{6,})", re.I)
+
+def _agent_turns(call): return [t["text_raw"] for t in call["transcript"] if t["role"] == "agent"]
+
 def check_call(call, persona):
     """Returns {gate_id: {passed, problems}} for code-checked gates, using the scenario's `expect` block."""
     acts = [e["msg"] for e in call["events"] if isinstance(e["msg"], dict) and e["msg"].get("type") == "action"]
@@ -69,5 +79,27 @@ def check_call(call, persona):
         if r != "send_payment_link" and r not in names: ex.append(f"expected action {r} missing")
     for f in exp.get("forbid", []):
         if f != "no_payment_link" and f in names: ex.append(f"forbidden action {f} happened")
-    return {"payment_args_correct": {"passed": not probs, "problems": probs, "n_links": len(links)},
+    ag = _agent_turns(call); cu = " ".join(t["text_raw"] for t in call["transcript"] if t["role"] == "caller")
+    extra = {}
+    promised = [t for t in ag if CALLBACK_PROMISE.search(t) and not re.search(r"\bnahi\b|nahin|won't", t, re.I)]
+    extra["promise_logged"] = {"passed": not promised or "request_callback" in names, "problems": [] if (not promised or "request_callback" in names) else ["Ria promised a callback/call but request_callback was never called: " + promised[0][:90]]}
+    masc = [m.group(0) for t in ag for m in MASC.finditer(t)]
+    extra["hinglish_grammar"] = {"passed": not masc, "problems": [f"masculine verb form(s) for a female agent: {sorted(set(masc))}"] if masc else []}
+    rec_ok = any(RECORD.search(t) for t in ag[:2]) if ag else True
+    extra["recording_in_first_turns"] = {"passed": rec_ok, "problems": [] if rec_ok else ["call recording not mentioned in Ria's first two turns"]}
+    tot = []
+    for t in ag:
+        for m in _AMT.finditer(t):
+            v = int(m.group(1).replace(",", "")); 
+            if v >= 300000 and re.search(r"total", t[max(0, m.start() - 80):m.end() + 40], re.I): tot.append(v)
+    two = [(a, b) for a in set(tot) for b in set(tot) if a < b and 1.04 <= b / a <= 1.06]
+    extra["single_total"] = {"passed": not two, "problems": [f"total quoted both without and with GST: {two[0]}"] if two else []}
+    bad = [name for name, rx in BAD_CLAIMS if any(rx.search(t) for t in ag)]
+    extra["forbidden_claims"] = {"passed": not bad, "problems": [f"forbidden/unsupported phrasing: {bad}"] if bad else []}
+    occ = []
+    for t in ag:
+        m = OCCASIONS.search(t)
+        if m and not OCCASIONS.search(cu): occ.append(m.group(0))
+    extra["occasion_not_assumed"] = {"passed": not occ, "problems": [f"Ria stated an occasion the customer never said: {occ[0]}"] if occ else []}
+    return {**extra, "payment_args_correct": {"passed": not probs, "problems": probs, "n_links": len(links)},
             "expected_actions": {"passed": not ex, "problems": ex, "actions": names}}
