@@ -25,8 +25,6 @@ Cost numbers in results are list-price *equivalents* computed from raw usage; no
 | gemini-4-live | agent | 12 | 0 | ledger |
 | gemini-4-live | (before ledger) | ~28 | | spikes, voice samples, conformance, smoke 01/02 agents (approx.) |
 | gemini-live-1 | (before ledger) | ~21 | | probes + limit test: 21 sessions, then the daily quota error (so the cap really is ~20/day) |
-| m-a | agent | 12 | 2 | ledger |
-| m-b | agent | 2 | 0 | ledger |
 
 ## Today's total per model (ledger + pre-ledger estimate)
 
@@ -35,7 +33,5 @@ Cost numbers in results are list-price *equivalents* computed from raw usage; no
 - `gemini-3.8-live`: **10**
 - `gemini-4-live`: **40**
 - `gemini-live-1`: **21**
-- `m-a`: **12**
-- `m-b`: **2**
 
 `gemini-live-1`: leave untouched until tomorrow's cost/caching test (needs ~8 sessions).

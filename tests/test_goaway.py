@@ -1,4 +1,5 @@
 """GoAway with a fake Gemini: the link must reconnect using the latest resumption handle and keep working."""
+import os, tempfile; os.environ["QUOTA_LEDGER"] = os.path.join(tempfile.gettempdir(), "q_test.jsonl")
 import sys, asyncio, unittest; sys.path.insert(0, ".")
 from google.genai import types
 from agent.link import GeminiLink

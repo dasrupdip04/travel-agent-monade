@@ -1,4 +1,5 @@
 """Kill the connection mid-call (abrupt TCP drop; and Gemini dying): audio.wav and call.json must still be written."""
+import os, tempfile; os.environ["QUOTA_LEDGER"] = os.path.join(tempfile.gettempdir(), "q_test.jsonl")
 import sys, os, json, asyncio, tempfile, unittest, wave; sys.path.insert(0, ".")
 import websockets
 from websockets.asyncio.server import serve
