@@ -52,3 +52,26 @@
 {"ts": "2026-12-20T10:29:14Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
 {"ts": "2026-12-20T10:39:19Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": false, "note": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again "}
 {"ts": "2026-12-20T10:40:32Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}
+{"ts": "2026-12-20T10:42:14Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "optimizer", "ok": false, "note": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again "}
+{"ts": "2026-12-20T10:42:22Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "optimizer", "ok": false, "note": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again "}
+{"ts": "2026-12-20T10:43:32Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "optimizer", "ok": true}
+{"ts": "2026-12-20T10:43:36Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T10:43:36Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T10:44:57Z", "day_pt": "2026-12-20", "model": "gemini-3.8-live", "kind": "live_session", "role": "sim_customer", "ok": true}
+{"ts": "2026-12-20T10:45:00Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T10:45:43Z", "day_pt": "2026-12-20", "model": "gemini-3.8-live", "kind": "live_session", "role": "sim_customer", "ok": true}
+{"ts": "2026-12-20T10:45:44Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T10:46:49Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T10:47:32Z", "day_pt": "2026-12-20", "model": "gemini-3.8-live", "kind": "live_session", "role": "sim_customer", "ok": true}
+{"ts": "2026-12-20T10:47:34Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T10:52:17Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": false, "note": "The read operation timed out"}
+{"ts": "2026-12-20T10:52:22Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "optimizer", "ok": false, "note": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again "}
+{"ts": "2026-12-20T10:56:28Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "optimizer", "ok": false, "note": "The read operation timed out"}
+{"ts": "2026-12-20T10:57:49Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}
+{"ts": "2026-12-20T10:58:04Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T10:58:04Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T10:58:05Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T10:59:17Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T11:01:09Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": false, "note": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again "}
+{"ts": "2026-12-20T11:01:16Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": false, "note": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again "}
+{"ts": "2026-12-20T11:02:25Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}

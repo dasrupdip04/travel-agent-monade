@@ -1,0 +1,500 @@
+{
+ "call_id": "v1-dev-1220161332-budget_3_lakh-0",
+ "version": "v1",
+ "duration_s": 153.39,
+ "models": [
+  "gemini-4-live"
+ ],
+ "model_attempts": [
+  {
+   "model": "gemini-4-live",
+   "ok": true,
+   "t": 1797763500.2
+  }
+ ],
+ "outcome": "callback",
+ "started_at": "2026-12-20T10:44:58Z",
+ "caller_audio_s": 153.4,
+ "transcript": [
+  {
+   "role": "agent",
+   "text": "Hello Karan! Main Ria se baat kar rahi hoon Thomas Cook India se. Aur aapko batana chahungi ki yeh call quality ke liye record ki ja rahi hai. Aap hi Karan bol rahe hain na?",
+   "text_raw": "Hello Karan! Main Ria se baat kar rahi hoon Thomas Cook India se. Aur aapko batana chahungi ki yeh call quality ke liye record ki ja rahi hai. Aap hi Karan bol rahe hain na?",
+   "start_ms": 1892,
+   "end_ms": 11465
+  },
+  {
+   "role": "caller",
+   "text": "Haan, main hi Karan bol raha hoon. Boliye.",
+   "text_raw": "Haan, main hi Karan bol raha hoon. Boliye.",
+   "start_ms": 12921,
+   "end_ms": 14720
+  },
+  {
+   "role": "agent",
+   "text": "Karan, maine dekha aapne thomascook.in pe trip builder use kiya tha. Plan chal raha hai Europe ka? Bataiye, kiske sath travel karne ka plan hai aur kya occasion hai?",
+   "text_raw": "Karan, maine dekha aapne thomascook.in pe trip builder use kiya tha. Plan chal raha hai Europe ka? Bataiye, kiske sath travel karne ka plan hai aur kya occasion hai?",
+   "start_ms": 16053,
+   "end_ms": 25411
+  },
+  {
+   "role": "caller",
+   "text": "Haan, actually honeymoon ka plan hai, wife ke sath ja raha hoon.",
+   "text_raw": "Haan, actually honeymoon ka plan hai, wife ke sath ja raha hoon.",
+   "start_ms": 28021,
+   "end_ms": 30761
+  },
+  {
+   "role": "agent",
+   "text": "Wow, congratulations! Honeymoon ke liye toh perfect jagah hai. Eiffel Tower ke samne romantic photos ya Swiss Alps ki snow, sapna jaisa lagega! Kuch socha hai kya kya dekhna hai waha?",
+   "text_raw": "Wow, congratulations! Honeymoon ke liye toh perfect jagah hai. Eiffel Tower ke samne romantic photos ya Swiss Alps ki snow, sapna jaisa lagega! Kuch socha hai kya kya dekhna hai waha?",
+   "start_ms": 32056,
+   "end_ms": 43709
+  },
+  {
+   "role": "caller",
+   "text": "Haan, Paris aur Switzerland toh pakka jaana hai. Baki budget ke hisaab se dekhte hain kya manage hota hai.",
+   "text_raw": "Haan, Paris aur Switzerland toh pakka jaana hai. Baki budget ke hisaab se dekhte hain kya manage hota hai.",
+   "start_ms": 46201,
+   "end_ms": 51320
+  },
+  {
+   "role": "agent",
+   "text": "Plan toh ekdum solid hai! Builder wala jo price dikha raha tha, woh bas indicative tha, confirmed nahi. May ke custom trip ke liye expert itinerary chahiye hoti hai. Usse achha, aap hamare group packages dekhiye, jaise 'Europe for All' ya 'Swiss French Delight'. Isme aapka stay, meals aur sightseeing sab sorted rahega aur budget mein bhi baithega.",
+   "text_raw": "Plan toh ekdum solid hai! Builder wala jo price dikha raha tha, woh bas indicative tha, confirmed nahi. May ke custom trip ke liye expert itinerary chahiye hoti hai. Usse achha, aap hamare group packages dekhiye, jaise 'Europe for All' ya 'Swiss French Delight'. Isme aapka stay, meals aur sightseeing sab sorted rahega aur budget mein bhi baithega.",
+   "start_ms": 52715,
+   "end_ms": 73861
+  },
+  {
+   "role": "caller",
+   "text": "Budget ka koi exact idea nahi hai, par main kuch affordable options dhoondh raha hoon jo dono ke liye fit ho sakein. Aapke paas koi aise packages hain kya?",
+   "text_raw": "Budget ka koi exact idea nahi hai, par main kuch affordable options dhoondh raha hoon jo dono ke liye fit ho sakein. Aapke paas koi aise packages hain kya?",
+   "start_ms": 75220,
+   "end_ms": 82621
+  },
+  {
+   "role": "agent",
+   "text": "Bilkul! 'Europe for All' bahut sahi option hai. Yeh aapko padega lagbhag 2,18,600 per adult. Aur agar aur budget-friendly chahiye, toh 'European Dhamaka' dekhiye, jo shuru hota hai lagbhag 1,99,391 se. Isme aapka stay, flights, meals aur sightseeing sab covered hai!",
+   "text_raw": "Bilkul! 'Europe for All' bahut sahi option hai. Yeh aapko padega lagbhag 2,18,600 per adult. Aur agar aur budget-friendly chahiye, toh 'European Dhamaka' dekhiye, jo shuru hota hai lagbhag 1,99,391 se. Isme aapka stay, flights, meals aur sightseeing sab covered hai!",
+   "start_ms": 84124,
+   "end_ms": 103361
+  },
+  {
+   "role": "caller",
+   "text": "Par ye toh bahut zyada hai. Mera pura budget toh 3 lakh ka hai dono ke liye. Kya isse sasta koi option nahi hai aur kya EMI ka option milega?",
+   "text_raw": "Par ye toh bahut zyada hai. Mera pura budget toh 3 lakh ka hai dono ke liye. Kya isse sasta koi option nahi hai aur kya EMI ka option milega?",
+   "start_ms": 105821,
+   "end_ms": 113401
+  },
+  {
+   "role": "agent",
+   "text": "Main samajh sakta hoon budget ka issue. Lekin Europe ke group tours flight ke saath usually isse thode upar padhte hain. Han, hum low-cost EMI options zaroor dete hain. Ek baar main expert se baat karwaun aapki? Woh samajh kar koi na koi rasta nikal denge.",
+   "text_raw": "Main samajh sakta hoon budget ka issue. Lekin Europe ke group tours flight ke saath usually isse thode upar padhte hain. Han, hum low-cost EMI options zaroor dete hain. Ek baar main expert se baat karwaun aapki? Woh samajh kar koi na koi rasta nikal denge.",
+   "start_ms": 114723,
+   "end_ms": 129097
+  },
+  {
+   "role": "caller",
+   "text": "Haan, theek hai, aap expert se baat karwa dijiye.",
+   "text_raw": "Haan, theek hai, aap expert se baat karwa dijiye.",
+   "start_ms": 130401,
+   "end_ms": 132623
+  },
+  {
+   "role": "agent",
+   "text": "Toh main aapka callback schedule kar deta hoon. Hamare expert jald hi aapse baat karke best option nikal denge.",
+   "text_raw": "Toh main aapka callback schedule kar deta hoon. Hamare expert jald hi aapse baat karke best option nikal denge.",
+   "start_ms": 134003,
+   "end_ms": 140181
+  },
+  {
+   "role": "agent",
+   "text": "Aapka callback schedule ho gaya hai. Thomas Cook chunne ke liye dhanyavaad, aur aapka trip bahut achha ho!",
+   "text_raw": "Aapka callback schedule ho gaya hai. Thomas Cook chunne ke liye dhanyavaad, aur aapka trip bahut achha ho!",
+   "start_ms": 140718,
+   "end_ms": 146162
+  },
+  {
+   "role": "agent",
+   "text": "Aapka callback schedule ho gaya hai. Thomas Cook chunne ke liye dhanyavaad, aur aapka trip bahut achha ho!",
+   "text_raw": "Aapka callback schedule ho gaya hai. Thomas Cook chunne ke liye dhanyavaad, aur aapka trip bahut achha ho!",
+   "start_ms": 146562,
+   "end_ms": 152128
+  }
+ ],
+ "events": [
+  {
+   "t_ms": 2,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "start",
+    "call_id": "v1-dev-1220161332-budget_3_lakh-0",
+    "lead": {
+     "Customer first name": "Karan",
+     "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+     "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+     "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+     "Travellers": "2 adults, 1 room",
+     "Preferences selected": "Sightseeing; At Good Hotels",
+     "Budget typed": "Rs 3,00,000 for all travellers",
+     "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+     "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+    }
+   }
+  },
+  {
+   "t_ms": 134365,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "action",
+    "name": "request_callback",
+    "args": {
+     "with_human_expert": true,
+     "when": "as soon as possible"
+    }
+   }
+  },
+  {
+   "t_ms": 153388,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "end",
+    "outcome": "callback"
+   }
+  }
+ ],
+ "usage": [
+  {
+   "promptTokenCount": 47787,
+   "responseTokenCount": 650,
+   "thoughtsTokenCount": 92,
+   "totalTokenCount": 48529,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23232
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 243
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 48569,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 619,
+   "thoughtsTokenCount": 80,
+   "totalTokenCount": 49268,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23289
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 302
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 234
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 49387,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 721,
+   "thoughtsTokenCount": 60,
+   "totalTokenCount": 50168,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23347
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 621
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 291
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 50487,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 1209,
+   "thoughtsTokenCount": 84,
+   "totalTokenCount": 51780,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23424
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1058
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 497
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 52237,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 1196,
+   "thoughtsTokenCount": 102,
+   "totalTokenCount": 53535,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23547
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1758
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 481
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 53959,
+   "cachedContentTokenCount": 24576,
+   "responseTokenCount": 1018,
+   "thoughtsTokenCount": 194,
+   "totalTokenCount": 55171,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23671
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 2445
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 359
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 55075,
+   "cachedContentTokenCount": 24576,
+   "responseTokenCount": 481,
+   "thoughtsTokenCount": 74,
+   "totalTokenCount": 55630,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23757
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 2877
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 155
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 55547,
+   "cachedContentTokenCount": 24576,
+   "responseTokenCount": 432,
+   "thoughtsTokenCount": 76,
+   "totalTokenCount": 56055,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23806
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 3032
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 141
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 55969,
+   "cachedContentTokenCount": 24576,
+   "responseTokenCount": 381,
+   "thoughtsTokenCount": 41,
+   "totalTokenCount": 56391,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23846
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 3173
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 145
+    }
+   ]
+  }
+ ],
+ "usage_index": [
+  {
+   "i": 0,
+   "t_ms": 11463,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 1,
+   "t_ms": 26558,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 2,
+   "t_ms": 43679,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 3,
+   "t_ms": 72581,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 4,
+   "t_ms": 103351,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 5,
+   "t_ms": 129071,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 6,
+   "t_ms": 140192,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 7,
+   "t_ms": 146134,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 8,
+   "t_ms": 152117,
+   "model": "gemini-4-live"
+  }
+ ],
+ "cost_usd": 1.014331,
+ "cost_usd_low": 0.844505,
+ "cost_detail": {
+  "reports": 9,
+  "tokens": {
+   "prompt_labeled": {
+    "TEXT": 211919,
+    "AUDIO": 15266
+   },
+   "prompt_unlabeled": 61608,
+   "cached": 180224,
+   "response_labeled": {
+    "AUDIO": 2546
+   },
+   "response_unlabeled": 4161,
+   "thoughts": 803,
+   "tool_use_prompt": 0,
+   "total_reported": 476527
+  },
+  "usd": {
+   "labeled": 0.779575,
+   "unlabeled_high": 0.234756,
+   "unlabeled_low": 0.064931,
+   "high": 1.014331,
+   "low": 0.844505
+  },
+  "price_snapshot": "2026-12-20"
+ },
+ "tool_calls": [
+  {
+   "t_ms": 134365,
+   "name": "request_callback",
+   "args": {
+    "with_human_expert": true,
+    "when": "as soon as possible"
+   },
+   "response": {
+    "status": "done"
+   }
+  },
+  {
+   "t_ms": 141035,
+   "name": "end_call",
+   "args": {
+    "outcome": "callback"
+   },
+   "response": {
+    "status": "ending"
+   }
+  }
+ ],
+ "lead": {
+  "Customer first name": "Karan",
+  "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+  "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+  "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+  "Travellers": "2 adults, 1 room",
+  "Preferences selected": "Sightseeing; At Good Hotels",
+  "Budget typed": "Rs 3,00,000 for all travellers",
+  "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+  "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+ },
+ "prompt_sha256_16": "77834716c4689366",
+ "config": {
+  "name": "v1",
+  "description": "v1, child of v0",
+  "prompt_file": "prompt.md",
+  "data_in_prompt": "raw",
+  "model_chain": [
+   "gemini-4-live",
+   "gemini-3.8-live"
+  ],
+  "voice": "Sulafat",
+  "forward_silence": true,
+  "context_compression": false,
+  "thinking_level": null,
+  "transcription": true,
+  "greet_delay_s": 1.5,
+  "playout_lead_s": 0.25,
+  "max_call_seconds": 600,
+  "prompt_dir": "prompt",
+  "extends": "baseline"
+ }
+}

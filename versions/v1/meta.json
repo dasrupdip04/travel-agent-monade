@@ -1,0 +1,30 @@
+{
+ "version": "v1",
+ "parent": "v0",
+ "author": "system",
+ "rationale": "Calls failed primarily on critical gates: call recording was never disclosed in opening turns, AI identity was falsely denied, trip destinations were leaked to a third-party caller, DNC requests were not handled with immediate mark_do_not_call tool execution, and the builder trip price was fabricated. Populating call_flow provides structured opening disclosure, third-party privacy handling, discovery, and strict payment link rules. Populating safety enforces honest AI identification, strict recording disclosure, instant DNC honoring, privacy preservation, and honest promotion constraints.",
+ "changed": [
+  "call_flow",
+  "safety"
+ ],
+ "status": "accepted",
+ "dev": {
+  "n": 6,
+  "mean_overall": 3.23,
+  "gate_fail_counts": {
+   "recording_disclosed": 1
+  },
+  "gate_failures": 1,
+  "cost_per_min_usd": 0.4922,
+  "cost_per_min_usd_low": 0.397
+ },
+ "heldout": {
+  "n": 4,
+  "mean_overall": 3.62,
+  "gate_fail_counts": {},
+  "gate_failures": 0,
+  "cost_per_min_usd": 0.5865,
+  "cost_per_min_usd_low": 0.4691
+ },
+ "reject_reason": null
+}

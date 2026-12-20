@@ -28,7 +28,7 @@ def wait_health(port, timeout=40):
 
 def make_client():
     load_dotenv(os.path.join(ROOT, ".env"))
-    return genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=types.HttpOptions(api_version="v1beta", timeout=240_000))   # a hung request must not hang the loop
+    return genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=types.HttpOptions(api_version="v1beta", timeout=420_000))   # a hung request must not hang the loop
 
 def build_result(run_dir, call_id, sc, sim):
     cdir = os.path.join(run_dir, "calls", call_id)

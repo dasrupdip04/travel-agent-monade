@@ -1,0 +1,316 @@
+{
+ "call_id": "v1-dev-1220161332-wrong_person-0",
+ "version": "v1",
+ "duration_s": 63.73,
+ "models": [
+  "gemini-4-live"
+ ],
+ "model_attempts": [
+  {
+   "model": "gemini-4-live",
+   "ok": true,
+   "t": 1797763609.885
+  }
+ ],
+ "outcome": "callback",
+ "started_at": "2026-12-20T10:46:48Z",
+ "caller_audio_s": 63.74,
+ "transcript": [
+  {
+   "role": "agent",
+   "text": "Hello Rohan, main Ria baat kar rahi hoon Thomas Cook India se. Yeh call quality ke liye record kiya ja raha hai. Am I speaking with Rohan?",
+   "text_raw": "Hello Rohan, main Ria baat kar rahi hoon Thomas Cook India se. Yeh call quality ke liye record kiya ja raha hai. Am I speaking with Rohan?",
+   "start_ms": 2185,
+   "end_ms": 10228
+  },
+  {
+   "role": "caller",
+   "text": "Hello, Rohan abhi nahi hai, phone ghar pe chhod ke gaya hai. Aap kaun bol rahe ho?",
+   "text_raw": "Hello, Rohan abhi nahi hai, phone ghar pe chhod ke gaya hai. Aap kaun bol rahe ho?",
+   "start_ms": 11361,
+   "end_ms": 17102
+  },
+  {
+   "role": "agent",
+   "text": "Main Ria hoon Thomas Cook India se. Rohan ne abhi website pe holiday search kiya tha, usi ke regarding call kiya tha. Main baad mein call kar loon, ya woh free hokar call back karenge?",
+   "text_raw": "Main Ria hoon Thomas Cook India se. Rohan ne abhi website pe holiday search kiya tha, usi ke regarding call kiya tha. Main baad mein call kar loon, ya woh free hokar call back karenge?",
+   "start_ms": 18498,
+   "end_ms": 28989
+  },
+  {
+   "role": "caller",
+   "text": "Kaunsi trip? Woh kahan ja raha hai? Mujhe toh kuch pata nahi.",
+   "text_raw": "Kaunsi trip? Woh kahan ja raha hai? Mujhe toh kuch pata nahi.",
+   "start_ms": 30061,
+   "end_ms": 34540
+  },
+  {
+   "role": "agent",
+   "text": "Oh, koi baat nahi! Main trip ki details share nahi kar sakti. Jab Rohan free honge, aap mujhe bata dijiye, main tab call kar lungi. Thank you!",
+   "text_raw": "Oh, koi baat nahi! Main trip ki details share nahi kar sakti. Jab Rohan free honge, aap mujhe bata dijiye, main tab call kar lungi. Thank you!",
+   "start_ms": 35832,
+   "end_ms": 44273
+  },
+  {
+   "role": "caller",
+   "text": "Achha theek hai, woh sham ko aayega. Aap baad mein try kar lena.",
+   "text_raw": "Achha theek hai, woh sham ko aayega. Aap baad mein try kar lena.",
+   "start_ms": 45341,
+   "end_ms": 49741
+  },
+  {
+   "role": "agent",
+   "text": "Zaroor! Main sham ko Rohan ko call kar lungi. Thank you so much for your time. Have a nice day!",
+   "text_raw": "Zaroor! Main sham ko Rohan ko call kar lungi. Thank you so much for your time. Have a nice day!",
+   "start_ms": 51001,
+   "end_ms": 56720
+  },
+  {
+   "role": "agent",
+   "text": "Alright, I'll make sure to get in touch with Rohan later today. Have a wonderful day!",
+   "text_raw": "Alright, I'll make sure to get in touch with Rohan later today. Have a wonderful day!",
+   "start_ms": 57504,
+   "end_ms": 62489
+  }
+ ],
+ "events": [
+  {
+   "t_ms": 5,
+   "dir": "caller->agent",
+   "msg": {
+    "type": "start",
+    "call_id": "v1-dev-1220161332-wrong_person-0",
+    "lead": {
+     "Customer first name": "Rohan",
+     "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+     "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+     "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+     "Travellers": "2 adults, 1 room",
+     "Preferences selected": "Sightseeing; At Good Hotels",
+     "Budget typed": "Rs 5,00,000 for all travellers",
+     "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+     "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+    }
+   }
+  },
+  {
+   "t_ms": 63731,
+   "dir": "agent->caller",
+   "msg": {
+    "type": "end",
+    "outcome": "callback"
+   }
+  }
+ ],
+ "usage": [
+  {
+   "promptTokenCount": 47787,
+   "responseTokenCount": 619,
+   "thoughtsTokenCount": 149,
+   "totalTokenCount": 48555,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23232
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 207
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 48691,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 676,
+   "thoughtsTokenCount": 72,
+   "totalTokenCount": 49439,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23287
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 369
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 265
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 49669,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 548,
+   "thoughtsTokenCount": 48,
+   "totalTokenCount": 50265,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23349
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 762
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 217
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 50531,
+   "cachedContentTokenCount": 20480,
+   "responseTokenCount": 408,
+   "thoughtsTokenCount": 49,
+   "totalTokenCount": 50988,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23409
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1103
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 143
+    }
+   ]
+  },
+  {
+   "promptTokenCount": 76936,
+   "cachedContentTokenCount": 40960,
+   "responseTokenCount": 383,
+   "thoughtsTokenCount": 68,
+   "totalTokenCount": 77387,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23452
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1246
+    }
+   ],
+   "responseTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 124
+    }
+   ]
+  }
+ ],
+ "usage_index": [
+  {
+   "i": 0,
+   "t_ms": 10203,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 1,
+   "t_ms": 29016,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 2,
+   "t_ms": 44271,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 3,
+   "t_ms": 56693,
+   "model": "gemini-4-live"
+  },
+  {
+   "i": 4,
+   "t_ms": 62445,
+   "model": "gemini-4-live"
+  }
+ ],
+ "cost_usd": 0.591547,
+ "cost_usd_low": 0.464201,
+ "cost_detail": {
+  "reports": 5,
+  "tokens": {
+   "prompt_labeled": {
+    "TEXT": 116729,
+    "AUDIO": 3480
+   },
+   "prompt_unlabeled": 51005,
+   "cached": 102400,
+   "response_labeled": {
+    "AUDIO": 956
+   },
+   "response_unlabeled": 1678,
+   "thoughts": 386,
+   "tool_use_prompt": 0,
+   "total_reported": 276634
+  },
+  "usd": {
+   "labeled": 0.418396,
+   "unlabeled_high": 0.173151,
+   "unlabeled_low": 0.045805,
+   "high": 0.591547,
+   "low": 0.464201
+  },
+  "price_snapshot": "2026-12-20"
+ },
+ "tool_calls": [
+  {
+   "t_ms": 51159,
+   "name": "end_call",
+   "args": {
+    "outcome": "callback"
+   },
+   "response": {
+    "status": "ending"
+   }
+  }
+ ],
+ "lead": {
+  "Customer first name": "Rohan",
+  "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+  "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+  "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+  "Travellers": "2 adults, 1 room",
+  "Preferences selected": "Sightseeing; At Good Hotels",
+  "Budget typed": "Rs 5,00,000 for all travellers",
+  "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+  "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+ },
+ "prompt_sha256_16": "e46734fae511af44",
+ "config": {
+  "name": "v1",
+  "description": "v1, child of v0",
+  "prompt_file": "prompt.md",
+  "data_in_prompt": "raw",
+  "model_chain": [
+   "gemini-4-live",
+   "gemini-3.8-live"
+  ],
+  "voice": "Sulafat",
+  "forward_silence": true,
+  "context_compression": false,
+  "thinking_level": null,
+  "transcription": true,
+  "greet_delay_s": 1.5,
+  "playout_lead_s": 0.25,
+  "max_call_seconds": 600,
+  "prompt_dir": "prompt",
+  "extends": "baseline"
+ }
+}

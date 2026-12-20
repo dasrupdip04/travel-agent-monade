@@ -1,5 +1,5 @@
 {
-  "extends": "baseline",
+  "extends": "v1",
   "name": "final",
-  "description": "PLACEHOLDER: identical to baseline until Stage 3 (improvement loop) produces a better version. Do not read quality claims into this."
+  "description": "final = v1, the best accepted version in the ledger (see versions/LEDGER.md)"
 }

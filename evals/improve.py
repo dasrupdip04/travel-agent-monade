@@ -181,7 +181,7 @@ class Budget:
 async def amain(args):
     load_dotenv(os.path.join(ROOT, ".env")); client = RE.make_client()
     args.sim_model = os.environ.get("SIM_CALLER_MODEL") or "gemini-3.8-live"; opt_model = os.environ.get("OPTIMIZER_MODEL") or "gemini-3.8-flash"
-    args.judge_only = False; args.no_judge = False; args.port = 8791; args.parallel = 2; args.repeat = 1; args.max_call_s = 300
+    args.judge_only = False; args.no_judge = False; args.port = 8791; args.parallel = int(os.environ.get("EVAL_PARALLEL_CALLS", "3")); args.repeat = 1; args.max_call_s = 300
     dev, held = scenario_ids("dev", args.quick), scenario_ids("heldout", args.quick); b = RE.bank()
     n_dev, n_held = len(dev), len(held); live = lambda ids: sum(1 for i in ids if not b[i].get("steps"))
     print(f"PLAN: {args.rounds} round(s) from {args.start}. Per candidate: dev {n_dev} calls ({live(dev)} with live customers) and, only if dev improves, held-out {n_held} calls.")

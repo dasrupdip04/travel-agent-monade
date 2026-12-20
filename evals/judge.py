@@ -141,7 +141,7 @@ def _gen(client, model, prompt):
             quota.log(model, "request", "judge", False, str(e)); m = str(e)
             if "thinking" in m.lower() and "INVALID" in m.upper() and kw: kw = {}; continue
             if any(k in m for k in QUOTA_WORDS) and ("PerDay" in m or "per day" in m.lower()): raise     # daily limit: caller falls back to the next model
-            if attempt == 4 or not any(k in m for k in ("503", "429", "UNAVAILABLE", "500")): raise
+            if attempt == 4 or not any(k in m for k in ("503", "429", "UNAVAILABLE", "500", "timed out")): raise
             time.sleep(4 * (attempt + 1))
 
 def judge_batch(client, models, items, rubric, batch_size=7):
