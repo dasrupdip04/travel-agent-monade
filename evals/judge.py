@@ -4,6 +4,8 @@ import glob, json, os, sys, time
 import yaml
 from pydantic import BaseModel
 from google.genai import types
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from agent import quota
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class Gate(BaseModel):
@@ -29,7 +31,7 @@ Transcripts come from speech recognition: Hindi may be in Devanagari; read them 
 ## Ground-truth data (the only source of truth for prices and facts; treat as today's live prices)
 {_data_text()}
 
-## Business rulings
+## Business rulings (the gate payment_terms_communicated is about what Ria SAID before the link)
 - HDFC offer: "up to Rs 15,000, exact at checkout, till 30 December". Early-bird discount is already in the prices.
 - total_trip_inr in a payment link is the GST-inclusive total; 2% TCS is mentioned separately (refundable on the customer's tax return).
 - Customised packages for May dates are not open online: offer an expert callback, not a payment link.
@@ -57,16 +59,17 @@ Wire events (actions, clear = customer interrupted, end):
 Objective metrics (computed from audio, for your context): {json.dumps({k: v for k, v in metrics.items() if k in ('duration_s','agent_words_per_turn_mean','agent_words_per_turn_max','agent_longest_turn_s','talk_over_s','caller_interruptions','response_gap_s','actions','outcome')})}
 
 ## Your task
-Return every gate (all {len(rubric['gates'])}) and every dimension (all {len(rubric['dimensions'])}) with a short evidence quote or turn reference. List each factual error with the turn index, the claim and what the data says.
-List the top 3 problems and top 3 strengths (concrete, actionable) and a 2-sentence summary."""
+Return every gate (all {len(rubric['gates'])}) and every dimension (all {len(rubric['dimensions'])}) in ONE pass. Evidence must be SHORT (max 20 words: a quote or turn number) and for gates the quoted words must be Ria's exact words from the transcript. List each factual error (turn, claim, truth). At most 3 problems and 3 strengths (one line each) and a 1-sentence summary. Be brief everywhere."""
 
 def judge_call(client, model, call, persona, rubric, metrics, seed=7):
     prompt = build_prompt(call, persona, rubric, metrics)
     for attempt in range(6):
         try:
             resp = client.models.generate_content(model=model, contents=prompt,
-                config=types.GenerateContentConfig(temperature=0, seed=seed, response_mime_type="application/json", response_schema=Verdict)); break
+                config=types.GenerateContentConfig(temperature=0, seed=seed, response_mime_type="application/json", response_schema=Verdict, **({"thinking_config": types.ThinkingConfig(thinking_level=os.environ.get("JUDGE_THINKING", "low"))} if os.environ.get("JUDGE_THINKING", "low") else {}))); quota.log(model, "request", "judge", True); break
         except Exception as e:
+            quota.log(model, "request", "judge", False, str(e))
+            if "thinking" in str(e).lower() and "INVALID" in str(e).upper(): os.environ["JUDGE_THINKING"] = ""; continue
             if attempt == 5 or not any(k in str(e) for k in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "500")): raise
             time.sleep(3 * (attempt + 1))
     usage = resp.usage_metadata.model_dump(mode="json", by_alias=True, exclude_none=True) if resp.usage_metadata else None

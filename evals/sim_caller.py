@@ -12,7 +12,7 @@ SIM_PROMPT = """You are role-playing a real customer on a live phone call in Ind
 
 How to behave:
 - Speak natural, casual Mumbai Hinglish (Hindi and English mixed) like a real phone call. Keep every turn short: one or two sentences.
-- When you receive the text "[Your phone rings. You pick up.]", say a casual "Hello?" and then wait for the caller to speak.
+- You have just picked up an unexpected call. Do NOT speak first: stay silent until the caller says something, then answer her naturally (a short "Haan, hello?" is fine once she has greeted you).
 - Do not volunteer information you were not asked about. Answer what is asked, in character.
 - React like a real person to what the agent does: if she is pushy, vague, repeats herself or says something that sounds wrong, show it, question it or push back.
 - If your character interrupts, start talking over her mid-sentence.
@@ -80,7 +80,6 @@ async def run_sim_call(url, call_id, lead, persona, client, model, max_s=300):
                     except Exception: return
                     nxt += 0.02; await asyncio.sleep(max(0, nxt - time.monotonic()))
             tasks = [asyncio.create_task(f()) for f in (agent_rx, sim_rx, line_to_agent, line_to_sim)]
-            await s.send_realtime_input(text="[Your phone rings. You pick up.]")
             try:
                 async def hang_watch():
                     await hangup_req.wait()
