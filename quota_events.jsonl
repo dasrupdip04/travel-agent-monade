@@ -42,3 +42,4 @@
 {"ts": "2026-12-20T10:09:19Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": false, "note": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"}
 {"ts": "2026-12-20T10:09:20Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
 {"ts": "2026-12-20T10:09:35Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": false, "note": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"}
+{"ts": "2026-12-20T10:14:04Z", "day_pt": "2026-12-20", "model": "gemini-3.5-flash-lite", "kind": "request", "role": "judge", "ok": true}

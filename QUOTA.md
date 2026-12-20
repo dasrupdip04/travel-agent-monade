@@ -1,6 +1,6 @@
 # QUOTA ledger (free tier only, no billing)
 
-Updated 2026-12-20 15:40 local. Pacific day today: **2026-12-20** (daily limits reset at midnight Pacific = 13:30 IST).
+Updated 2026-12-20 15:44 local. Pacific day today: **2026-12-20** (daily limits reset at midnight Pacific = 13:30 IST).
 Cost numbers in results are list-price *equivalents* computed from raw usage; nothing is billed. One key, one project; no limit-dodging.
 
 ## Known limits
@@ -16,6 +16,7 @@ Cost numbers in results are list-price *equivalents* computed from raw usage; no
 
 | Model | Role | Sessions/requests (ok) | Failed | Notes |
 |---|---|---|---|---|
+| gemini-3.5-flash-lite | judge | 1 | 0 | ledger |
 | gemini-3.8-flash | judge | 2 | 25 | ledger |
 | gemini-3.8-flash | (before ledger) | ~14 | | judge calls in smoke runs + calibration (approx.) |
 | gemini-3.8-flash-tts | tts | 0 | 1 | ledger |
@@ -28,6 +29,7 @@ Cost numbers in results are list-price *equivalents* computed from raw usage; no
 
 ## Today's total per model (ledger + pre-ledger estimate)
 
+- `gemini-3.5-flash-lite`: **1**
 - `gemini-3.8-flash`: **16**
 - `gemini-3.8-flash-tts`: **22**
 - `gemini-3.8-live`: **10**
