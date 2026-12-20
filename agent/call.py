@@ -117,7 +117,7 @@ class Call:
                 if p.inline_data and p.inline_data.data: self._on_ria_audio(p.inline_data.data)
         if sc.input_transcription and sc.input_transcription.text:
             self.caller_pending.append((sc.input_transcription.text, self.ms()))
-        if sc.output_transcription and sc.output_transcription.text:
+        if sc.output_transcription and sc.output_transcription.text and not (self.ending and self.open_turn is None):
             self._ensure_turn().chunks.append((sc.output_transcription.text, self.open_turn.recv))
         if sc.interrupted: await self._on_interrupted()
         if sc.generation_complete or sc.turn_complete: self._close_turn()
@@ -129,6 +129,7 @@ class Call:
         return self.open_turn
 
     def _on_ria_audio(self, pcm24):
+        if self.ending and self.open_turn is None: return      # after end_call a new turn is only a repeated goodbye: drop it
         self.model_spoke = True
         t = self._ensure_turn(); pcm = self.down.push(pcm24)
         t.recv += len(pcm) // 2; self.playout.push(t.id, pcm)
@@ -153,7 +154,8 @@ class Call:
             except Exception as e: resp = {"error": f"{type(e).__name__}: {e}"}
             self.tool_log.append({"t_ms": self.ms(), "name": fc.name, "args": args, "response": resp})
             frs.append(types.FunctionResponse(id=fc.id, name=fc.name, response=resp))
-        await self.link.send_tool_response(frs)
+        frs = [f for f in frs if f.name != "end_call"]          # answering end_call makes the model say a second goodbye
+        if frs: await self.link.send_tool_response(frs)
 
     # ---- connection problems
     async def _reconnect(self, why):

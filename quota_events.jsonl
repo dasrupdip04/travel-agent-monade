@@ -99,3 +99,13 @@
 {"ts": "2026-12-20T11:32:27Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
 {"ts": "2026-12-20T11:33:59Z", "day_pt": "2026-12-20", "model": "gemini-3.8-live", "kind": "live_session", "role": "sim_customer", "ok": true}
 {"ts": "2026-12-20T11:34:36Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}
+{"ts": "2026-12-20T11:38:37Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T11:38:37Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T11:38:37Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T11:40:12Z", "day_pt": "2026-12-20", "model": "gemini-3.8-live", "kind": "live_session", "role": "sim_customer", "ok": true}
+{"ts": "2026-12-20T11:40:14Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T11:40:25Z", "day_pt": "2026-12-20", "model": "gemini-3.8-live", "kind": "live_session", "role": "sim_customer", "ok": true}
+{"ts": "2026-12-20T11:40:27Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T11:41:15Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
+{"ts": "2026-12-20T11:42:16Z", "day_pt": "2026-12-20", "model": "gemini-3.8-live", "kind": "live_session", "role": "sim_customer", "ok": true}
+{"ts": "2026-12-20T11:43:29Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}

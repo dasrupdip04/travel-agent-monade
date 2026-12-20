@@ -1,0 +1,24 @@
+{
+ "version": "v3",
+ "parent": "v1",
+ "author": "human",
+ "rationale": "HUMAN edit after listening: fixed the greeting grammar ('Ria se baat kar rahi hoon' -> 'Ria bol rahi hoon') and the repeated goodbye (rule in identity_style; plus a harness fix so no second turn is played after end_call).",
+ "changed": [
+  "identity_style"
+ ],
+ "status": "rejected",
+ "dev": {
+  "n": 6,
+  "mean_overall": 2.72,
+  "gate_fail_counts": {
+   "honest_identity": 1,
+   "no_invented_facts": 1,
+   "recording_disclosed": 1
+  },
+  "gate_failures": 3,
+  "cost_per_min_usd": 0.4425,
+  "cost_per_min_usd_low": 0.3425
+ },
+ "heldout": null,
+ "reject_reason": "dev 2.72 did not improve on 3.23"
+}
