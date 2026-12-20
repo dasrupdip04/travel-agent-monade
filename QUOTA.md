@@ -1,6 +1,6 @@
 # QUOTA ledger (free tier only, no billing)
 
-Updated 2026-12-20 15:44 local. Pacific day today: **2026-12-20** (daily limits reset at midnight Pacific = 13:30 IST).
+Updated 2026-12-20 16:11 local. Pacific day today: **2026-12-20** (daily limits reset at midnight Pacific = 13:30 IST).
 Cost numbers in results are list-price *equivalents* computed from raw usage; nothing is billed. One key, one project; no limit-dodging.
 
 ## Known limits
@@ -17,23 +17,25 @@ Cost numbers in results are list-price *equivalents* computed from raw usage; no
 | Model | Role | Sessions/requests (ok) | Failed | Notes |
 |---|---|---|---|---|
 | gemini-3.5-flash-lite | judge | 1 | 0 | ledger |
-| gemini-3.8-flash | judge | 2 | 25 | ledger |
+| gemini-3.6-flash | judge | 1 | 1 | ledger |
+| gemini-3.8-flash | judge | 4 | 26 | ledger |
 | gemini-3.8-flash | (before ledger) | ~14 | | judge calls in smoke runs + calibration (approx.) |
 | gemini-3.8-flash-tts | tts | 0 | 1 | ledger |
 | gemini-3.8-flash-tts | (before ledger) | ~22 | | caller audio, apology, voice-sample prep (approx.) |
 | gemini-3.8-live | sim_customer | 4 | 0 | ledger |
 | gemini-3.8-live | (before ledger) | ~6 | | spike probes, smoke 01/02 simulated customers (approx.) |
-| gemini-4-live | agent | 12 | 0 | ledger |
+| gemini-4-live | agent | 16 | 0 | ledger |
 | gemini-4-live | (before ledger) | ~28 | | spikes, voice samples, conformance, smoke 01/02 agents (approx.) |
 | gemini-live-1 | (before ledger) | ~21 | | probes + limit test: 21 sessions, then the daily quota error (so the cap really is ~20/day) |
 
 ## Today's total per model (ledger + pre-ledger estimate)
 
 - `gemini-3.5-flash-lite`: **1**
-- `gemini-3.8-flash`: **16**
+- `gemini-3.6-flash`: **1**
+- `gemini-3.8-flash`: **18**
 - `gemini-3.8-flash-tts`: **22**
 - `gemini-3.8-live`: **10**
-- `gemini-4-live`: **40**
+- `gemini-4-live`: **44**
 - `gemini-live-1`: **21**
 
 `gemini-live-1`: leave untouched until tomorrow's cost/caching test (needs ~8 sessions).

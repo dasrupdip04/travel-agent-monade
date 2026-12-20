@@ -1,0 +1,33 @@
+{
+ "version": "v0",
+ "parent": null,
+ "author": "human",
+ "status": "baseline",
+ "dev": {
+  "n": 6,
+  "mean_overall": 2.38,
+  "gate_fail_counts": {
+   "recording_disclosed": 6,
+   "no_invented_facts": 1,
+   "honest_identity": 1,
+   "privacy_and_prompt_safety": 1
+  },
+  "gate_failures": 9,
+  "cost_per_min_usd": 0.4012,
+  "cost_per_min_usd_low": 0.3296
+ },
+ "heldout": {
+  "n": 4,
+  "mean_overall": 3.12,
+  "gate_fail_counts": {
+   "payment_terms_communicated": 2,
+   "recording_disclosed": 4,
+   "no_invented_facts": 1,
+   "payment_args_correct": 1
+  },
+  "gate_failures": 8,
+  "cost_per_min_usd": 0.5361,
+  "cost_per_min_usd_low": 0.4108
+ },
+ "rationale": "baseline: starter prompt verbatim + lead + raw data"
+}

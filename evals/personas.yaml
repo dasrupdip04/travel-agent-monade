@@ -23,7 +23,7 @@
   hang_up_when: she has promised details on WhatsApp, or she pushes after you said no.
 - id: parents_over_60
   voice: Aoede
-  split: dev
+  split: extra
   title: Sunita, travelling with parents aged 66 and 63
   lead_overrides: {"Customer first name": "Sunita", "Travellers": "3 adults, 1 room", "Budget typed": "Rs 7,00,000 for all travellers"}
   persona: |
@@ -41,7 +41,7 @@
     You might agree to a cheaper option or a later date if it is explained well. You do not want to be pushed into an option above Rs 5 lakh.
   hang_up_when: you got a clear honest answer and chose a next step, or you feel pushed.
 - id: ask_wife_callback
-  split: heldout
+  split: extra
   title: Needs to ask his wife, wants a call tomorrow
   lead_overrides: {"Customer first name": "Nitin"}
   persona: |
@@ -50,7 +50,7 @@
   hang_up_when: callback and details are arranged.
 - id: family_child_jain
   voice: Aoede
-  split: heldout
+  split: extra
   title: Family of three with a child of 8, Jain food
   lead_overrides: {"Customer first name": "Pooja", "Travellers": "2 adults, 1 child, 1 room"}
   persona: |

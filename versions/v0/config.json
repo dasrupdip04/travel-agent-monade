@@ -1,0 +1,6 @@
+{
+  "extends": "baseline",
+  "name": "v0",
+  "description": "Baseline: starter prompt verbatim (as the identity_style section) + lead + raw data + same tools. No changes.",
+  "prompt_dir": "prompt"
+}

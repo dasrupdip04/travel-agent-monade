@@ -10,3 +10,4 @@
 Budget (owner, 20 Dec ~14:45): about 1h used; 4-6h left for the whole project. Plan: Stage 3 improvement loop ~2h, Stage 4 cost ~1h, Stage 5 hardening + docs ~1.5h.
 | Stage 3a | 14:50–15:30 | Quota ledger, greet trigger, Sulafat, log-first finalize + kill test, scripted callers (8 scenarios, local-voice wavs), code-checked payment gate, short judge, latency experiment, v0 dev batch recorded (7 calls). **Blocked: judge model free quota = 20 requests/day, exhausted.** |
 | Stage 3b | 15:30–15:44 | Batched judge (7 calls/request, model fallback chain), flash-lite vs 3.8-flash comparison: **disagrees (gates 1/3 agree, overall +1.5 higher)** -> stopped per instructions. |
+| Stage 3c | 15:45–16:25 | Batched judge verified (3.6-flash agreed 1/3 -> not used as fallback), v0 dev (6) + held-out (4) judged on 3.8-flash, versions/v0 saved, optimizer + sectioned prompt + ledger + improve.sh written |
