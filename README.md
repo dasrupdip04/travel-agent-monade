@@ -17,7 +17,7 @@ GEMINI_API_KEY=... ./run_agent.sh --version final
 - Open **http://localhost:8765/** to talk to Ria from the browser (mic). Ria greets first, about a second after the call connects.
 - Every call writes `calls/<call_id>/audio.wav` (stereo: left = caller, right = Ria as heard) and `calls/<call_id>/call.json` (transcript, events, every raw usage report, `cost_usd`).
 - `final` = v4 prompt + code-validated payment links (see `versions/LEDGER.md`). On startup it prints the effective limits (12-minute wrap-up, 20-minute hard stop, idle timeout, cost cap OFF unless `MAX_CALL_COST_USD` is set).
-- Reference calls (uncapped, final prompt): `RECORDINGS.md` and `recorded_calls/` (mp3 + call.json).
+- Reference calls (uncapped, final prompt, plus one manual browser call): `RECORDINGS.md` and `recorded_calls/` (mp3 + call.json).
 
 ## 2. Start the baseline (the starter prompt, unchanged)
 ```bash

@@ -173,3 +173,4 @@
 {"ts": "2026-12-20T13:21:44Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}
 {"ts": "2026-12-20T13:24:05Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}
 {"ts": "2026-12-20T13:25:24Z", "day_pt": "2026-12-20", "model": "gemini-3.8-flash", "kind": "request", "role": "judge", "ok": true}
+{"ts": "2026-12-20T13:39:28Z", "day_pt": "2026-12-20", "model": "gemini-4-live", "kind": "live_session", "role": "agent", "ok": true}
